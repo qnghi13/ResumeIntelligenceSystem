@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 2 xong, chờ người dùng duyệt để gộp `task-02-llm-client` vào `main`.
-**Tiếp theo:** Task 3 (dữ liệu đợt 1). Task 4, 5, 7 không phụ thuộc Task 3, có thể làm trước nếu thiếu CV.
+**Đang ở:** tạm dừng theo yêu cầu của người dùng. Task 2 xong trên nhánh `task-02-llm-client`, **chưa được duyệt gộp** vào `main`. Người dùng đang tạo repo GitHub (U5) và chuẩn bị CV (U3).
+**Khi làm tiếp:** hỏi duyệt Task 2 và cách chia dev/test (12/12, sau đợt 2 là 12/28), rồi đẩy lên GitHub, xem CI chạy, bắt đầu Task 3 với 14 CV Claude tự làm được (9 tự sinh, 5 từ `resume-parsing-vision`).
 
 ## Task
 
@@ -43,5 +43,5 @@ Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ
 - CI chưa từng chạy vì chưa có repo GitHub.
 - Các lệnh hiện là bản giả trong `ris/stubs.py`; task 6, 8, 9, 10 thay dần rồi xóa file.
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
-- Máy chưa cài `gh`; cần cho U5.
+- Máy chưa cài `gh`, và khóa SSH hiện có chưa được GitHub chấp nhận; cần xử lý ở U5.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 2: khoảng 0,006 USD).
