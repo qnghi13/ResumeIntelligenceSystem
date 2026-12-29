@@ -139,6 +139,11 @@
         "name": "AWS Certified Cloud Practitioner",
         "issuer": "Amazon Web Services",
         "date": "2024-03"
+      },
+      {
+        "name": "TOEIC 750",
+        "issuer": null,
+        "date": null
       }
     ]
   },
@@ -188,7 +193,13 @@
       "XLOOKUP"
     ],
     "projects": [],
-    "certifications": []
+    "certifications": [
+      {
+        "name": "TOEIC 750",
+        "issuer": null,
+        "date": null
+      }
+    ]
   },
   "cv_04": {
     "name": "Trent Whitlock",
@@ -841,6 +852,11 @@
         "name": "Deep Learning Specialization",
         "issuer": "DeepLearning.AI",
         "date": "2023-10"
+      },
+      {
+        "name": "IELTS 6.5",
+        "issuer": null,
+        "date": null
       }
     ]
   },
@@ -908,6 +924,11 @@
         "name": "Associate Cloud Engineer",
         "issuer": "Google Cloud",
         "date": "2024-01"
+      },
+      {
+        "name": "IELTS 7.0",
+        "issuer": null,
+        "date": null
       }
     ]
   },
@@ -1096,7 +1117,13 @@
         "end_date": null
       }
     ],
-    "certifications": []
+    "certifications": [
+      {
+        "name": "TOEIC 810",
+        "issuer": null,
+        "date": null
+      }
+    ]
   },
   "cv_17": {
     "name": "Hamish Pemberton",
@@ -1407,6 +1434,11 @@
         "name": "Chứng chỉ Lập trình Python",
         "issuer": "Cole School",
         "date": "2025"
+      },
+      {
+        "name": "TOEIC 700",
+        "issuer": null,
+        "date": null
       }
     ]
   },

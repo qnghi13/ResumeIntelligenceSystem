@@ -71,5 +71,11 @@
       "end_date": null
     }
   ],
-  "certifications": []
+  "certifications": [
+    {
+      "name": "TOEIC 810",
+      "issuer": null,
+      "date": null
+    }
+  ]
 }

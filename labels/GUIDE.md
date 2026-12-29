@@ -13,11 +13,13 @@ Labels record **what is printed on the resume**, nothing else.
   count only if the resume lists them under skills.
 - A line such as `Payroll, benefits` is two skills. A heading that is itself a tool
   (`Excel: PivotTable, XLOOKUP`) also counts as a skill.
-- Student clubs and volunteering in their own section are not `experience`. Language scores in a
-  languages section are not `certifications`.
+- Student clubs and volunteering in their own section are not `experience`.
+- A named language test with a score (`IELTS 6.5`, `TOEIC 750`) is a certification wherever it is
+  printed. A level without a named test (`English (C1)`, `Japanese: N4`) is not.
 - `description` is the text or bullets of the entry, one bullet per line.
 - `role` and `issuer` are filled only when the resume states them.
 - `gpa` is copied as printed, including the scale (`3.12/4.0`) or a grade such as `Khá`.
+  When both are printed, use the number.
 
 ## Questions (`qa_gold.jsonl`)
 
