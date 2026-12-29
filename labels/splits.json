@@ -51,6 +51,16 @@
       "wave": 1,
       "note": ""
     },
+    "cv_06": {
+      "split": "dev",
+      "type": "scanned_pdf",
+      "layout": "designed",
+      "language": "en",
+      "source": "public_template",
+      "template": "twenty",
+      "wave": 1,
+      "note": ""
+    },
     "cv_07": {
       "split": "dev",
       "type": "image",

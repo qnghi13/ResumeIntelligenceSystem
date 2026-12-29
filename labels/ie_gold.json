@@ -368,6 +368,56 @@
       }
     ]
   },
+  "cv_06": {
+    "name": "Margaret Lim",
+    "email": "margaret.lim@example.com",
+    "phone": "+65 5550 0106",
+    "education": [
+      {
+        "institution": "Nanyang Technological University",
+        "degree": "Bachelor of Accountancy",
+        "field": null,
+        "start_date": "2009",
+        "end_date": "2013",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Harbourline Logistics",
+        "title": "Senior Accountant",
+        "start_date": "2018-05",
+        "end_date": null,
+        "is_current": true,
+        "description": "Lead the month-end close for four entities and reduced it from nine working days to five.\nPrepare quarterly GST returns and act as the main contact for external auditors."
+      },
+      {
+        "company": "Papaya Retail Group",
+        "title": "Accountant",
+        "start_date": "2013-07",
+        "end_date": "2018-04",
+        "is_current": false,
+        "description": "Handled accounts payable for 32 stores.\nRebuilt the fixed asset register after a system migration."
+      }
+    ],
+    "skills": [
+      "Month-end close",
+      "GST",
+      "Consolidation",
+      "Audit preparation",
+      "SAP",
+      "Xero",
+      "Microsoft Excel"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Chartered Accountant of Singapore",
+        "issuer": "ISCA",
+        "date": "2016"
+      }
+    ]
+  },
   "cv_07": {
     "name": "Greer Castellano",
     "email": "greer.castellano@example.com",
