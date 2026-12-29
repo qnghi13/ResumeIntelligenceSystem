@@ -1,0 +1,75 @@
+{
+  "name": "Lê Văn Tuần",
+  "email": "lvtuan23@clc.fitus.edu.vn",
+  "phone": "+84375889999",
+  "education": [
+    {
+      "institution": "VNUHCM – University of Science (HCMUS)",
+      "degree": null,
+      "field": "Data Science",
+      "start_date": "2023",
+      "end_date": null,
+      "gpa": "8.9/10.0"
+    }
+  ],
+  "experience": [],
+  "skills": [
+    "Python",
+    "SQL",
+    "NumPy",
+    "Pandas",
+    "Scikit-learn",
+    "Feature Engineering",
+    "Model Evaluation",
+    "Exploratory Data Analysis (EDA)",
+    "Statistical Analysis",
+    "Data Visualization",
+    "Git",
+    "Jupyter Notebook",
+    "VS Code",
+    "Power BI",
+    "Vietnamese",
+    "English"
+  ],
+  "projects": [
+    {
+      "name": "Credit Card Churn Prediction",
+      "role": null,
+      "description": "Implemented a Logistic Regression model from scratch using NumPy, including vectorized matrix operations, binary cross-entropy loss, and gradient descent optimization.\nBuilt a data preprocessing pipeline with categorical encoding, feature engineering, log transformation, standardization, and SMOTE to address class imbalance.\nOptimized the classification threshold from 0.5 to 0.3, increasing churn recall from 59.33% to 75.54% and F1-score from 0.674 to 0.709 on the reported test set.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Logistic Regression",
+        "Feature Engineering"
+      ],
+      "start_date": null,
+      "end_date": null
+    },
+    {
+      "name": "LaTeX Parser & Reference Matching System",
+      "role": null,
+      "description": "Developed an end-to-end pipeline to parse multi-file LaTeX documents into hierarchical JSON structures and extract BibTeX references.\nEngineered features including Jaccard similarity, title overlap, author matching, and publication year difference to match citations with arXiv paper IDs using a Random Forest model.\nImplemented heuristic-based candidate filtering, negative sampling, and batch prediction to improve matching efficiency; evaluated ranking performance using Mean Reciprocal Rank (MRR).",
+      "technologies": [
+        "Python",
+        "Machine Learning",
+        "Random Forest",
+        "Feature Engineering"
+      ],
+      "start_date": null,
+      "end_date": null
+    },
+    {
+      "name": "Real-time Fall Detection System",
+      "role": null,
+      "description": "Preprocessed and performed EDA on image datasets to find key features for training models.\nFine-tuned and evaluated YOLOv8, YOLOv10 and RTDETR based on detection accuracy and inference speed for fall detection.\nSelected and integrated the optimal model for real-time inference with latency optimization.",
+      "technologies": [
+        "Python",
+        "Ultralytics",
+        "OpenCV"
+      ],
+      "start_date": null,
+      "end_date": null
+    }
+  ],
+  "certifications": []
+}

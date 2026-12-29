@@ -487,6 +487,61 @@
     ],
     "certifications": []
   },
+  "cv_08": {
+    "name": "Phan Thị Thúy",
+    "email": "thuyphan11@gmail.com",
+    "phone": "+84 394 185 123",
+    "education": [
+      {
+        "institution": "Đại học Tài chính Marketing",
+        "degree": "Cử nhân",
+        "field": "Kế toán doanh nghiệp",
+        "start_date": null,
+        "end_date": "2018",
+        "gpa": "Khá"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Cảng hàng không quốc tế Phú Quốc",
+        "title": "Nhân viên cân bằng trọng tải",
+        "start_date": "2019",
+        "end_date": null,
+        "is_current": true,
+        "description": "Thu thập và tổng hợp dữ liệu hành lý, hàng hóa và hành khách trước chuyến bay (phối hợp liên phòng ban)\nKiểm tra tính chính xác của bảng cân bằng tải trọng (Load Sheet) trước khi máy bay cất cánh\nĐảm bảo tuân thủ quy định an toàn hàng không và tiêu chuẩn khai thác bay\nPhối hợp với các bộ phận liên quan để xử lý và lập báo cáo các tình huống bất thường (thừa/thiếu hành lý, hàng hóa đặc biệt...)\nThực hiện công việc dưới áp lực thời gian cao, đảm bảo chuyến bay đúng giờ\nKiểm tra đối chiếu sản lượng với hãng hàng không định kỳ hàng tháng\nDuy trì đánh giá hoàn thành công việc hạng A"
+      },
+      {
+        "company": "Resort Kim Hoa Phú Quốc",
+        "title": "Thực tập sinh Kế toán",
+        "start_date": "2018-03",
+        "end_date": "2018-06",
+        "is_current": false,
+        "description": "Hỗ trợ nhập liệu chứng từ kế toán vào Excel\nKiểm tra tính hợp lệ, hợp pháp của hóa đơn, chứng từ kế toán\nHỗ trợ kế toán tổng hợp các khoản thu chi hàng ngày\nSắp xếp, phân loại và lưu trữ chứng từ, hồ sơ kế toán theo quy định\nPhối hợp với các bộ phận khác kiểm kê tài sản định kỳ"
+      }
+    ],
+    "skills": [
+      "Thành tạo tin học văn phòng",
+      "Tiếng anh cơ bản",
+      "Kỹ năng tính toán nhanh",
+      "Kỹ năng làm việc nhóm",
+      "Kỹ năng tổ chức và sắp xếp công việc",
+      "Trung thực",
+      "cẩn thận"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Toeic 475",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "MOS",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
   "cv_09": {
     "name": "Phạm Thu Hà",
     "email": "phamthuha.dd@example.com",
@@ -968,6 +1023,81 @@
     "projects": [],
     "certifications": []
   },
+  "cv_16": {
+    "name": "Lê Văn Tuần",
+    "email": "lvtuan23@clc.fitus.edu.vn",
+    "phone": "+84375889999",
+    "education": [
+      {
+        "institution": "VNUHCM – University of Science (HCMUS)",
+        "degree": null,
+        "field": "Data Science",
+        "start_date": "2023",
+        "end_date": null,
+        "gpa": "8.9/10.0"
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Python",
+      "SQL",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Feature Engineering",
+      "Model Evaluation",
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Analysis",
+      "Data Visualization",
+      "Git",
+      "Jupyter Notebook",
+      "VS Code",
+      "Power BI",
+      "Vietnamese",
+      "English"
+    ],
+    "projects": [
+      {
+        "name": "Credit Card Churn Prediction",
+        "role": null,
+        "description": "Implemented a Logistic Regression model from scratch using NumPy, including vectorized matrix operations, binary cross-entropy loss, and gradient descent optimization.\nBuilt a data preprocessing pipeline with categorical encoding, feature engineering, log transformation, standardization, and SMOTE to address class imbalance.\nOptimized the classification threshold from 0.5 to 0.3, increasing churn recall from 59.33% to 75.54% and F1-score from 0.674 to 0.709 on the reported test set.",
+        "technologies": [
+          "Python",
+          "NumPy",
+          "Logistic Regression",
+          "Feature Engineering"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "LaTeX Parser & Reference Matching System",
+        "role": null,
+        "description": "Developed an end-to-end pipeline to parse multi-file LaTeX documents into hierarchical JSON structures and extract BibTeX references.\nEngineered features including Jaccard similarity, title overlap, author matching, and publication year difference to match citations with arXiv paper IDs using a Random Forest model.\nImplemented heuristic-based candidate filtering, negative sampling, and batch prediction to improve matching efficiency; evaluated ranking performance using Mean Reciprocal Rank (MRR).",
+        "technologies": [
+          "Python",
+          "Machine Learning",
+          "Random Forest",
+          "Feature Engineering"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "Real-time Fall Detection System",
+        "role": null,
+        "description": "Preprocessed and performed EDA on image datasets to find key features for training models.\nFine-tuned and evaluated YOLOv8, YOLOv10 and RTDETR based on detection accuracy and inference speed for fall detection.\nSelected and integrated the optimal model for real-time inference with latency optimization.",
+        "technologies": [
+          "Python",
+          "Ultralytics",
+          "OpenCV"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": []
+  },
   "cv_17": {
     "name": "Hamish Pemberton",
     "email": "hamish.pemberton@example.com",
@@ -1205,6 +1335,80 @@
     ],
     "projects": [],
     "certifications": []
+  },
+  "cv_21": {
+    "name": "Nghiêm Tuấn An",
+    "email": "anan@example.com",
+    "phone": "0936 366 366",
+    "education": [
+      {
+        "institution": "Trường Đại học Công nghê TPHCM (HUTECH)",
+        "degree": "Cử nhân",
+        "field": "Công nghệ Thông tin",
+        "start_date": "2022",
+        "end_date": "2026",
+        "gpa": "3.2/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty TNHH MebiSoft",
+        "title": "Thực tập sinh lập trình Python",
+        "start_date": "2025-06",
+        "end_date": "2025-08",
+        "is_current": false,
+        "description": "Viết script lấy và chuẩn hóa dữ liệu hằng ngày cho nhóm phân tích.\nSửa lỗi, viết tài liệu hướng dẫn và tham gia review mã cùng nhóm 5 người."
+      }
+    ],
+    "skills": [
+      "Python",
+      "FastAPI",
+      "pandas",
+      "requests",
+      "pytest",
+      "PostgreSQL",
+      "SQLite",
+      "viết truy vấn SQL",
+      "Git",
+      "Docker cơ bản",
+      "Linux",
+      "VS Code",
+      "tiếng Anh"
+    ],
+    "projects": [
+      {
+        "name": "API quản lý chi tiêu cá nhân",
+        "role": null,
+        "description": "Thiết kế cơ sở dữ liệu và viết 15 API, có đăng nhập và phân quyền.\nViết 40 kiểm thử tự động bằng pytest, đóng gói bằng Docker.",
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "start_date": "2026-02",
+        "end_date": "2026-05"
+      },
+      {
+        "name": "Công cụ tổng hợp báo cáo Excel",
+        "role": null,
+        "description": "Gộp và làm sạch dữ liệu từ nhiều tệp Excel, tự động xuất báo cáo tháng.\nGiảm thời gian làm báo cáo từ 2 giờ xuống còn 5 phút.",
+        "technologies": [
+          "Python",
+          "pandas",
+          "openpyxl"
+        ],
+        "start_date": "2025-09",
+        "end_date": "2025-11"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Chứng chỉ Lập trình Python",
+        "issuer": "Cole School",
+        "date": "2025"
+      }
+    ]
   },
   "cv_22": {
     "name": "Trịnh Gia Huy",

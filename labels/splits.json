@@ -71,6 +71,16 @@
       "wave": 1,
       "note": ""
     },
+    "cv_08": {
+      "split": "dev",
+      "type": "image",
+      "layout": "multi_column",
+      "language": "vi",
+      "source": "real",
+      "template": "real_a",
+      "wave": 1,
+      "note": ""
+    },
     "cv_09": {
       "split": "dev",
       "type": "image",
@@ -141,6 +151,16 @@
       "wave": 1,
       "note": ""
     },
+    "cv_16": {
+      "split": "test",
+      "type": "scanned_pdf",
+      "layout": "single_column",
+      "language": "en",
+      "source": "real",
+      "template": "real_b",
+      "wave": 1,
+      "note": ""
+    },
     "cv_17": {
       "split": "test",
       "type": "scanned_pdf",
@@ -178,6 +198,16 @@
       "language": "en",
       "source": "public_dataset",
       "template": "two_column",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_21": {
+      "split": "test",
+      "type": "image",
+      "layout": "designed",
+      "language": "vi",
+      "source": "author_made",
+      "template": "author_b",
       "wave": 1,
       "note": ""
     },

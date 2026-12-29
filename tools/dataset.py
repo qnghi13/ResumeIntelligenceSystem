@@ -47,7 +47,7 @@ SLOTS = {
     "cv_13": Slot("test", "text_pdf", "single_column", "vi", "generated", "plain", "copy"),
     "cv_14": Slot("test", "text_pdf", "multi_column", "en", "public_template", "deedy", "copy"),
     "cv_15": Slot("test", "text_pdf", "designed", "en", "public_template", "latexcv", "copy"),
-    "cv_16": Slot("test", "scanned_pdf", "single_column", "vi", "real", "real_b", "manual"),
+    "cv_16": Slot("test", "scanned_pdf", "single_column", "en", "real", "real_b", "manual"),
     "cv_17": Slot(
         "test", "scanned_pdf", "multi_column", "en", "public_dataset", "rpv_sidebar", "scan"
     ),
