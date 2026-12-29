@@ -18,3 +18,5 @@ Chỉ thêm, không sửa dòng cũ. Nếu đổi ý, thêm dòng mới và ghi 
 | D12 | 29/12 | Giữ Groq, không cần đổi nhà cung cấp | Đo thật: 500.000 lượt/ngày, 250.000 token/phút mỗi model. Đọc đúng 91/91 từ tiếng Việt trên ảnh sạch, 90/91 trên ảnh nghiêng và mờ (ảnh tự tạo, chưa phải ảnh chụp thật) |
 | D13 | 29/12 | Chế độ `replay` có key thì tự ghi bản ghi còn thiếu; `live` luôn gọi lại | Chạy lại sau khi đổi một phần chỉ tốn tiền cho phần thay đổi |
 | D14 | 29/12 | Ngân sách tính trên tổng đã chi, lưu ở `.ris/cost.jsonl` | Giới hạn 4 USD là cho cả dự án, không phải mỗi lần chạy |
+| D15 | 29/12 | Gộp fast-forward ở `main` local rồi push; không push nhánh con, không dùng PR | Người dùng muốn lịch sử commit thẳng |
+| D16 | 29/12 | Người dùng đồng ý chia 12/12, sau đợt 2 là 12 dev / 28 test; câu hỏi 20/20, mỗi tập 4 câu không có đáp án | Không huấn luyện model nên dev chỉ cần đủ 9 tổ hợp; test càng lớn càng đáng tin |

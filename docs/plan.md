@@ -13,7 +13,7 @@
 ## Cách làm việc
 
 - Làm **từng task một**. Hết mỗi task, Claude dừng, báo kết quả kiểm chứng và chờ người dùng đồng ý mới sang task sau.
-- Mỗi task một nhánh `task-NN-ten`, commit nhỏ, gộp vào `main` qua PR khi CI xanh. Trước khi có GitHub thì gộp cục bộ.
+- Mỗi task một nhánh `task-NN-ten`, commit nhỏ, gộp vào `main` local bằng `git merge --ff-only` sau khi được duyệt, rồi push `main` và xem CI. Không push nhánh con.
 - Mỗi lần AI làm sai được ghi ngay vào `AI_USAGE.md`: sai gì, phát hiện bằng cách nào.
 
 ## Global Constraints

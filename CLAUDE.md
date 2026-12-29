@@ -39,7 +39,7 @@ docker build -t resume-intelligence .
 ## Cách làm việc
 
 1. Làm **từng task một**, mỗi task một nhánh `task-NN-ten`. Viết test trước, xem nó fail, rồi mới viết code.
-2. Hết task: chạy test và lint, cập nhật `.claude/progress.md`, commit, báo kết quả rồi **dừng chờ người dùng duyệt**. Chỉ gộp vào `main` sau khi được duyệt.
+2. Hết task: chạy test và lint, cập nhật `.claude/progress.md`, commit, báo kết quả rồi **dừng chờ người dùng duyệt**. Được duyệt thì gộp ở `main` local bằng `git merge --ff-only`, push `main`, rồi xem CI. Không push nhánh con, không tạo merge commit.
 3. Quyết định mới hoặc làm khác kế hoạch: ghi vào `.claude/decisions.md`.
 4. AI làm sai: ghi ngay vào `AI_USAGE.md` (sai gì, phát hiện bằng cách nào).
 5. Trao đổi với người dùng bằng tiếng Việt. Code, comment và tài liệu nộp bài bằng tiếng Anh.
