@@ -1,0 +1,28 @@
+name: Bùi Thanh Tùng
+headline: Quản lý nhà hàng
+email: buithanhtung@example.com
+phone: +84 900 000 118
+address: TP. Nha Trang, Khánh Hòa
+summary: Chín năm trong ngành nhà hàng khách sạn, đi lên từ nhân viên phục vụ. Quen điều hành ca đông khách và đào tạo nhân viên mới.
+experience:
+  - company: Khách sạn Vịnh Ngọc
+    title: Quản lý nhà hàng
+    start_date: "2020-05"
+    is_current: true
+    bullets:
+      - Điều hành nhà hàng 180 chỗ với 32 nhân viên.
+      - Giảm chi phí thực phẩm hao hụt từ 7% xuống 4% trong một năm.
+      - Đạt điểm hài lòng trung bình 4,6/5 trên các trang đặt phòng.
+  - company: Nhà hàng Bếp Biển
+    title: Giám sát ca
+    start_date: "2016-04"
+    end_date: "2020-04"
+    bullets:
+      - Phân ca, kiểm kê hàng ngày và xử lý phản hồi của khách.
+education:
+  - {institution: Trường Cao đẳng Du lịch Nha Trang, degree: Cao đẳng, field: Quản trị nhà hàng, start_date: "2013", end_date: "2016"}
+certifications:
+  - {name: An toàn vệ sinh thực phẩm, issuer: Sở Y tế Khánh Hòa, date: "2021-06"}
+skills:
+  Kỹ năng: [Quản lý nhân sự, Kiểm soát chi phí, Đào tạo nhân viên, Xử lý khiếu nại]
+languages: ["Tiếng Anh giao tiếp tốt", "Tiếng Nga cơ bản"]

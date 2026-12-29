@@ -1,0 +1,103 @@
+{
+  "name": "Hamish Pemberton",
+  "email": "hamish.pemberton@example.com",
+  "phone": "+1 555-0156",
+  "education": [
+    {
+      "institution": "Aireborough University of Technology",
+      "degree": "Bachelor of Science",
+      "field": "Software Engineering",
+      "start_date": "2013",
+      "end_date": "2017",
+      "gpa": null
+    },
+    {
+      "institution": "Calderdale Technical College",
+      "degree": "Higher National Diploma",
+      "field": "Computing and Systems Development",
+      "start_date": "2010",
+      "end_date": "2013",
+      "gpa": null
+    }
+  ],
+  "experience": [
+    {
+      "company": "Marlfield Build Systems",
+      "title": "Senior DevOps Engineer",
+      "start_date": "2024-09",
+      "end_date": "2026-01",
+      "is_current": false,
+      "description": "Own the delivery pipelines and platform tooling for several product teams, keeping releases frequent and boring in the best way. Rebuilt the deployment flow to roll back cleanly when something slips through. Reduced the manual steps that used to slow every launch."
+    },
+    {
+      "company": "Hollowbeck Platform Co",
+      "title": "DevOps Engineer",
+      "start_date": "2022-11",
+      "end_date": "2024-09",
+      "is_current": false,
+      "description": "Maintained the build and deploy infrastructure for a busy engineering org and tamed a flaky pipeline that ate developer time. Standardized environments so what passed in staging actually held in production. Set up monitoring that caught problems before users did."
+    },
+    {
+      "company": "Stonewick Cloud Forge",
+      "title": "Site Reliability Engineer",
+      "start_date": "2021-05",
+      "end_date": "2022-10",
+      "is_current": false,
+      "description": "Kept production services healthy through scaling pressure and improved the on-call experience with better alerting. Automated the repetitive recovery steps that used to wake people up. Documented runbooks the whole team could follow."
+    },
+    {
+      "company": "Ravensgate Delivery Labs",
+      "title": "Build and Release Engineer",
+      "start_date": "2019-08",
+      "end_date": "2021-03",
+      "is_current": false,
+      "description": "Managed release coordination and the tooling around it for a multi-team codebase. Cut release-day chaos by automating the checklist into the pipeline. Made deployments predictable enough that people stopped dreading them."
+    },
+    {
+      "company": "Tannerly Software Works",
+      "title": "Junior DevOps Engineer",
+      "start_date": "2018-09",
+      "end_date": "2019-07",
+      "is_current": false,
+      "description": "Started out maintaining CI jobs and helping developers unblock failing builds. Scripted away a pile of manual setup steps for new environments. Learned the fundamentals of reliable delivery that shaped my path since."
+    }
+  ],
+  "skills": [
+    "Confluence",
+    "Python",
+    "Jira",
+    "Docker Swarm",
+    "Gitlab",
+    "Golang",
+    "Communication",
+    "Ansible",
+    "NoSql",
+    "Scala",
+    "Blazor"
+  ],
+  "projects": [
+    {
+      "name": "Cross-Platform Game Build Pipeline",
+      "role": null,
+      "description": "Built and maintained the automated delivery pipeline for a mobile game studio, packaging cross-platform builds and shipping them to test devices on every commit. Containerized the build environment so results stayed consistent across the team. Cut the turnaround between a code change and a playable build from hours to minutes.",
+      "technologies": [
+        "Xamarin/MAUI",
+        "Docker"
+      ],
+      "start_date": null,
+      "end_date": null
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Certified Continuous Delivery Practitioner",
+      "issuer": null,
+      "date": "2022-10"
+    },
+    {
+      "name": "Cloud Operations Foundations Certificate",
+      "issuer": null,
+      "date": "2022-02"
+    }
+  ]
+}

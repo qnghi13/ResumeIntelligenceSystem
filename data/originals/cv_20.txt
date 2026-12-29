@@ -1,0 +1,30 @@
+Orson Vance
+Junior Developer
+orson.vance@example.com · +1 555-0187 · Denver, United States
+Summary
+Early-career developer who recently moved from a support-adjacent role into hands-on software work. Comfortable picking up new codebases, asking questions early, and shipping small, well-tested changes.
+Experience
+Junior Developer — Amberline Soft Studio
+Feb 2025 - Jan 2026
+Riga, Latvia
+Supported a small product team by fixing bugs and building minor features under close review. Grew from first commits to owning a handful of recurring tasks and contributing to sprint planning discussions.
+Education
+Bachelor of Science in Software Engineering
+2022 - 2024
+Westmere Polytechnic College, Denver, United States
+Skills
+C#
+Sql
+Java
+ASP.NET
+Html
+JavaScript
+Python
+PHP
+Vue.js
+Languages
+English (C1)
+Preferences
+Remote · Full-time
+Looking for
+Looking for a collaborative team where a junior developer gets real mentorship and steadily growing ownership.

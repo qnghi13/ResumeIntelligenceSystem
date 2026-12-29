@@ -1,0 +1,39 @@
+name: Hoang Duc Long
+headline: Java Backend Developer
+email: long.hoangduc@example.com
+phone: 0900 000 114
+address: Hai Chau, Da Nang
+links: [github.com/example-hdlong]
+education:
+  - {institution: Duy Tan University, degree: Bachelor of Science, field: Software Engineering, start_date: "2015-09", end_date: "2019-06", gpa: 3.4/4.0}
+experience:
+  - company: Pearl Bay Insurance
+    title: Java Backend Developer
+    location: Da Nang
+    start_date: "2021-10"
+    is_current: true
+    bullets:
+      - Build claim processing services in Spring Boot and Oracle Database for 90,000 policy holders.
+      - Raised unit test coverage of the claims module from 31% to 78%.
+      - Designed REST APIs shared by the web and mobile teams.
+  - company: Tidewater Software
+    title: Software Developer
+    location: Da Nang
+    start_date: "2019-07"
+    end_date: "2021-09"
+    bullets:
+      - Maintained a hotel management system written in Java and MySQL.
+      - Replaced a manual release process with Jenkins pipelines.
+projects:
+  - name: Claim Simulator
+    role: Developer
+    start_date: "2023"
+    technologies: [Spring Boot, RabbitMQ]
+    bullets:
+      - Generates realistic insurance claims so testers no longer copy production data.
+skills:
+  Languages: [Java, Kotlin, SQL]
+  Frameworks: [Spring Boot, Hibernate, JUnit]
+  Tools: [Oracle Database, MySQL, RabbitMQ, Jenkins, Docker, Git]
+certifications:
+  - {name: "Oracle Certified Professional: Java SE 11 Developer", issuer: Oracle, date: "2022-06"}

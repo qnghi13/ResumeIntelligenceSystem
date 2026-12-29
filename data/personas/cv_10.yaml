@@ -1,0 +1,87 @@
+name: Vikram S. Nair
+headline: Principal Software Architect
+email: vikram.nair@example.com
+phone: +91 555 010 1100
+address: Bengaluru, India
+summary: >-
+  Software architect with eighteen years of experience in payments, travel and public transport. I have
+  taken two systems from a single server to several thousand requests per second, and I have also shut
+  down three services that no longer earned their keep. I write design documents that junior engineers
+  can follow and I still review code every day.
+experience:
+  - company: Meridian Payments
+    title: Principal Software Architect
+    location: Bengaluru
+    start_date: "2019-02"
+    is_current: true
+    bullets:
+      - Set the technical direction for a card payment platform built by nine teams.
+      - Split a Java monolith into eleven services over three years, without a planned outage longer than ten minutes.
+      - Introduced event streaming with Apache Kafka, which removed a nightly reconciliation job that often failed.
+      - Chair the weekly design review and keep a public record of every decision and its cost.
+      - Mentor six senior engineers, two of whom now lead their own teams.
+      - Negotiated a cloud contract on AWS that lowered the yearly bill by 22 percent.
+  - company: Kestrel Travel Systems
+    title: Lead Engineer
+    location: Hyderabad
+    start_date: "2014-06"
+    end_date: "2019-01"
+    bullets:
+      - Led a team of eight that rebuilt hotel search in Python and Elasticsearch.
+      - Brought median search time from 1.9 seconds to 300 milliseconds.
+      - Set up the first on-call rotation, runbooks and blameless incident reviews.
+      - Hired eleven engineers and designed the practical interview the company still uses.
+      - Ran the migration from a hosted data centre to AWS, moving 140 virtual machines in five months.
+  - company: Kestrel Travel Systems
+    title: Senior Software Engineer
+    location: Hyderabad
+    start_date: "2011-04"
+    end_date: "2014-05"
+    bullets:
+      - Wrote the booking engine that connected to 27 airline suppliers with different data formats.
+      - Replaced hand-written XML parsing with generated code and removed about 9,000 lines.
+      - Built a replay tool that let the team test new releases against a full day of real traffic.
+  - company: Metro Ticketing Authority
+    title: Software Engineer
+    location: Chennai
+    start_date: "2008-07"
+    end_date: "2011-03"
+    bullets:
+      - Developed the back office for smart card tickets in Java and Oracle Database.
+      - Wrote the fare calculation library, including transfers, passes and student discounts.
+      - Supported the launch of 38 stations and was on site for the first week of operation.
+education:
+  - {institution: Indian Institute of Science, degree: Master of Engineering, field: Software Systems, start_date: "2006", end_date: "2008", gpa: 7.2/8.0}
+  - {institution: Anna University, degree: Bachelor of Engineering, field: Computer Science and Engineering, start_date: "2002", end_date: "2006"}
+projects:
+  - name: Ledgerline
+    role: Creator and maintainer
+    start_date: "2020"
+    technologies: [Python, PostgreSQL]
+    bullets:
+      - Open-source library for double-entry bookkeeping inside a relational database.
+      - Used by at least fourteen companies that have said so in public.
+  - name: Tariff Playground
+    role: Contributor
+    start_date: "2017"
+    end_date: "2018"
+    technologies: [Java, React]
+    bullets:
+      - Teaching tool that shows how small changes in fare rules affect different passengers.
+skills:
+  Languages: [Java, Python, Go, SQL]
+  Data: [PostgreSQL, Oracle Database, Elasticsearch, Apache Kafka, Redis]
+  Platform: [AWS, Kubernetes, Terraform, Docker]
+  Practice: [System design, Technical writing, Mentoring]
+certifications:
+  - {name: AWS Certified Solutions Architect - Professional, issuer: Amazon Web Services, date: "2021-09"}
+  - {name: Certified Kubernetes Administrator, issuer: Cloud Native Computing Foundation, date: "2022-04"}
+  - {name: TOGAF 9 Certified, issuer: The Open Group, date: "2016-11"}
+talks:
+  - Eleven services later, what we would not split again. Bengaluru Systems Meetup, 2023.
+  - Reconciliation is a design smell. PayTech Asia, Singapore, 2021.
+  - Testing with yesterday's traffic. Hyderabad Python User Group, 2016.
+publications:
+  - V. S. Nair and R. Iyer. Practical idempotency for card payments. Journal of Applied Payment Systems, 2022.
+  - V. S. Nair. Fare calculation as a constraint problem. Transport Informatics Workshop, 2010.
+languages: [English, Malayalam, Hindi, Tamil]

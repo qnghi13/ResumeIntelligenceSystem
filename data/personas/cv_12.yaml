@@ -1,0 +1,32 @@
+name: Nguyen Van An
+headline: Machine Learning Engineer (Entry level)
+email: an.nguyenvan@example.com
+phone: 0900.000.112
+address: Thanh Xuan, Hanoi
+summary: Recent graduate who enjoys turning papers into working code. Strong in Python and PyTorch. Looking for a first full-time role.
+experience:
+  - company: VisionLeaf Research
+    title: Machine Learning Intern
+    start_date: "2024-06"
+    end_date: "2024-12"
+    bullets:
+      - Trained a leaf disease classifier that reached 91% accuracy on 3,400 field photos.
+      - Wrote data loading code that made training twice as fast.
+education:
+  - {institution: Hanoi University of Science and Technology, degree: Bachelor of Science, field: Data Science, start_date: "2021", end_date: "2025", gpa: 3.67/4.0}
+projects:
+  - name: Vietnamese Receipt Reader
+    role: Team lead
+    technologies: [Python, PyTorch, OpenCV]
+    description: Reads totals and dates from shop receipts. Finished second of 41 teams in a student contest.
+  - name: Lecture Search
+    technologies: [Python, FAISS, Streamlit]
+    description: Finds the minute in a recorded lecture where a topic is explained.
+skills:
+  Programming: [Python, C++, SQL]
+  Libraries: [PyTorch, scikit-learn, OpenCV, FAISS]
+  Tools: [Git, Linux, Jupyter]
+certifications:
+  - {name: Deep Learning Specialization, issuer: DeepLearning.AI, date: "2023-10"}
+languages: ["English: IELTS 6.5"]
+hobbies: [Badminton, Photography]

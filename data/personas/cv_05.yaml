@@ -1,0 +1,33 @@
+name: Trần Thị Bích Ngọc
+headline: Giáo viên tiếng Anh
+email: bichngoc.tran@example.com
+phone: (090) 0000.105
+address: TP. Đà Nẵng
+birthday: 14/08/1994
+summary: Giáo viên tiếng Anh với hơn bảy năm đứng lớp ở bậc trung học và trung tâm ngoại ngữ. Tập trung vào kỹ năng nói và phát âm cho học sinh yếu.
+experience:
+  - company: Trường THCS Hoa Phượng
+    title: Giáo viên tiếng Anh
+    start_date: "2019-08"
+    is_current: true
+    bullets:
+      - Dạy tiếng Anh khối 8 và 9, trung bình 19 tiết mỗi tuần.
+      - Phụ trách câu lạc bộ tiếng Anh với 60 học sinh.
+      - Biên soạn bộ bài tập phát âm được tổ chuyên môn dùng chung.
+  - company: Trung tâm Ngoại ngữ Cầu Vồng
+    title: Giáo viên bán thời gian
+    start_date: "2017-06"
+    end_date: "2019-07"
+    bullets:
+      - Dạy lớp giao tiếp cho người đi làm và lớp luyện thi IELTS mức 5.0 đến 6.0.
+      - Thiết kế bài kiểm tra đầu vào.
+education:
+  - {institution: Trường Đại học Ngoại ngữ - Đại học Đà Nẵng, degree: Cử nhân, field: Sư phạm tiếng Anh, start_date: "2012", end_date: "2016"}
+  - {institution: Trường Đại học Sư phạm Huế, degree: Thạc sĩ, field: Lý luận và phương pháp dạy học tiếng Anh, start_date: "2020", end_date: "2022"}
+certifications:
+  - {name: IELTS 7.5, issuer: British Council, date: "2023-05"}
+  - {name: TESOL, issuer: Trinity College London, date: "2017-03"}
+skills:
+  Chuyên môn: [Soạn giáo án, Quản lý lớp học, Dạy phát âm]
+  Tin học: [PowerPoint, Google Classroom, Canva]
+awards: ["Giáo viên dạy giỏi cấp quận, 2023"]

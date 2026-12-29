@@ -1,0 +1,41 @@
+Tyrell Hawcroft
+Junior Quality Assurance (QA) Engineer
+tyrell.hawcroft@example.com · +1 555-0181 · Columbus, U.S.
+Skills
+Python
+JavaScript
+CI/CD (Gitlab, Jenkins)
+TypeScript
+Docker
+Jira
+Linux
+Communication
+Confluence
+Swift
+MySQL
+C
+Languages
+English (C1), Spanish (B2), German (Native), Russian (Intermediate)
+Preferences
+Contract · Temporary
+Summary
+Early-career QA engineer who genuinely enjoys finding the edge case everyone else missed. I write clear, reproducible bug reports and like pairing with developers to confirm fixes hold. Eager to grow into automation and deeper test strategy.
+Experience
+Junior Quality Assurance Engineer — Brightloom Software Labs
+Jul 2025 - Present
+Columbus, U.S.
+Execute manual test passes for a customer-facing web application and log defects with clear reproduction steps. I help maintain the regression checklist and verify fixes before each release. Recently started contributing to a small set of automated smoke tests under mentorship.
+QA Intern — Silkroad Quantum Apps
+Nov 2024 - May 2025
+Tashkent, Uzbekistan
+Supported the test team on a mobile product, validating new features against acceptance criteria and triaging incoming bug reports. I learned to write structured test cases and to communicate findings concisely. This internship is where I first got comfortable working inside a sprint cadence.
+Education
+Bachelor of Science in Computer Science
+2019 - 2023
+Lakeshore Valley University, Columbus, US
+Certificates
+Foundations of Software Testing
+Dec 2025 – Dec 2028
+Quality Assurance Fundamentals Track
+Hobbies
+Bouldering, board-game design, and tinkering with mechanical keyboards.

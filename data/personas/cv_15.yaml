@@ -1,0 +1,27 @@
+name: Sofia Marchetti
+headline: Graphic Designer
+email: sofia.marchetti@example.com
+phone: +39 555 010 115
+address: Bologna, Italy
+summary: Graphic designer who began in print and still thinks in grids. I design brands, packaging and signs for museums and food companies.
+experience:
+  - company: Studio Portico
+    title: Senior Graphic Designer
+    start_date: "2020-01"
+    is_current: true
+    bullets:
+      - Designed the visual identity and signs of two regional museums.
+      - Manage print suppliers and a yearly production budget of 120,000 euros.
+  - company: Oliva and Sons
+    title: Packaging Designer
+    start_date: "2016-03"
+    end_date: "2019-12"
+    bullets:
+      - Redesigned 48 olive oil and pasta packages, using 18% less plastic.
+education:
+  - {institution: Accademia di Belle Arti di Bologna, degree: Bachelor of Arts, field: Graphic Design, start_date: "2012", end_date: "2015"}
+skills:
+  Design: [Brand identity, Packaging, Typography, Wayfinding]
+  Software: [Adobe Illustrator, Adobe InDesign, Adobe Photoshop, Figma]
+awards: ["Shortlisted, European Packaging Prize, 2019"]
+languages: [Italian, English, French]

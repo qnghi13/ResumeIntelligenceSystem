@@ -1,0 +1,42 @@
+name: Daniel Tran
+headline: Backend Engineer
+email: daniel.tran@example.com
+phone: "+84 900 000 101"
+address: Thu Duc City, Ho Chi Minh City
+links: [github.com/example-dtran]
+education:
+  - {institution: Ho Chi Minh City University of Technology, degree: Bachelor of Engineering, field: Computer Science, start_date: "2018-09", end_date: "2022-11", gpa: "8.1/10"}
+experience:
+  - company: Lotus Ledger
+    title: Backend Engineer
+    location: Ho Chi Minh City
+    start_date: "2023-04"
+    is_current: true
+    bullets:
+      - Own the invoicing API, written in FastAPI and PostgreSQL, which serves 1,200 small businesses.
+      - Cut the slowest report from 14 seconds to under 2 by replacing per-row queries with a single aggregate and one partial index.
+      - Moved nightly exports from cron scripts to Celery workers backed by Redis, so a failed export retries on its own.
+      - Review about five pull requests a week and wrote the team's checklist for database migrations.
+  - company: Riverstone Labs
+    title: Junior Python Developer
+    location: Ho Chi Minh City
+    start_date: "2022-07"
+    end_date: "2023-03"
+    bullets:
+      - Built REST endpoints in Flask for a warehouse stock application used by three clients.
+      - Added the first automated tests to the project and ran them in GitLab CI on every merge request.
+projects:
+  - name: Bus Stop Finder
+    start_date: "2024-02"
+    technologies: [Python, FastAPI, PostGIS, Docker]
+    bullets:
+      - Small web service that returns the five nearest bus stops to a location, using open city data.
+  - name: Slow Query Notebook
+    start_date: "2023-08"
+    technologies: [PostgreSQL, Python]
+    bullets:
+      - Collection of twenty query plans with notes on why each was slow and what fixed it.
+skills:
+  Languages: [Python, SQL, Bash]
+  Frameworks: [FastAPI, Flask, SQLAlchemy, Celery]
+  Tools: [PostgreSQL, Redis, Docker, Git, GitLab CI, AWS EC2, AWS S3]

@@ -1,0 +1,69 @@
+{
+  "name": "Greer Castellano",
+  "email": "greer.castellano@example.com",
+  "phone": "+1 555-0167",
+  "education": [
+    {
+      "institution": "Scioto Valley University",
+      "degree": "Bachelor of Science",
+      "field": "Information Technology",
+      "start_date": "2021",
+      "end_date": "2024",
+      "gpa": null
+    },
+    {
+      "institution": "Maumee Technical College",
+      "degree": "Associate of Applied Science",
+      "field": "Systems and Network Support",
+      "start_date": "2019",
+      "end_date": "2021",
+      "gpa": null
+    },
+    {
+      "institution": "Keystone Coding Academy",
+      "degree": "Certificate",
+      "field": "DevOps and Automation Fundamentals",
+      "start_date": "2015",
+      "end_date": "2019",
+      "gpa": null
+    }
+  ],
+  "experience": [
+    {
+      "company": "Brightford Cloud Solutions",
+      "title": "Junior DevOps Engineer",
+      "start_date": "2025-04",
+      "end_date": null,
+      "is_current": true,
+      "description": "Support the deployment pipelines and monitoring for a small team of product developers. I handle routine releases, keep build agents healthy, and document the steps that used to live only in senior engineers' heads. Recently automated the environment setup so new hires can spin up a working stack on day one."
+    }
+  ],
+  "skills": [
+    "Docker Swarm",
+    "Golang",
+    "Azure",
+    "Gitlab",
+    "Confluence",
+    "Communication",
+    "CI/CD (Gitlab, Jenkins)",
+    "Scala",
+    "Blazor"
+  ],
+  "projects": [
+    {
+      "name": "Clinic Scheduling Modernization",
+      "role": null,
+      "description": "Helped a full-service IT provider rebuild the appointment system used by a network of clinics, moving it off a legacy desktop tool toward a maintainable service. My part was wiring up the build and deployment flow and connecting the issue-tracking process so fixes reached staging quickly. The result gave front-desk teams a steadier system with far fewer manual database touch-ups.",
+      "technologies": [
+        "Jira",
+        "WCF",
+        "Microsoft SQL",
+        ".NET 6",
+        "Windows Forms"
+      ],
+      "start_date": null,
+      "end_date": null
+    }
+  ],
+  "certifications": []
+}

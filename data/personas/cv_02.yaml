@@ -1,0 +1,37 @@
+name: Nguyễn Hoàng An
+headline: Lập trình viên Backend
+email: nguyenhoangan.dev@example.com
+phone: 0900 000 102
+address: Quận Cầu Giấy, Hà Nội
+summary: Ba năm phát triển hệ thống web cho giáo dục và thương mại điện tử. Thích làm việc với những phần ít người để ý như phân quyền, đồng bộ dữ liệu và tốc độ truy vấn. Mong muốn tham gia nhóm sản phẩm có quy trình kiểm thử rõ ràng.
+experience:
+  - company: Công ty TNHH Giáo dục Số Sao Mai
+    title: Lập trình viên Backend
+    start_date: "2022-06"
+    is_current: true
+    bullets:
+      - Phát triển hệ thống quản lý lớp học bằng Django và MySQL, phục vụ 45 trung tâm.
+      - Thiết kế lại module phân quyền, giảm số lỗi truy cập sai dữ liệu từ 11 xuống 1 mỗi quý.
+      - Viết tài liệu API và hỗ trợ hai thực tập sinh.
+  - company: Công ty Cổ phần Thương mại Lá Xanh
+    title: Thực tập sinh lập trình
+    start_date: "2021-09"
+    end_date: "2022-05"
+    bullets:
+      - Xây dựng trang quản lý đơn hàng bằng Django.
+      - Sửa lỗi đồng bộ tồn kho giữa website và phần mềm bán hàng.
+education:
+  - {institution: Trường Đại học Bách khoa Hà Nội, degree: Kỹ sư, field: Kỹ thuật phần mềm, start_date: "2017", end_date: "2022", gpa: 3.12/4.0}
+projects:
+  - name: Lịch học thông minh
+    role: Trưởng nhóm
+    technologies: [Django REST Framework, Vue.js, MySQL]
+    description: Ứng dụng tự xếp lịch học, tránh trùng phòng và trùng giáo viên.
+skills:
+  Lập trình: [Python, JavaScript, SQL]
+  Công nghệ: [Django, Django REST Framework, MySQL, RabbitMQ, Docker, Git]
+  Kỹ năng mềm: [Làm việc nhóm, Viết tài liệu]
+certifications:
+  - {name: AWS Certified Cloud Practitioner, issuer: Amazon Web Services, date: "2024-03"}
+languages: ["Tiếng Anh: TOEIC 750"]
+hobbies: [Chạy bộ, Cờ vua]
