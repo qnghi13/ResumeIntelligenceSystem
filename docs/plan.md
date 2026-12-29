@@ -101,15 +101,15 @@ Task 1 ─┬─ Task 2 ──────────────┐
 - `PipelineConfig(chunking="tokens", retrieval="dense", vision="llm", rerank=False, top_k=5)`; `BASELINE`, `FINAL` (ban đầu bằng nhau). `run.py` dùng `FINAL`.
 - `Settings.load() -> Settings`; `main(argv: list[str]) -> int`
 
-- [ ] **Bước 1:** `git init`, viết `.gitignore` (gồm `.env`, `.ris/`) và commit cùng `docs/` trước mọi thứ khác.
-- [ ] **Bước 2:** Viết test, chạy `uv run pytest`, thấy FAIL:
+- [x] **Bước 1:** `git init`, viết `.gitignore` (gồm `.env`, `.ris/`) và commit cùng `docs/` trước mọi thứ khác.
+- [x] **Bước 2:** Viết test, chạy `uv run pytest`, thấy FAIL:
   - `test_extract_writes_one_valid_json_per_resume`: 2 file vào, 2 JSON ra, đều hợp lệ theo `resume.schema.json`
   - `test_ask_outputs_exact_contract_keys`: `set(line) == {"id", "answer", "citations", "answerable"}`
   - `test_schema_file_matches_models`: file schema trong repo bằng schema sinh từ model
   - `test_missing_input_dir_returns_exit_code_2`
-- [ ] **Bước 3:** Viết bốn lệnh trả kết quả giả hợp lệ. Chạy test, thấy PASS.
-- [ ] **Bước 4:** Viết `Dockerfile` (`python:3.12-slim`, `tesseract-ocr`, `tesseract-ocr-vie`, `ENTRYPOINT ["python", "run.py"]`) và CI chạy lint, test, build image.
-- [ ] **Bước 5:** Kiểm chứng: bốn lệnh chạy được bằng `python run.py` và bằng `docker run`, index còn giữa hai container khi mount `.ris`. Commit.
+- [x] **Bước 3:** Viết bốn lệnh trả kết quả giả hợp lệ. Chạy test, thấy PASS.
+- [x] **Bước 4:** Viết `Dockerfile` (`python:3.12-slim`, `tesseract-ocr`, `tesseract-ocr-vie`, `ENTRYPOINT ["python", "run.py"]`) và CI chạy lint, test, build image.
+- [x] **Bước 5:** Kiểm chứng: bốn lệnh chạy được bằng `python run.py` và bằng `docker run`, index còn giữa hai container khi mount `.ris`. Commit.
 
 **Xong khi:** clone sạch chạy được cả bốn lệnh theo đúng README.
 
@@ -179,14 +179,32 @@ Tổng: 12 dev + 12 test; G 9, R 5, P 8, C 2. Nếu CV thật có bố cục kh�
 - [ ] **Bước 1:** Test chuẩn hóa, thấy FAIL:
 
 ```python
-@pytest.mark.parametrize("raw,want", [
-    ("Tháng 3/2021", "2021-03"), ("03/2021", "2021-03"), ("Mar 2021", "2021-03"),
-    ("2021", "2021"), ("15/03/2021", "2021-03"), ("Hiện tại", None), ("", None)])
-def test_normalize_date(raw, want): assert normalize_date(raw) == want
+@pytest.mark.parametrize(
+    "raw,want",
+    [
+        ("Tháng 3/2021", "2021-03"),
+        ("03/2021", "2021-03"),
+        ("Mar 2021", "2021-03"),
+        ("2021", "2021"),
+        ("15/03/2021", "2021-03"),
+        ("Hiện tại", None),
+        ("", None),
+    ],
+)
+def test_normalize_date(raw, want):
+    assert normalize_date(raw) == want
 
-def test_phone_vn_prefix(): assert normalize_phone("+84 912 345 678") == normalize_phone("0912.345.678")
-def test_nfd_equals_nfc(): assert nfc("Nguye\u0302\u0303n") == "Nguyễn"
-def test_fold(): assert fold("Đặng Văn Ấn") == "dang van an"
+
+def test_phone_vn_prefix():
+    assert normalize_phone("+84 912 345 678") == normalize_phone("0912.345.678")
+
+
+def test_nfd_equals_nfc():
+    assert nfc("Nguye\u0302\u0303n") == "Nguyễn"
+
+
+def test_fold():
+    assert fold("Đặng Văn Ấn") == "dang van an"
 ```
 
 - [ ] **Bước 2:** Test metric, thấy FAIL: dự đoán trùng nhãn cho F1 = 1.0; thiếu 1 trong 4 kỹ năng cho recall 0.75, precision 1.0; thừa 1 cho precision 0.8 khi có 4 đúng; đảo thứ tự kinh nghiệm không đổi điểm; bịa email khi nhãn `null` tăng `fp`; thiếu cả CV thì mọi trường nhãn thành `fn`.

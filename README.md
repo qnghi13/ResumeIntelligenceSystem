@@ -1,0 +1,68 @@
+# Resume Intelligence System
+
+Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and answers questions
+about candidates, citing the resume and page. Resumes and questions can be in English or
+Vietnamese.
+
+> **Status: work in progress.** All four commands run and write valid output, but extraction,
+> search, answering and evaluation are placeholders for now.
+
+## Setup
+
+Copy the settings file first, then choose Docker or Python.
+
+```bash
+cp .env.example .env      # then fill in one API key
+```
+
+**Docker**
+
+```bash
+docker build -t resume-intelligence .
+```
+
+**Python 3.12**
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+# 1. Extract: one JSON file per resume, valid against resume.schema.json
+python run.py extract --input <dir> --output <dir>
+
+# 2. Index: accepts the extracted JSON folder or the original resumes
+python run.py index --input <dir>
+
+# 3. Ask: one JSON line per question
+python run.py ask --questions <file.jsonl> --output <answers.jsonl>
+
+# 4. Evaluate: reproduces every metric in REPORT.md
+python run.py eval --labels labels/ --output metrics.json
+```
+
+With Docker, replace `python run.py` with the command below. It mounts the repository, so inputs,
+outputs and the index (`.ris/`) stay on your machine between runs. Keep input folders inside the
+repository, or mount them with another `-v`.
+
+```bash
+docker run --rm --env-file .env -u "$(id -u):$(id -g)" -v "$PWD:/app" resume-intelligence <command>
+```
+
+Each line of the questions file looks like `{"id": "q1", "question": "Who knows Python?"}`.
+
+Exit codes: `0` success, `2` missing input or wrong arguments.
+
+## Development
+
+```bash
+uv sync
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+After changing `ris/schema.py`, run `uv run python -m ris.schema` to regenerate
+`resume.schema.json`.

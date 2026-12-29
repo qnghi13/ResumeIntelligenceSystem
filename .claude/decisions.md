@@ -1,0 +1,17 @@
+# Nhật ký quyết định
+
+Chỉ thêm, không sửa dòng cũ. Nếu đổi ý, thêm dòng mới và ghi "thay cho Dxx".
+
+| # | Ngày | Quyết định | Vì sao |
+|---|---|---|---|
+| D01 | 29/12 | Kiến trúc kết hợp: text gốc cho PDF có text, vision LLM cho scan/ảnh, Tesseract dự phòng | Trích dẫn chính xác, chịu được bố cục phức tạp |
+| D02 | 29/12 | Groq là nhà cung cấp chính, Gemini dự phòng, đổi bằng `.env` | Người dùng có gói Groq Developer. Trang tài liệu Groq mâu thuẫn về giới hạn, phải đo thật ở Task 2 |
+| D03 | 29/12 | Embedding chạy local | Groq không có model embedding; chỉ cần một API key |
+| D04 | 29/12 | `index --input` nhận cả thư mục JSON và thư mục CV gốc | Đề không nói rõ thư mục nào |
+| D05 | 29/12 | Chỉ tiếng Anh và tiếng Việt | Người dùng phải tự kiểm được nhãn |
+| D06 | 29/12 | 24 CV đợt 1 (12 dev + 12 test); 16 CV đợt 2 vào hết test | Dev không đổi nên số đo trước đó vẫn so sánh được |
+| D07 | 29/12 | Dùng 10 CV từ `resume-parsing-vision` (CC BY 4.0) | Dữ liệu tổng hợp, giấy phép rõ, đa dạng hơn CV tự sinh |
+| D08 | 29/12 | `eval` mặc định phát lại phản hồi LLM đã ghi; `--live` gọi thật | Tái tạo đúng số kể cả khi không có key |
+| D09 | 29/12 | Claude tự làm tuần tự, dừng sau mỗi task cho người dùng duyệt | Người dùng muốn kiểm soát chất lượng từng bước |
+| D10 | 29/12 | Tiến độ ghi ở `.claude/progress.md`, thay cho thư mục `.superpowers/` của skill | Người dùng muốn quản lý giữa các phiên trong `.claude` |
+| D11 | 29/12 | Docker mount cả repo vào `/app` | Index `.ris/` và kết quả còn lại trên máy sau mỗi lần chạy |
