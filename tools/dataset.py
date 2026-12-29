@@ -40,7 +40,7 @@ SLOTS = {
         "public_template",
         "billryan",
         "manual",
-        note="tilted and blurred",
+        note="tilted, uneven light",
     ),
     "cv_12": Slot("dev", "text_pdf", "multi_column", "en", "generated", "sidebar", "copy"),
     # test

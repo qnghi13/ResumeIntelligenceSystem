@@ -605,6 +605,70 @@
       }
     ]
   },
+  "cv_11": {
+    "name": "Vũ Minh Khôi",
+    "email": "khoi.vuminh@example.com",
+    "phone": "0900 000 111",
+    "education": [
+      {
+        "institution": "Trường Đại học Kinh tế TP. Hồ Chí Minh",
+        "degree": "Cử nhân",
+        "field": "Hệ thống thông tin quản lý",
+        "start_date": "2016",
+        "end_date": "2020",
+        "gpa": "3.35/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Ngân hàng TMCP Đồng Xanh",
+        "title": "Chuyên viên phân tích dữ liệu",
+        "start_date": "2022-02",
+        "end_date": null,
+        "is_current": true,
+        "description": "Xây dựng 14 báo cáo Power BI theo dõi nợ quá hạn cho khối bán lẻ.\nViết truy vấn SQL thay cho quy trình tổng hợp Excel thủ công, tiết kiệm khoảng 12 giờ mỗi tuần.\nPhối hợp với phòng rủi ro để thống nhất định nghĩa 26 chỉ số."
+      },
+      {
+        "company": "Công ty Nghiên cứu Thị trường Hải Đăng",
+        "title": "Trợ lý phân tích",
+        "start_date": "2020-08",
+        "end_date": "2022-01",
+        "is_current": false,
+        "description": "Làm sạch dữ liệu khảo sát và trình bày kết quả cho khách hàng ngành tiêu dùng."
+      }
+    ],
+    "skills": [
+      "SQL",
+      "Power BI",
+      "Excel",
+      "Python",
+      "pandas",
+      "Thống kê",
+      "Phân tích nợ quá hạn",
+      "Trực quan hóa dữ liệu"
+    ],
+    "projects": [
+      {
+        "name": "Dự báo lượng khách đến chi nhánh",
+        "role": null,
+        "description": "Mô hình dự báo theo tuần, sai số trung bình 9%, dùng để xếp ca giao dịch viên.",
+        "technologies": [
+          "Python",
+          "pandas",
+          "Prophet"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Microsoft Certified Power BI Data Analyst Associate",
+        "issuer": "Microsoft",
+        "date": "2023-08"
+      }
+    ]
+  },
   "cv_12": {
     "name": "Nguyen Van An",
     "email": "an.nguyenvan@example.com",

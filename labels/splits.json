@@ -81,6 +81,16 @@
       "wave": 1,
       "note": "long"
     },
+    "cv_11": {
+      "split": "dev",
+      "type": "image",
+      "layout": "single_column",
+      "language": "vi",
+      "source": "public_template",
+      "template": "billryan",
+      "wave": 1,
+      "note": "tilted, uneven light"
+    },
     "cv_12": {
       "split": "dev",
       "type": "text_pdf",
