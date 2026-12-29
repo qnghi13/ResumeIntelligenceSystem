@@ -15,3 +15,6 @@ Chỉ thêm, không sửa dòng cũ. Nếu đổi ý, thêm dòng mới và ghi 
 | D09 | 29/12 | Claude tự làm tuần tự, dừng sau mỗi task cho người dùng duyệt | Người dùng muốn kiểm soát chất lượng từng bước |
 | D10 | 29/12 | Tiến độ ghi ở `.claude/progress.md`, thay cho thư mục `.superpowers/` của skill | Người dùng muốn quản lý giữa các phiên trong `.claude` |
 | D11 | 29/12 | Docker mount cả repo vào `/app` | Index `.ris/` và kết quả còn lại trên máy sau mỗi lần chạy |
+| D12 | 29/12 | Giữ Groq, không cần đổi nhà cung cấp | Đo thật: 500.000 lượt/ngày, 250.000 token/phút mỗi model. Đọc đúng 91/91 từ tiếng Việt trên ảnh sạch, 90/91 trên ảnh nghiêng và mờ (ảnh tự tạo, chưa phải ảnh chụp thật) |
+| D13 | 29/12 | Chế độ `replay` có key thì tự ghi bản ghi còn thiếu; `live` luôn gọi lại | Chạy lại sau khi đổi một phần chỉ tốn tiền cho phần thay đổi |
+| D14 | 29/12 | Ngân sách tính trên tổng đã chi, lưu ở `.ris/cost.jsonl` | Giới hạn 4 USD là cho cả dự án, không phải mỗi lần chạy |

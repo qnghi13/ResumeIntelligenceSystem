@@ -3,7 +3,7 @@ from pathlib import Path
 
 import jsonschema
 
-from ris.schema import Resume, Source, json_schema
+from ris.schema import Resume, Source, extraction_schema, json_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_KEYS = {
@@ -35,3 +35,10 @@ def test_empty_resume_is_valid_and_records_the_error():
     assert record["name"] is None
     assert record["skills"] == []
     assert record["meta"]["errors"] == ["cannot open file"]
+
+
+def test_llm_schema_has_only_resume_fields():
+    schema = extraction_schema()
+
+    assert set(schema["properties"]) == REQUIRED_KEYS == set(schema["required"])
+    assert "default" not in json.dumps(schema)

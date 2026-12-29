@@ -70,8 +70,8 @@ class Meta(_Model):
     latency_s: float = 0.0
 
 
-class Resume(_Model):
-    """Dates are `YYYY-MM` or `YYYY`. A missing value is null or an empty list."""
+class ResumeFields(_Model):
+    """What is read from a resume. Dates are `YYYY-MM` or `YYYY`; missing is null or empty."""
 
     name: str | None = None
     email: str | None = None
@@ -81,6 +81,9 @@ class Resume(_Model):
     skills: list[str] = []
     projects: list[Project] = []
     certifications: list[Certification] = []
+
+
+class Resume(ResumeFields):
     source: Source
     meta: Meta = Meta()
 
@@ -91,6 +94,21 @@ class Resume(_Model):
 
 def json_schema() -> dict:
     return Resume.model_json_schema(mode="serialization")
+
+
+def extraction_schema() -> dict:
+    """Schema sent to the LLM: resume fields only, without the `default` and `title` noise."""
+
+    def clean(node, inside_properties=False):
+        if isinstance(node, dict):
+            return {
+                key: clean(value, inside_properties=key in {"properties", "$defs"})
+                for key, value in node.items()
+                if inside_properties or key not in {"default", "title", "description"}
+            }
+        return [clean(item) for item in node] if isinstance(node, list) else node
+
+    return clean(ResumeFields.model_json_schema(mode="serialization"))
 
 
 if __name__ == "__main__":

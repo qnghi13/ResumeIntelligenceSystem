@@ -56,6 +56,23 @@ Each line of the questions file looks like `{"id": "q1", "question": "Who knows 
 
 Exit codes: `0` success, `2` missing input or wrong arguments.
 
+## Models
+
+| Job | Groq (default) | Gemini |
+|---|---|---|
+| Read scanned pages and photos | `qwen/qwen3.8-27b` | `gemini-3.5-flash-lite` |
+| Extract fields, answer questions | `openai/gpt-oss-120b` | `gemini-3.5-flash-lite` |
+| Judge answers in `eval` | `qwen/qwen3.8-27b` | `gemini-3.5-flash-lite` |
+
+Set `LLM_PROVIDER` in `.env` to switch. Only the Groq models have been tested so far.
+
+To check a key, its rate limits and the reading quality for about USD 0.01, run
+`uv run python -m tools.probe_limits`. On 2026-12-29 our Groq Developer key reported 500,000
+requests per day and 250,000 tokens per minute for each model. Smaller limits also work: the client
+waits and retries when the provider asks it to.
+
+Answers are cached in `.ris/cache`, so repeating a command does not pay twice.
+
 ## Development
 
 ```bash

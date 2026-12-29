@@ -125,9 +125,9 @@ Task 1 ─┬─ Task 2 ──────────────┐
 
 **Quyết định:** khóa cache là SHA-256 của model + prompt + schema + `cache_id`. `cache_id` là SHA-256 của file CV + số trang, không phải pixel, vì ảnh render có thể khác giữa các máy. `RIS_MAX_COST_USD` trống nghĩa là không giới hạn, để không chặn máy chấm; `.env` của ta đặt 4.
 
-- [ ] **Bước 1:** Test, thấy FAIL: `test_retries_after_429_using_retry_after`, `test_same_request_hits_cache_once`, `test_replay_miss_without_key_raises_LLMUnavailable`, `test_replay_returns_recorded_cost_and_latency`, `test_budget_stops_before_call`, `test_invalid_json_is_retried_once`, `test_api_key_never_in_recorded_files`.
-- [ ] **Bước 2:** Đọc tài liệu Groq và Gemini về endpoint tương thích OpenAI, JSON Schema nghiêm ngặt và mức suy luận của `gpt-oss`. Viết `ris/llm.py`. Chạy test, thấy PASS.
-- [ ] **Bước 3 (cần U1):** `python tools/probe_limits.py` gọi mỗi model một lần, in giới hạn thật từ header, chi phí, kết quả JSON Schema và một ảnh chữ tiếng Việt. Ghi kết quả vào README. Commit.
+- [x] **Bước 1:** Test, thấy FAIL: `test_retries_after_429_using_retry_after`, `test_same_request_hits_cache_once`, `test_replay_miss_without_key_raises_LLMUnavailable`, `test_replay_returns_recorded_cost_and_latency`, `test_budget_stops_before_call`, `test_invalid_json_is_retried_once`, `test_api_key_never_in_recorded_files`.
+- [x] **Bước 2:** Đọc tài liệu Groq và Gemini về endpoint tương thích OpenAI, JSON Schema nghiêm ngặt và mức suy luận của `gpt-oss`. Viết `ris/llm.py`. Chạy test, thấy PASS.
+- [x] **Bước 3 (cần U1):** `python tools/probe_limits.py` gọi mỗi model một lần, in giới hạn thật từ header, chi phí, kết quả JSON Schema và một ảnh chữ tiếng Việt. Ghi kết quả vào README. Commit.
 
 **Điểm quyết định:** nếu giới hạn thật dưới khoảng 200 lượt/ngày, hoặc model đọc ảnh chép sai dấu tiếng Việt nhiều, dừng lại và chọn lại nhà cung cấp trước Task 6.
 

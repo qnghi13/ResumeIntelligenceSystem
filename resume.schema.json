@@ -411,7 +411,6 @@
     }
   },
   "additionalProperties": false,
-  "description": "Dates are `YYYY-MM` or `YYYY`. A missing value is null or an empty list.",
   "properties": {
     "name": {
       "anyOf": [
