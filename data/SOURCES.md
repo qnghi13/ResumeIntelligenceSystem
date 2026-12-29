@@ -13,7 +13,7 @@ domain `example.com`. `data/originals/` keeps the clean version of each resume b
 | cv_14 | [deedy/Deedy-Resume](https://github.com/deedy/Deedy-Resume) at `6d06ba7` | Apache 2.0 |
 | cv_15 | [jankapunkt/latexcv](https://github.com/jankapunkt/latexcv) at `c4284b2`, `sidebar` | MIT |
 | cv_23 | [posquit0/Awesome-CV](https://github.com/posquit0/Awesome-CV) at `6701180` | LPPL 1.3c |
-| cv_03, 21 | Written by the author (waiting) | This repository |
+| cv_03, 21 | Designed by the author in Word, fictional content (cv_21 waiting) | This repository |
 | cv_08, 16 | Real resumes used with consent, contact details replaced (waiting) | Used with permission |
 
 Changes made to the public dataset: labels were converted to our schema, and cv_04 and cv_17 were

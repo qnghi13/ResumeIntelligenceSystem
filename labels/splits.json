@@ -21,6 +21,16 @@
       "wave": 1,
       "note": ""
     },
+    "cv_03": {
+      "split": "dev",
+      "type": "text_pdf",
+      "layout": "designed",
+      "language": "vi",
+      "source": "author_made",
+      "template": "author_a",
+      "wave": 1,
+      "note": ""
+    },
     "cv_04": {
       "split": "dev",
       "type": "scanned_pdf",

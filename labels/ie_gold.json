@@ -142,6 +142,54 @@
       }
     ]
   },
+  "cv_03": {
+    "name": "Trần Ngọc Lượng",
+    "email": "tranluong@example.com",
+    "phone": "0900 000 000",
+    "education": [
+      {
+        "institution": "Trường Đại học Kinh tế TPHCM",
+        "degree": "Cử nhân",
+        "field": "Quản trị Nhân lực",
+        "start_date": "2018",
+        "end_date": "2022",
+        "gpa": "3.3/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần ABC",
+        "title": "Chuyên viên Nhân sự",
+        "start_date": "2024-03",
+        "end_date": null,
+        "is_current": true,
+        "description": "Tuyển trung bình 12 vị trí mỗi tháng, rút ngắn thời gian tuyển từ 40 xuống 28 ngày.\nTính lương, thuế TNCN và bảo hiểm cho 350 nhân viên.\nXây dựng chương trình hội nhập 60 ngày, giảm tỷ lệ nghỉ việc trong thử việc từ 18% xuống 10%.\nPhối hợp với trưởng bộ phận triển khai đánh giá KPI hằng quý."
+      },
+      {
+        "company": "Công ty TNHH XYZ",
+        "title": "Nhân viên Hành chính – Nhân sự",
+        "start_date": "2022-07",
+        "end_date": "2024-02",
+        "is_current": false,
+        "description": "Đăng tin, sàng lọc hồ sơ và sắp xếp phỏng vấn cho khối cửa hàng.\nQuản lý hợp đồng, hồ sơ và dữ liệu chấm công của 120 nhân viên.\nTổ chức 6 khóa đào tạo nội bộ và hoạt động gắn kết mỗi năm."
+      }
+    ],
+    "skills": [
+      "Tuyển dụng",
+      "phỏng vấn",
+      "Tiền lương",
+      "phúc lợi (C&B)",
+      "Đào tạo",
+      "hội nhập",
+      "Bộ luật Lao động",
+      "BHXH",
+      "Excel",
+      "PivotTable",
+      "XLOOKUP"
+    ],
+    "projects": [],
+    "certifications": []
+  },
   "cv_04": {
     "name": "Trent Whitlock",
     "email": "trent.whitlock@example.com",
