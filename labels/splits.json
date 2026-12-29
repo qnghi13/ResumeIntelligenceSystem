@@ -1,0 +1,185 @@
+{
+  "test_locked": false,
+  "resumes": {
+    "cv_01": {
+      "split": "dev",
+      "type": "text_pdf",
+      "layout": "single_column",
+      "language": "en",
+      "source": "public_template",
+      "template": "jakegut",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_02": {
+      "split": "dev",
+      "type": "text_pdf",
+      "layout": "multi_column",
+      "language": "vi",
+      "source": "generated",
+      "template": "sidebar",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_04": {
+      "split": "dev",
+      "type": "scanned_pdf",
+      "layout": "single_column",
+      "language": "en",
+      "source": "public_dataset",
+      "template": "classic",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_05": {
+      "split": "dev",
+      "type": "scanned_pdf",
+      "layout": "multi_column",
+      "language": "vi",
+      "source": "generated",
+      "template": "split",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_07": {
+      "split": "dev",
+      "type": "image",
+      "layout": "single_column",
+      "language": "en",
+      "source": "public_dataset",
+      "template": "classic",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_09": {
+      "split": "dev",
+      "type": "image",
+      "layout": "designed",
+      "language": "vi",
+      "source": "generated",
+      "template": "cards",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_10": {
+      "split": "dev",
+      "type": "text_pdf",
+      "layout": "single_column",
+      "language": "en",
+      "source": "generated",
+      "template": "report",
+      "wave": 1,
+      "note": "long"
+    },
+    "cv_12": {
+      "split": "dev",
+      "type": "text_pdf",
+      "layout": "multi_column",
+      "language": "en",
+      "source": "generated",
+      "template": "sidebar",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_13": {
+      "split": "test",
+      "type": "text_pdf",
+      "layout": "single_column",
+      "language": "vi",
+      "source": "generated",
+      "template": "plain",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_14": {
+      "split": "test",
+      "type": "text_pdf",
+      "layout": "multi_column",
+      "language": "en",
+      "source": "public_template",
+      "template": "deedy",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_15": {
+      "split": "test",
+      "type": "text_pdf",
+      "layout": "designed",
+      "language": "en",
+      "source": "public_template",
+      "template": "latexcv",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_17": {
+      "split": "test",
+      "type": "scanned_pdf",
+      "layout": "multi_column",
+      "language": "en",
+      "source": "public_dataset",
+      "template": "rpv_sidebar",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_18": {
+      "split": "test",
+      "type": "scanned_pdf",
+      "layout": "designed",
+      "language": "vi",
+      "source": "generated",
+      "template": "band",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_19": {
+      "split": "test",
+      "type": "image",
+      "layout": "single_column",
+      "language": "vi",
+      "source": "generated",
+      "template": "form",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_20": {
+      "split": "test",
+      "type": "image",
+      "layout": "multi_column",
+      "language": "en",
+      "source": "public_dataset",
+      "template": "two_column",
+      "wave": 1,
+      "note": ""
+    },
+    "cv_22": {
+      "split": "test",
+      "type": "text_pdf",
+      "layout": "single_column",
+      "language": "vi",
+      "source": "generated",
+      "template": "plain",
+      "wave": 1,
+      "note": "missing information"
+    },
+    "cv_23": {
+      "split": "test",
+      "type": "text_pdf",
+      "layout": "single_column",
+      "language": "mixed",
+      "source": "public_template",
+      "template": "awesome",
+      "wave": 1,
+      "note": "mixed languages"
+    },
+    "cv_24": {
+      "split": "test",
+      "type": "image",
+      "layout": "multi_column",
+      "language": "en",
+      "source": "public_dataset",
+      "template": "rpv_sidebar",
+      "wave": 1,
+      "note": ""
+    }
+  }
+}

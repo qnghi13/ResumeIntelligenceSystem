@@ -1,0 +1,1215 @@
+{
+  "cv_01": {
+    "name": "Daniel Tran",
+    "email": "daniel.tran@example.com",
+    "phone": "+84 900 000 101",
+    "education": [
+      {
+        "institution": "Ho Chi Minh City University of Technology",
+        "degree": "Bachelor of Engineering",
+        "field": "Computer Science",
+        "start_date": "2018-09",
+        "end_date": "2022-11",
+        "gpa": "8.1/10"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Lotus Ledger",
+        "title": "Backend Engineer",
+        "start_date": "2023-04",
+        "end_date": null,
+        "is_current": true,
+        "description": "Own the invoicing API, written in FastAPI and PostgreSQL, which serves 1,200 small businesses.\nCut the slowest report from 14 seconds to under 2 by replacing per-row queries with a single aggregate and one partial index.\nMoved nightly exports from cron scripts to Celery workers backed by Redis, so a failed export retries on its own.\nReview about five pull requests a week and wrote the team's checklist for database migrations."
+      },
+      {
+        "company": "Riverstone Labs",
+        "title": "Junior Python Developer",
+        "start_date": "2022-07",
+        "end_date": "2023-03",
+        "is_current": false,
+        "description": "Built REST endpoints in Flask for a warehouse stock application used by three clients.\nAdded the first automated tests to the project and ran them in GitLab CI on every merge request."
+      }
+    ],
+    "skills": [
+      "Python",
+      "SQL",
+      "Bash",
+      "FastAPI",
+      "Flask",
+      "SQLAlchemy",
+      "Celery",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Git",
+      "GitLab CI",
+      "AWS EC2",
+      "AWS S3"
+    ],
+    "projects": [
+      {
+        "name": "Bus Stop Finder",
+        "role": null,
+        "description": "Small web service that returns the five nearest bus stops to a location, using open city data.",
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "PostGIS",
+          "Docker"
+        ],
+        "start_date": "2024-02",
+        "end_date": null
+      },
+      {
+        "name": "Slow Query Notebook",
+        "role": null,
+        "description": "Collection of twenty query plans with notes on why each was slow and what fixed it.",
+        "technologies": [
+          "PostgreSQL",
+          "Python"
+        ],
+        "start_date": "2023-08",
+        "end_date": null
+      }
+    ],
+    "certifications": []
+  },
+  "cv_02": {
+    "name": "Nguyễn Hoàng An",
+    "email": "nguyenhoangan.dev@example.com",
+    "phone": "0900 000 102",
+    "education": [
+      {
+        "institution": "Trường Đại học Bách khoa Hà Nội",
+        "degree": "Kỹ sư",
+        "field": "Kỹ thuật phần mềm",
+        "start_date": "2017",
+        "end_date": "2022",
+        "gpa": "3.12/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty TNHH Giáo dục Số Sao Mai",
+        "title": "Lập trình viên Backend",
+        "start_date": "2022-06",
+        "end_date": null,
+        "is_current": true,
+        "description": "Phát triển hệ thống quản lý lớp học bằng Django và MySQL, phục vụ 45 trung tâm.\nThiết kế lại module phân quyền, giảm số lỗi truy cập sai dữ liệu từ 11 xuống 1 mỗi quý.\nViết tài liệu API và hỗ trợ hai thực tập sinh."
+      },
+      {
+        "company": "Công ty Cổ phần Thương mại Lá Xanh",
+        "title": "Thực tập sinh lập trình",
+        "start_date": "2021-09",
+        "end_date": "2022-05",
+        "is_current": false,
+        "description": "Xây dựng trang quản lý đơn hàng bằng Django.\nSửa lỗi đồng bộ tồn kho giữa website và phần mềm bán hàng."
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "SQL",
+      "Django",
+      "Django REST Framework",
+      "MySQL",
+      "RabbitMQ",
+      "Docker",
+      "Git",
+      "Làm việc nhóm",
+      "Viết tài liệu"
+    ],
+    "projects": [
+      {
+        "name": "Lịch học thông minh",
+        "role": "Trưởng nhóm",
+        "description": "Ứng dụng tự xếp lịch học, tránh trùng phòng và trùng giáo viên.",
+        "technologies": [
+          "Django REST Framework",
+          "Vue.js",
+          "MySQL"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Cloud Practitioner",
+        "issuer": "Amazon Web Services",
+        "date": "2024-03"
+      }
+    ]
+  },
+  "cv_04": {
+    "name": "Trent Whitlock",
+    "email": "trent.whitlock@example.com",
+    "phone": "+1 555-0103",
+    "education": [
+      {
+        "institution": "Riverbend State College",
+        "degree": "Bachelor of Science",
+        "field": "Information Technology",
+        "start_date": "2020",
+        "end_date": "2024",
+        "gpa": null
+      },
+      {
+        "institution": "Maple Hollow Community College",
+        "degree": "Associate of Applied Science",
+        "field": "Network Administration",
+        "start_date": "2018",
+        "end_date": "2020",
+        "gpa": null
+      },
+      {
+        "institution": "Northgate Technical Academy",
+        "degree": "Diploma",
+        "field": "Systems and Server Support",
+        "start_date": "2016",
+        "end_date": "2018",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Brightpath Infrastructure Group",
+        "title": "Junior System Administrator",
+        "start_date": "2025-07",
+        "end_date": null,
+        "is_current": true,
+        "description": "Support a mid-sized server environment, handling user provisioning, patch cycles, and routine backup verification. Help maintain monitoring and respond to first-line infrastructure alerts during business hours. Document common procedures so the wider team can resolve recurring issues faster."
+      },
+      {
+        "company": "Cedarline IT Services",
+        "title": "IT Support Technician",
+        "start_date": "2025-01",
+        "end_date": "2025-07",
+        "is_current": false,
+        "description": "Provided desktop and server support for internal staff, resolving access, connectivity, and hardware tickets. Assisted the systems team with scheduled maintenance windows and software rollouts. Built simple scripts to automate repetitive account-setup tasks."
+      }
+    ],
+    "skills": [
+      "MySQL",
+      "Traefik",
+      "CI/CD (Gitlab, Jenkins)",
+      "Golang",
+      "Docker",
+      "Gitlab",
+      "Linux",
+      "Ansible",
+      "Windows Forms",
+      "WCF",
+      "C"
+    ],
+    "projects": [
+      {
+        "name": "Plant Floor Provisioning Toolkit",
+        "role": null,
+        "description": "Helped stand up a provisioning and deployment pipeline for control systems on a heavy-machinery production line. Focused on consistent build and rollout steps so factory workstations stayed in a known configuration. Coordinated with engineers to test changes safely before they reached the floor.",
+        "technologies": [
+          "Delphi",
+          "CI/CD (Gitlab, Jenkins)",
+          "Spring",
+          ".NET 7"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "Compliance Data Integration Portal",
+        "role": null,
+        "description": "Supported a cross-domain portal linking pharmaceutical batch records with accounting workflows as a data specialist. Helped wire data feeds and validation steps so reports reconciled cleanly across both sides. Assisted with cloud environment setup and the mobile-facing components.",
+        "technologies": [
+          "Azure",
+          "Xamarin/MAUI",
+          "Unity",
+          "Vue.js",
+          "CI/CD (Gitlab, Jenkins)"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "AI Model Operations Sandbox",
+        "role": null,
+        "description": "Built and maintained a self-service sandbox for an AI research group to experiment with model pipelines. Automated provisioning of compute nodes and database backends so teams could spin up isolated environments. Kept the environment hardened and monitored for resource overruns.",
+        "technologies": [
+          "Rust",
+          "Ansible",
+          "Microsoft SQL",
+          "Avalonia"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Foundations of Systems Administration",
+        "issuer": null,
+        "date": "2026-04"
+      },
+      {
+        "name": "Cloud Infrastructure Essentials",
+        "issuer": null,
+        "date": "2026-04"
+      }
+    ]
+  },
+  "cv_05": {
+    "name": "Trần Thị Bích Ngọc",
+    "email": "bichngoc.tran@example.com",
+    "phone": "(090) 0000.105",
+    "education": [
+      {
+        "institution": "Trường Đại học Ngoại ngữ - Đại học Đà Nẵng",
+        "degree": "Cử nhân",
+        "field": "Sư phạm tiếng Anh",
+        "start_date": "2012",
+        "end_date": "2016",
+        "gpa": null
+      },
+      {
+        "institution": "Trường Đại học Sư phạm Huế",
+        "degree": "Thạc sĩ",
+        "field": "Lý luận và phương pháp dạy học tiếng Anh",
+        "start_date": "2020",
+        "end_date": "2022",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Trường THCS Hoa Phượng",
+        "title": "Giáo viên tiếng Anh",
+        "start_date": "2019-08",
+        "end_date": null,
+        "is_current": true,
+        "description": "Dạy tiếng Anh khối 8 và 9, trung bình 19 tiết mỗi tuần.\nPhụ trách câu lạc bộ tiếng Anh với 60 học sinh.\nBiên soạn bộ bài tập phát âm được tổ chuyên môn dùng chung."
+      },
+      {
+        "company": "Trung tâm Ngoại ngữ Cầu Vồng",
+        "title": "Giáo viên bán thời gian",
+        "start_date": "2017-06",
+        "end_date": "2019-07",
+        "is_current": false,
+        "description": "Dạy lớp giao tiếp cho người đi làm và lớp luyện thi IELTS mức 5.0 đến 6.0.\nThiết kế bài kiểm tra đầu vào."
+      }
+    ],
+    "skills": [
+      "Soạn giáo án",
+      "Quản lý lớp học",
+      "Dạy phát âm",
+      "PowerPoint",
+      "Google Classroom",
+      "Canva"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "IELTS 7.5",
+        "issuer": "British Council",
+        "date": "2023-05"
+      },
+      {
+        "name": "TESOL",
+        "issuer": "Trinity College London",
+        "date": "2017-03"
+      }
+    ]
+  },
+  "cv_07": {
+    "name": "Greer Castellano",
+    "email": "greer.castellano@example.com",
+    "phone": "+1 555-0167",
+    "education": [
+      {
+        "institution": "Scioto Valley University",
+        "degree": "Bachelor of Science",
+        "field": "Information Technology",
+        "start_date": "2021",
+        "end_date": "2024",
+        "gpa": null
+      },
+      {
+        "institution": "Maumee Technical College",
+        "degree": "Associate of Applied Science",
+        "field": "Systems and Network Support",
+        "start_date": "2019",
+        "end_date": "2021",
+        "gpa": null
+      },
+      {
+        "institution": "Keystone Coding Academy",
+        "degree": "Certificate",
+        "field": "DevOps and Automation Fundamentals",
+        "start_date": "2015",
+        "end_date": "2019",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Brightford Cloud Solutions",
+        "title": "Junior DevOps Engineer",
+        "start_date": "2025-04",
+        "end_date": null,
+        "is_current": true,
+        "description": "Support the deployment pipelines and monitoring for a small team of product developers. I handle routine releases, keep build agents healthy, and document the steps that used to live only in senior engineers' heads. Recently automated the environment setup so new hires can spin up a working stack on day one."
+      }
+    ],
+    "skills": [
+      "Docker Swarm",
+      "Golang",
+      "Azure",
+      "Gitlab",
+      "Confluence",
+      "Communication",
+      "CI/CD (Gitlab, Jenkins)",
+      "Scala",
+      "Blazor"
+    ],
+    "projects": [
+      {
+        "name": "Clinic Scheduling Modernization",
+        "role": null,
+        "description": "Helped a full-service IT provider rebuild the appointment system used by a network of clinics, moving it off a legacy desktop tool toward a maintainable service. My part was wiring up the build and deployment flow and connecting the issue-tracking process so fixes reached staging quickly. The result gave front-desk teams a steadier system with far fewer manual database touch-ups.",
+        "technologies": [
+          "Jira",
+          "WCF",
+          "Microsoft SQL",
+          ".NET 6",
+          "Windows Forms"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": []
+  },
+  "cv_09": {
+    "name": "Phạm Thu Hà",
+    "email": "phamthuha.dd@example.com",
+    "phone": "0900-000-109",
+    "education": [
+      {
+        "institution": "Trường Đại học Y Dược Cần Thơ",
+        "degree": "Cử nhân",
+        "field": "Điều dưỡng",
+        "start_date": "2015",
+        "end_date": "2019",
+        "gpa": "Khá"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Bệnh viện Đa khoa Phương Nam",
+        "title": "Điều dưỡng viên khoa Hồi sức",
+        "start_date": "2021-03",
+        "end_date": null,
+        "is_current": true,
+        "description": "Theo dõi và chăm sóc 4 đến 6 bệnh nhân nặng mỗi ca.\nHướng dẫn điều dưỡng mới về kiểm soát nhiễm khuẩn."
+      },
+      {
+        "company": "Phòng khám Gia đình An Tâm",
+        "title": "Điều dưỡng viên",
+        "start_date": "2019-10",
+        "end_date": "2021-02",
+        "is_current": false,
+        "description": "Lấy mẫu xét nghiệm, tiêm truyền và tư vấn sau khám."
+      }
+    ],
+    "skills": [
+      "Chăm sóc hồi sức",
+      "Tiêm truyền",
+      "Kiểm soát nhiễm khuẩn",
+      "Giao tiếp với người nhà"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Chứng chỉ hành nghề điều dưỡng",
+        "issuer": "Sở Y tế Cần Thơ",
+        "date": "2020-07"
+      },
+      {
+        "name": "Hồi sinh tim phổi nâng cao",
+        "issuer": null,
+        "date": "2022-11"
+      }
+    ]
+  },
+  "cv_10": {
+    "name": "Vikram S. Nair",
+    "email": "vikram.nair@example.com",
+    "phone": "+91 555 010 1100",
+    "education": [
+      {
+        "institution": "Indian Institute of Science",
+        "degree": "Master of Engineering",
+        "field": "Software Systems",
+        "start_date": "2006",
+        "end_date": "2008",
+        "gpa": "7.2/8.0"
+      },
+      {
+        "institution": "Anna University",
+        "degree": "Bachelor of Engineering",
+        "field": "Computer Science and Engineering",
+        "start_date": "2002",
+        "end_date": "2006",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Meridian Payments",
+        "title": "Principal Software Architect",
+        "start_date": "2019-02",
+        "end_date": null,
+        "is_current": true,
+        "description": "Set the technical direction for a card payment platform built by nine teams.\nSplit a Java monolith into eleven services over three years, without a planned outage longer than ten minutes.\nIntroduced event streaming with Apache Kafka, which removed a nightly reconciliation job that often failed.\nChair the weekly design review and keep a public record of every decision and its cost.\nMentor six senior engineers, two of whom now lead their own teams.\nNegotiated a cloud contract on AWS that lowered the yearly bill by 22 percent."
+      },
+      {
+        "company": "Kestrel Travel Systems",
+        "title": "Lead Engineer",
+        "start_date": "2014-06",
+        "end_date": "2019-01",
+        "is_current": false,
+        "description": "Led a team of eight that rebuilt hotel search in Python and Elasticsearch.\nBrought median search time from 1.9 seconds to 300 milliseconds.\nSet up the first on-call rotation, runbooks and blameless incident reviews.\nHired eleven engineers and designed the practical interview the company still uses.\nRan the migration from a hosted data centre to AWS, moving 140 virtual machines in five months."
+      },
+      {
+        "company": "Kestrel Travel Systems",
+        "title": "Senior Software Engineer",
+        "start_date": "2011-04",
+        "end_date": "2014-05",
+        "is_current": false,
+        "description": "Wrote the booking engine that connected to 27 airline suppliers with different data formats.\nReplaced hand-written XML parsing with generated code and removed about 9,000 lines.\nBuilt a replay tool that let the team test new releases against a full day of real traffic."
+      },
+      {
+        "company": "Metro Ticketing Authority",
+        "title": "Software Engineer",
+        "start_date": "2008-07",
+        "end_date": "2011-03",
+        "is_current": false,
+        "description": "Developed the back office for smart card tickets in Java and Oracle Database.\nWrote the fare calculation library, including transfers, passes and student discounts.\nSupported the launch of 38 stations and was on site for the first week of operation."
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "Go",
+      "SQL",
+      "PostgreSQL",
+      "Oracle Database",
+      "Elasticsearch",
+      "Apache Kafka",
+      "Redis",
+      "AWS",
+      "Kubernetes",
+      "Terraform",
+      "Docker",
+      "System design",
+      "Technical writing",
+      "Mentoring"
+    ],
+    "projects": [
+      {
+        "name": "Ledgerline",
+        "role": "Creator and maintainer",
+        "description": "Open-source library for double-entry bookkeeping inside a relational database.\nUsed by at least fourteen companies that have said so in public.",
+        "technologies": [
+          "Python",
+          "PostgreSQL"
+        ],
+        "start_date": "2020",
+        "end_date": null
+      },
+      {
+        "name": "Tariff Playground",
+        "role": "Contributor",
+        "description": "Teaching tool that shows how small changes in fare rules affect different passengers.",
+        "technologies": [
+          "Java",
+          "React"
+        ],
+        "start_date": "2017",
+        "end_date": "2018"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "AWS Certified Solutions Architect - Professional",
+        "issuer": "Amazon Web Services",
+        "date": "2021-09"
+      },
+      {
+        "name": "Certified Kubernetes Administrator",
+        "issuer": "Cloud Native Computing Foundation",
+        "date": "2022-04"
+      },
+      {
+        "name": "TOGAF 9 Certified",
+        "issuer": "The Open Group",
+        "date": "2016-11"
+      }
+    ]
+  },
+  "cv_12": {
+    "name": "Nguyen Van An",
+    "email": "an.nguyenvan@example.com",
+    "phone": "0900.000.112",
+    "education": [
+      {
+        "institution": "Hanoi University of Science and Technology",
+        "degree": "Bachelor of Science",
+        "field": "Data Science",
+        "start_date": "2021",
+        "end_date": "2025",
+        "gpa": "3.67/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "VisionLeaf Research",
+        "title": "Machine Learning Intern",
+        "start_date": "2024-06",
+        "end_date": "2024-12",
+        "is_current": false,
+        "description": "Trained a leaf disease classifier that reached 91% accuracy on 3,400 field photos.\nWrote data loading code that made training twice as fast."
+      }
+    ],
+    "skills": [
+      "Python",
+      "C++",
+      "SQL",
+      "PyTorch",
+      "scikit-learn",
+      "OpenCV",
+      "FAISS",
+      "Git",
+      "Linux",
+      "Jupyter"
+    ],
+    "projects": [
+      {
+        "name": "Vietnamese Receipt Reader",
+        "role": "Team lead",
+        "description": "Reads totals and dates from shop receipts. Finished second of 41 teams in a student contest.",
+        "technologies": [
+          "Python",
+          "PyTorch",
+          "OpenCV"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "Lecture Search",
+        "role": null,
+        "description": "Finds the minute in a recorded lecture where a topic is explained.",
+        "technologies": [
+          "Python",
+          "FAISS",
+          "Streamlit"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Deep Learning Specialization",
+        "issuer": "DeepLearning.AI",
+        "date": "2023-10"
+      }
+    ]
+  },
+  "cv_13": {
+    "name": "Đặng Thị Mỹ Linh",
+    "email": "mylinh.dang@example.com",
+    "phone": "0900 000 113",
+    "education": [
+      {
+        "institution": "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
+        "degree": "Cử nhân",
+        "field": "Công nghệ thông tin",
+        "start_date": "2017",
+        "end_date": "2021",
+        "gpa": "8.3/10"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Công nghệ Gọi Món",
+        "title": "Kỹ sư phần mềm",
+        "start_date": "2023-01",
+        "end_date": null,
+        "is_current": true,
+        "description": "Phát triển API đặt món bằng FastAPI và PostgreSQL, trung bình 80 đơn mỗi phút giờ cao điểm.\nTích hợp ba cổng thanh toán và viết cơ chế đối soát tự động.\nTriển khai bằng Docker trên Google Cloud, theo dõi bằng Grafana."
+      },
+      {
+        "company": "Công ty TNHH Phần mềm Biển Đông",
+        "title": "Lập trình viên Python",
+        "start_date": "2021-07",
+        "end_date": "2022-12",
+        "is_current": false,
+        "description": "Xây dựng công cụ thu thập và chuẩn hóa dữ liệu bất động sản.\nTham gia chuyển hệ thống từ Python 2 sang Python 3."
+      }
+    ],
+    "skills": [
+      "Python",
+      "SQL",
+      "TypeScript",
+      "FastAPI",
+      "SQLAlchemy",
+      "pytest",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Google Cloud",
+      "GitHub Actions"
+    ],
+    "projects": [
+      {
+        "name": "Chatbot hỏi đáp quy chế học vụ",
+        "role": "Lập trình viên backend",
+        "description": "Trả lời câu hỏi của sinh viên từ 120 trang quy chế và dẫn nguồn đến từng điều.",
+        "technologies": [
+          "Python",
+          "LangChain",
+          "Qdrant"
+        ],
+        "start_date": "2024-05",
+        "end_date": "2024-09"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Associate Cloud Engineer",
+        "issuer": "Google Cloud",
+        "date": "2024-01"
+      }
+    ]
+  },
+  "cv_14": {
+    "name": "Hoang Duc Long",
+    "email": "long.hoangduc@example.com",
+    "phone": "0900 000 114",
+    "education": [
+      {
+        "institution": "Duy Tan University",
+        "degree": "Bachelor of Science",
+        "field": "Software Engineering",
+        "start_date": "2015-09",
+        "end_date": "2019-06",
+        "gpa": "3.4/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Pearl Bay Insurance",
+        "title": "Java Backend Developer",
+        "start_date": "2021-10",
+        "end_date": null,
+        "is_current": true,
+        "description": "Build claim processing services in Spring Boot and Oracle Database for 90,000 policy holders.\nRaised unit test coverage of the claims module from 31% to 78%.\nDesigned REST APIs shared by the web and mobile teams."
+      },
+      {
+        "company": "Tidewater Software",
+        "title": "Software Developer",
+        "start_date": "2019-07",
+        "end_date": "2021-09",
+        "is_current": false,
+        "description": "Maintained a hotel management system written in Java and MySQL.\nReplaced a manual release process with Jenkins pipelines."
+      }
+    ],
+    "skills": [
+      "Java",
+      "Kotlin",
+      "SQL",
+      "Spring Boot",
+      "Hibernate",
+      "JUnit",
+      "Oracle Database",
+      "MySQL",
+      "RabbitMQ",
+      "Jenkins",
+      "Docker",
+      "Git"
+    ],
+    "projects": [
+      {
+        "name": "Claim Simulator",
+        "role": "Developer",
+        "description": "Generates realistic insurance claims so testers no longer copy production data.",
+        "technologies": [
+          "Spring Boot",
+          "RabbitMQ"
+        ],
+        "start_date": "2023",
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Oracle Certified Professional: Java SE 11 Developer",
+        "issuer": "Oracle",
+        "date": "2022-06"
+      }
+    ]
+  },
+  "cv_15": {
+    "name": "Sofia Marchetti",
+    "email": "sofia.marchetti@example.com",
+    "phone": "+39 555 010 115",
+    "education": [
+      {
+        "institution": "Accademia di Belle Arti di Bologna",
+        "degree": "Bachelor of Arts",
+        "field": "Graphic Design",
+        "start_date": "2012",
+        "end_date": "2015",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Studio Portico",
+        "title": "Senior Graphic Designer",
+        "start_date": "2020-01",
+        "end_date": null,
+        "is_current": true,
+        "description": "Designed the visual identity and signs of two regional museums.\nManage print suppliers and a yearly production budget of 120,000 euros."
+      },
+      {
+        "company": "Oliva and Sons",
+        "title": "Packaging Designer",
+        "start_date": "2016-03",
+        "end_date": "2019-12",
+        "is_current": false,
+        "description": "Redesigned 48 olive oil and pasta packages, using 18% less plastic."
+      }
+    ],
+    "skills": [
+      "Brand identity",
+      "Packaging",
+      "Typography",
+      "Wayfinding",
+      "Adobe Illustrator",
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Figma"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_17": {
+    "name": "Hamish Pemberton",
+    "email": "hamish.pemberton@example.com",
+    "phone": "+1 555-0156",
+    "education": [
+      {
+        "institution": "Aireborough University of Technology",
+        "degree": "Bachelor of Science",
+        "field": "Software Engineering",
+        "start_date": "2013",
+        "end_date": "2017",
+        "gpa": null
+      },
+      {
+        "institution": "Calderdale Technical College",
+        "degree": "Higher National Diploma",
+        "field": "Computing and Systems Development",
+        "start_date": "2010",
+        "end_date": "2013",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Marlfield Build Systems",
+        "title": "Senior DevOps Engineer",
+        "start_date": "2024-09",
+        "end_date": "2026-01",
+        "is_current": false,
+        "description": "Own the delivery pipelines and platform tooling for several product teams, keeping releases frequent and boring in the best way. Rebuilt the deployment flow to roll back cleanly when something slips through. Reduced the manual steps that used to slow every launch."
+      },
+      {
+        "company": "Hollowbeck Platform Co",
+        "title": "DevOps Engineer",
+        "start_date": "2022-11",
+        "end_date": "2024-09",
+        "is_current": false,
+        "description": "Maintained the build and deploy infrastructure for a busy engineering org and tamed a flaky pipeline that ate developer time. Standardized environments so what passed in staging actually held in production. Set up monitoring that caught problems before users did."
+      },
+      {
+        "company": "Stonewick Cloud Forge",
+        "title": "Site Reliability Engineer",
+        "start_date": "2021-05",
+        "end_date": "2022-10",
+        "is_current": false,
+        "description": "Kept production services healthy through scaling pressure and improved the on-call experience with better alerting. Automated the repetitive recovery steps that used to wake people up. Documented runbooks the whole team could follow."
+      },
+      {
+        "company": "Ravensgate Delivery Labs",
+        "title": "Build and Release Engineer",
+        "start_date": "2019-08",
+        "end_date": "2021-03",
+        "is_current": false,
+        "description": "Managed release coordination and the tooling around it for a multi-team codebase. Cut release-day chaos by automating the checklist into the pipeline. Made deployments predictable enough that people stopped dreading them."
+      },
+      {
+        "company": "Tannerly Software Works",
+        "title": "Junior DevOps Engineer",
+        "start_date": "2018-09",
+        "end_date": "2019-07",
+        "is_current": false,
+        "description": "Started out maintaining CI jobs and helping developers unblock failing builds. Scripted away a pile of manual setup steps for new environments. Learned the fundamentals of reliable delivery that shaped my path since."
+      }
+    ],
+    "skills": [
+      "Confluence",
+      "Python",
+      "Jira",
+      "Docker Swarm",
+      "Gitlab",
+      "Golang",
+      "Communication",
+      "Ansible",
+      "NoSql",
+      "Scala",
+      "Blazor"
+    ],
+    "projects": [
+      {
+        "name": "Cross-Platform Game Build Pipeline",
+        "role": null,
+        "description": "Built and maintained the automated delivery pipeline for a mobile game studio, packaging cross-platform builds and shipping them to test devices on every commit. Containerized the build environment so results stayed consistent across the team. Cut the turnaround between a code change and a playable build from hours to minutes.",
+        "technologies": [
+          "Xamarin/MAUI",
+          "Docker"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Continuous Delivery Practitioner",
+        "issuer": null,
+        "date": "2022-10"
+      },
+      {
+        "name": "Cloud Operations Foundations Certificate",
+        "issuer": null,
+        "date": "2022-02"
+      }
+    ]
+  },
+  "cv_18": {
+    "name": "Bùi Thanh Tùng",
+    "email": "buithanhtung@example.com",
+    "phone": "+84 900 000 118",
+    "education": [
+      {
+        "institution": "Trường Cao đẳng Du lịch Nha Trang",
+        "degree": "Cao đẳng",
+        "field": "Quản trị nhà hàng",
+        "start_date": "2013",
+        "end_date": "2016",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Khách sạn Vịnh Ngọc",
+        "title": "Quản lý nhà hàng",
+        "start_date": "2020-05",
+        "end_date": null,
+        "is_current": true,
+        "description": "Điều hành nhà hàng 180 chỗ với 32 nhân viên.\nGiảm chi phí thực phẩm hao hụt từ 7% xuống 4% trong một năm.\nĐạt điểm hài lòng trung bình 4,6/5 trên các trang đặt phòng."
+      },
+      {
+        "company": "Nhà hàng Bếp Biển",
+        "title": "Giám sát ca",
+        "start_date": "2016-04",
+        "end_date": "2020-04",
+        "is_current": false,
+        "description": "Phân ca, kiểm kê hàng ngày và xử lý phản hồi của khách."
+      }
+    ],
+    "skills": [
+      "Quản lý nhân sự",
+      "Kiểm soát chi phí",
+      "Đào tạo nhân viên",
+      "Xử lý khiếu nại"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "An toàn vệ sinh thực phẩm",
+        "issuer": "Sở Y tế Khánh Hòa",
+        "date": "2021-06"
+      }
+    ]
+  },
+  "cv_19": {
+    "name": "Hồ Văn Phúc",
+    "email": "hovanphuc.xd@example.com",
+    "phone": "0900 000 119",
+    "education": [
+      {
+        "institution": "Trường Đại học Vinh",
+        "degree": "Kỹ sư",
+        "field": "Kỹ thuật xây dựng",
+        "start_date": "2012",
+        "end_date": "2017",
+        "gpa": "2.89/4.0"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Xây dựng Trường Sơn Bắc",
+        "title": "Kỹ sư giám sát",
+        "start_date": "2020-03",
+        "end_date": null,
+        "is_current": true,
+        "description": "Giám sát thi công trường học 5 tầng, tổng mức đầu tư 62 tỷ đồng.\nLập tiến độ bằng Microsoft Project và báo cáo hằng tuần cho chủ đầu tư."
+      },
+      {
+        "company": "Công ty TNHH Tư vấn Cầu đường 36",
+        "title": "Kỹ sư hiện trường",
+        "start_date": "2017-08",
+        "end_date": "2020-02",
+        "is_current": false,
+        "description": "Khảo sát địa hình và nghiệm thu 12 km đường liên xã."
+      }
+    ],
+    "skills": [
+      "AutoCAD",
+      "Revit",
+      "Microsoft Project",
+      "Dự toán G8",
+      "Giám sát thi công",
+      "Bóc tách khối lượng",
+      "Lập tiến độ"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Chứng chỉ hành nghề giám sát thi công hạng III",
+        "issuer": "Sở Xây dựng Nghệ An",
+        "date": "2021-12"
+      }
+    ]
+  },
+  "cv_20": {
+    "name": "Orson Vance",
+    "email": "orson.vance@example.com",
+    "phone": "+1 555-0187",
+    "education": [
+      {
+        "institution": "Westmere Polytechnic College",
+        "degree": "Bachelor of Science",
+        "field": "Software Engineering",
+        "start_date": "2022",
+        "end_date": "2024",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Amberline Soft Studio",
+        "title": "Junior Developer",
+        "start_date": "2025-02",
+        "end_date": "2026-01",
+        "is_current": false,
+        "description": "Supported a small product team by fixing bugs and building minor features under close review. Grew from first commits to owning a handful of recurring tasks and contributing to sprint planning discussions."
+      }
+    ],
+    "skills": [
+      "C#",
+      "Sql",
+      "Java",
+      "ASP.NET",
+      "Html",
+      "JavaScript",
+      "Python",
+      "PHP",
+      "Vue.js"
+    ],
+    "projects": [],
+    "certifications": []
+  },
+  "cv_22": {
+    "name": "Trịnh Gia Huy",
+    "email": null,
+    "phone": "0900 000 122",
+    "education": [],
+    "experience": [
+      {
+        "company": "Cửa hàng Máy tính Tân Phát",
+        "title": "Nhân viên kỹ thuật",
+        "start_date": "2023",
+        "end_date": "2024",
+        "is_current": false,
+        "description": "Lắp ráp, cài đặt và bảo hành máy tính cho khách."
+      }
+    ],
+    "skills": [
+      "Python",
+      "Flask",
+      "HTML",
+      "SQLite",
+      "Lắp ráp máy tính"
+    ],
+    "projects": [
+      {
+        "name": "Quản lý kho mini",
+        "role": null,
+        "description": "Ứng dụng nhập xuất kho đang được cửa hàng Tân Phát sử dụng.",
+        "technologies": [
+          "Python",
+          "Flask",
+          "SQLite"
+        ],
+        "start_date": null,
+        "end_date": null
+      },
+      {
+        "name": "Bot nhắc lịch",
+        "role": null,
+        "description": "Gửi tin nhắn nhắc lịch bảo hành cho khách mỗi sáng.",
+        "technologies": [
+          "Python"
+        ],
+        "start_date": null,
+        "end_date": null
+      }
+    ],
+    "certifications": []
+  },
+  "cv_23": {
+    "name": "Phan Ngọc Trâm",
+    "email": "tram.phan.qa@example.com",
+    "phone": "(+84) 900 000 123",
+    "education": [
+      {
+        "institution": "Trường Đại học Công nghệ Thông tin",
+        "degree": "Cử nhân",
+        "field": "Information Systems",
+        "start_date": "2016-09",
+        "end_date": "2020-08",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Ví Điện Tử Hạt Dẻ",
+        "title": "QA Engineer",
+        "start_date": "2022-03",
+        "end_date": null,
+        "is_current": true,
+        "description": "Viết và maintain hơn 350 automation test case bằng Selenium và Java.\nPhối hợp với Product Owner để làm rõ acceptance criteria trước mỗi sprint.\nGiảm số bug lọt ra production từ 9 xuống 2 mỗi tháng."
+      },
+      {
+        "company": "Bluefin Outsourcing",
+        "title": "Manual Tester",
+        "start_date": "2020-09",
+        "end_date": "2022-02",
+        "is_current": false,
+        "description": "Test ứng dụng mobile cho khách hàng Nhật, báo cáo bug hằng ngày bằng tiếng Anh."
+      }
+    ],
+    "skills": [
+      "Selenium",
+      "Postman",
+      "JMeter",
+      "Test case design",
+      "Java",
+      "SQL",
+      "Jira",
+      "GitLab CI",
+      "Git"
+    ],
+    "projects": [
+      {
+        "name": "API Regression Suite",
+        "role": "Owner",
+        "description": "Bộ test tự chạy mỗi đêm cho 60 API thanh toán, gửi kết quả vào Slack.",
+        "technologies": [
+          "Postman",
+          "Newman",
+          "GitLab CI"
+        ],
+        "start_date": "2023-06",
+        "end_date": null
+      }
+    ],
+    "certifications": [
+      {
+        "name": "ISTQB Certified Tester Foundation Level",
+        "issuer": "ISTQB",
+        "date": "2021-05"
+      }
+    ]
+  },
+  "cv_24": {
+    "name": "Tyrell Hawcroft",
+    "email": "tyrell.hawcroft@example.com",
+    "phone": "+1 555-0181",
+    "education": [
+      {
+        "institution": "Lakeshore Valley University",
+        "degree": "Bachelor of Science",
+        "field": "Computer Science",
+        "start_date": "2019",
+        "end_date": "2023",
+        "gpa": null
+      }
+    ],
+    "experience": [
+      {
+        "company": "Brightloom Software Labs",
+        "title": "Junior Quality Assurance Engineer",
+        "start_date": "2025-07",
+        "end_date": null,
+        "is_current": true,
+        "description": "Execute manual test passes for a customer-facing web application and log defects with clear reproduction steps. I help maintain the regression checklist and verify fixes before each release. Recently started contributing to a small set of automated smoke tests under mentorship."
+      },
+      {
+        "company": "Silkroad Quantum Apps",
+        "title": "QA Intern",
+        "start_date": "2024-11",
+        "end_date": "2025-05",
+        "is_current": false,
+        "description": "Supported the test team on a mobile product, validating new features against acceptance criteria and triaging incoming bug reports. I learned to write structured test cases and to communicate findings concisely. This internship is where I first got comfortable working inside a sprint cadence."
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "CI/CD (Gitlab, Jenkins)",
+      "TypeScript",
+      "Docker",
+      "Jira",
+      "Linux",
+      "Communication",
+      "Confluence",
+      "Swift",
+      "MySQL",
+      "C"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Foundations of Software Testing",
+        "issuer": null,
+        "date": "2025-12"
+      }
+    ]
+  }
+}
