@@ -1,6 +1,6 @@
 # Tiến độ
 
-Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
+Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
 **Đang ở:** Task 3, phần của Claude xong trên nhánh `task-03-dataset`, chờ duyệt.
 **Tạm dừng:** người dùng kiểm nhãn rồi mới gộp nhánh và làm tiếp (yêu cầu 29/12).
@@ -32,7 +32,7 @@ Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ
 - [x] U1: key Groq trong `.env`
 - [ ] U2: đồng ý của chủ CV cv_08, cv_16 (vào repo, cần có trước khi push; gửi qua API, repo công khai hay không)
 - [x] U3: đủ 24 CV. Người dùng xác nhận thông tin liên hệ trên cv_08, 16, 21 đã được thay
-- [ ] U4: kiểm nhãn đợt 1, dev trước
+- [ ] U4: kiểm nhãn đợt 1. Đã kiểm xong 40 câu hỏi (30/12, không phải sửa); chờ xác nhận `ie_gold.json`
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
 - [ ] U6: đợt 2 (4 mẫu công khai, 2 CV thật)
 - [ ] U7: chấm tay 20 câu
