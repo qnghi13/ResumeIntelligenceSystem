@@ -20,3 +20,6 @@ Chỉ thêm, không sửa dòng cũ. Nếu đổi ý, thêm dòng mới và ghi 
 | D14 | 29/12 | Ngân sách tính trên tổng đã chi, lưu ở `.ris/cost.jsonl` | Giới hạn 4 USD là cho cả dự án, không phải mỗi lần chạy |
 | D15 | 29/12 | Gộp fast-forward ở `main` local rồi push; không push nhánh con, không dùng PR | Người dùng muốn lịch sử commit thẳng |
 | D16 | 29/12 | Người dùng đồng ý chia 12/12, sau đợt 2 là 12 dev / 28 test; câu hỏi 20/20, mỗi tập 4 câu không có đáp án | Không huấn luyện model nên dev chỉ cần đủ 9 tổ hợp; test càng lớn càng đáng tin |
+| D17 | 29/12 | CV đặt tên trung tính `cv_01`–`cv_24`; phân bổ nằm trong `tools/dataset.py` | Tên file không lộ loại hay tập. CV chờ người dùng (`manual`) tự được thêm khi có file trong `data/resumes/<split>/` |
+| D18 | 29/12 | 2 trong 8 mẫu công khai (cv_03, cv_21) thay bằng CV người dùng tự thiết kế bằng Word; 6 mẫu còn lại do Claude dựng bằng LaTeX, ghim commit | Mẫu Word cho kiểu PDF mà LaTeX và Chromium không có. Awesome-CV ghim `6701180`, bản cuối còn chạy XeLaTeX |
+| D19 | 29/12 | Task 5 phải so PDFium với pdfplumber trước khi chọn cách lấy text | Ở cv_02 (dev), dấu tiếng Việt là ký tự vẽ riêng: pdfplumber làm lệch 12 đến 13 giá trị nhãn tùy chế độ, PDFium đúng hết nhưng chèn khoảng trắng thừa giữa từ. Design đang ghi pdfplumber |

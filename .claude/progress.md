@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1, 2 đã duyệt và nằm trên `main`.
-**Tiếp theo:** Task 3 (dữ liệu đợt 1), bắt đầu với 14 CV Claude tự làm được (9 tự sinh, 5 từ `resume-parsing-vision`). Người dùng đang chuẩn bị 10 CV còn lại (U3), để ở `~/cv-inbox/`.
+**Đang ở:** Task 3, phần của Claude xong trên nhánh `task-03-dataset`, chờ duyệt.
+**Tiếp theo:** Task 4 (không cần chờ 6 CV còn lại). So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
 
@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ
 |---|---|---|
 | 1 | Khung bốn lệnh, Docker, CI | Xong |
 | 2 | Lớp gọi LLM, đo giới hạn Groq | Xong |
-| 3 | Dữ liệu đợt 1, nhãn nháp | Chưa làm (cần U3) |
+| 3 | Dữ liệu đợt 1, nhãn nháp | 18/24 CV, chờ duyệt; 6 CV còn lại cần U3 |
 | 4 | Chuẩn hóa, metric trích xuất | Chưa làm |
 | 5 | Đọc trang | Chưa làm |
 | 6 | `extract` | Chưa làm |
@@ -30,7 +30,7 @@ Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ
 
 - [x] U1: key Groq trong `.env`
 - [ ] U2: đồng ý của chủ CV (vào repo, gửi qua API, repo công khai hay không)
-- [ ] U3: 8 mẫu công khai, 2 CV thật đã thay thông tin liên hệ, in và chụp 5 CV
+- [ ] U3: để file ở `~/cv-inbox/`: cv_03, cv_21 (tự thiết kế bằng Word), cv_08, cv_16 (CV thật đã thay thông tin liên hệ); in và chụp hoặc scan cv_06, 08, 11, 16, 21
 - [ ] U4: kiểm nhãn đợt 1, dev trước
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
 - [ ] U6: đợt 2 (4 mẫu công khai, 2 CV thật)
@@ -43,3 +43,5 @@ Cập nhật: 2026-12-29. File này được nạp vào mọi phiên, nên giữ
 - Các lệnh hiện là bản giả trong `ris/stubs.py`; task 6, 8, 9, 10 thay dần rồi xóa file.
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 2: khoảng 0,006 USD).
+- Khi 6 CV còn lại vào: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi. d09, d13, d14 đang dẫn tới cv_06 và cv_11 chưa có file.
+- cv_02 có dấu tiếng Việt vẽ rời: xem D19 trước khi làm Task 5.

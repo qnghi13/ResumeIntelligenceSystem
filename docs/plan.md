@@ -159,12 +159,12 @@ Task 1 ─┬─ Task 2 ──────────────┐
 
 Tổng: 12 dev + 12 test; G 9, R 5, P 8, C 2. Nếu CV thật có bố cục khác bảng thì đổi chỗ với một CV cùng tập. CV từ R lấy ở tập `validation` của bộ gốc, để 30 CV kiểm tra phụ lấy từ tập `test` không trùng.
 
-- [ ] **Bước 1:** Test, thấy FAIL: `test_rpv_year_only_dates_are_trimmed` (`2018-01-01` với CV in `2018 - 2022` thành `2018`), `test_rpv_month_dates_are_trimmed` (thành `2023-01`), `test_rpv_open_end_sets_is_current`, `test_rpv_role_is_null_when_not_printed`, `test_no_template_in_both_splits`, `test_every_label_matches_schema`.
-- [ ] **Bước 2:** Viết bốn công cụ. `make_resumes.py` dùng ít nhất 5 mẫu HTML khác nhau, seed cố định, và xuất nhãn từ cùng dữ liệu nguồn. `check_labels.py` báo mọi giá trị nhãn không tìm thấy trên CV. Test PASS.
-- [ ] **Bước 3:** Tạo 9 CV G, 5 CV R. Mở từng file xem font, dấu tiếng Việt, tràn trang.
+- [x] **Bước 1:** Test, thấy FAIL: `test_rpv_year_only_dates_are_trimmed` (`2018-01-01` với CV in `2018 - 2022` thành `2018`), `test_rpv_month_dates_are_trimmed` (thành `2023-01`), `test_rpv_open_end_sets_is_current`, `test_rpv_role_is_null_when_not_printed`, `test_no_template_in_both_splits`, `test_every_label_matches_schema`.
+- [x] **Bước 2:** Viết bốn công cụ. `make_resumes.py` dùng ít nhất 5 mẫu HTML khác nhau, seed cố định, và xuất nhãn từ cùng dữ liệu nguồn. `check_labels.py` báo mọi giá trị nhãn không tìm thấy trên CV. Test PASS.
+- [x] **Bước 3:** Tạo 9 CV G, 5 CV R. Mở từng file xem font, dấu tiếng Việt, tràn trang.
 - [ ] **Bước 4 (cần U3):** Đưa 10 CV của P và C vào, ghi `data/SOURCES.md`, tạo nhãn nháp.
-- [ ] **Bước 5:** Viết `labels/GUIDE.md` (quy tắc nhãn ở mục 8 của spec; "không ứng viên nào có X" được tính là không có đáp án). Soạn nháp 20 câu dev và 20 câu test, mỗi tập 4 câu không có đáp án.
-- [ ] **Bước 6:** Chạy `check_labels.py`, commit, bàn giao cho U4. Sửa của người dùng được commit riêng để thấy rõ phần kiểm tay.
+- [x] **Bước 5:** Viết `labels/GUIDE.md` (quy tắc nhãn ở mục 8 của spec; "không ứng viên nào có X" được tính là không có đáp án). Soạn nháp 20 câu dev và 20 câu test, mỗi tập 4 câu không có đáp án.
+- [x] **Bước 6:** Chạy `check_labels.py`, commit, bàn giao cho U4. Sửa của người dùng được commit riêng để thấy rõ phần kiểm tay.
 
 ### Task 4: Chuẩn hóa và metric trích xuất (nhóm A)
 
