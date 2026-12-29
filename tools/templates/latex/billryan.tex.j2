@@ -1,0 +1,41 @@
+\begin{document}
+\pagenumbering{gobble}
+\name{((( p.name|tex )))}
+\centerline{((( p.headline|tex )))}
+\basicInfo{\email{((( p.email )))} \textperiodcentered\ \phone{((( p.phone|tex )))} \textperiodcentered\ ((( p.address|tex )))}
+\section{\faGraduationCap\ Học vấn}
+((* for e in p.education *))
+\datedsubsection{\textbf{((( e.institution|tex )))}}{((( e|dates('num', 'nay') )))}
+\textit{((( e.degree|tex )))} ngành ((( e.field|tex ))), điểm trung bình ((( e.gpa|tex )))
+((* endfor *))
+\section{\faUsers\ Kinh nghiệm}
+((* for e in p.experience *))
+\datedsubsection{\textbf{((( e.company|tex )))}}{((( e|dates('num', 'nay') )))}
+\textit{((( e.title|tex )))}
+\begin{itemize}
+((* for b in e.bullets *))
+  \item ((( b|tex )))
+((* endfor *))
+\end{itemize}
+((* endfor *))
+\section{\faCode\ Dự án}
+((* for e in p.projects *))
+\datedsubsection{\textbf{((( e.name|tex )))}}{}
+\textit{((( e.technologies|join(', ')|tex )))}
+\begin{itemize}
+((* for b in e.bullets *))
+  \item ((( b|tex )))
+((* endfor *))
+\end{itemize}
+((* endfor *))
+\section{\faCogs\ Kỹ năng}
+\begin{itemize}[parsep=0.5ex]
+((* for g, items in p.skills.items() *))
+  \item ((( g|tex ))): ((( items|join(', ')|tex )))
+((* endfor *))
+\end{itemize}
+\section{\faCertificate\ Chứng chỉ}
+((* for c in p.certifications *))
+\datedline{((( c.name|tex ))), ((( c.issuer|tex )))}{((( c.date|date('num') )))}
+((* endfor *))
+\end{document}

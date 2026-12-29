@@ -1,0 +1,15 @@
+{# Plain single column, as typed in a word processor. Every section is optional. #}
+<style>
+@page { size: A4; margin: 18mm 20mm }
+body { margin: 0; font: 11pt/1.45 "Liberation Sans"; color: #000 }
+h1 { font-size: 18pt; margin: 0 } h2 { font-size: 12pt; margin: 6mm 0 1.5mm; color: #1f4e9b } h3 { font-size: 11pt; margin: 2.5mm 0 0 } ul { margin: 1mm 0; padding-left: 6mm }
+</style>
+<h1>{{ p.name }}</h1><b>{{ p.headline }}</b>
+<div>Điện thoại: {{ p.phone }}</div>{% if p.email %}<div>Email: {{ p.email }}</div>{% endif %}{% if p.address %}<div>Địa chỉ: {{ p.address }}</div>{% endif %}
+<h2>TÓM TẮT</h2>{{ p.summary }}
+{% if p.skills %}<h2>KỸ NĂNG</h2>{% for g, items in p.skills.items() %}<div>- {{ g }}: {{ items|join(', ') }}</div>{% endfor %}{% endif %}
+<h2>KINH NGHIỆM</h2>{% for e in p.experience %}<h3>{{ e.company }} | {{ e.title }}</h3><div>Thời gian: {{ e|dates('vi', 'hiện tại', '-') }}</div><ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endfor %}
+<h2>DỰ ÁN CÁ NHÂN</h2>{% for e in p.projects %}<h3>{{ e.name }}{% if e.start_date %} ({{ e|dates('num', none, '-') }}){% endif %}</h3>{% if e.role %}<div>Vai trò: {{ e.role }}</div>{% endif %}<div>Công nghệ: {{ e.technologies|join(', ') }}</div><ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endfor %}
+{% if p.education %}<h2>HỌC VẤN</h2>{% for e in p.education %}<h3>{{ e.institution }}</h3><div>{{ e.degree }} {{ e.field }}, {{ e|dates('num', none, '-') }}. GPA: {{ e.gpa }}</div>{% endfor %}{% endif %}
+{% if p.certifications %}<h2>CHỨNG CHỈ</h2>{% for c in p.certifications %}<div>{{ c.name }}, {{ c.issuer }} ({{ c.date|date('num') }})</div>{% endfor %}{% endif %}
+{% if p.languages %}<h2>NGOẠI NGỮ</h2>{% for l in p.languages %}<div>{{ l }}</div>{% endfor %}{% endif %}

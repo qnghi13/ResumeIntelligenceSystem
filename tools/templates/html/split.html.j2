@@ -1,0 +1,19 @@
+{# Two equal columns with a serif face. #}
+<style>
+@page { size: A4; margin: 15mm 14mm }
+body { margin: 0; font: 10.8pt/1.5 "Liberation Serif"; color: #1b1b1b }
+header { text-align: center; border-bottom: 3pt double #7a1f3d; padding-bottom: 4mm } h1 { font-size: 24pt; margin: 0; color: #7a1f3d }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 5mm }
+h2 { font-size: 13pt; color: #7a1f3d; margin: 0 0 2mm } section { margin-bottom: 6mm } h3 { font-size: 11pt; margin: 2.5mm 0 0 } i { color: #555 }
+ul { margin: 1mm 0; padding-left: 5mm } p { margin: 1mm 0 }
+</style>
+<header><h1>{{ p.name }}</h1><div>{{ p.headline }}</div><div>Ngày sinh: {{ p.birthday }} &nbsp;•&nbsp; {{ p.address }}</div><div>ĐT: {{ p.phone }} &nbsp;•&nbsp; {{ p.email }}</div></header>
+<div class="cols"><div>
+<section><h2>Giới thiệu</h2><p>{{ p.summary }}</p></section>
+<section><h2>Quá trình đào tạo</h2>{% for e in p.education %}<h3>{{ e.degree }} {{ e.field }}</h3><div>{{ e.institution }}</div><i>{{ e|dates('vi') }}</i>{% endfor %}</section>
+<section><h2>Bằng cấp, chứng chỉ</h2>{% for c in p.certifications %}<h3>{{ c.name }}</h3><div>{{ c.issuer }}, cấp {{ c.date|date('num') }}</div>{% endfor %}</section>
+</div><div>
+<section><h2>Quá trình công tác</h2>{% for e in p.experience %}<h3>{{ e.company }}</h3><div>{{ e.title }}</div><i>{{ e|dates('num', 'nay', 'đến') }}</i><ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endfor %}</section>
+<section><h2>Kỹ năng</h2>{% for g, items in p.skills.items() %}<p><b>{{ g }}:</b> {{ items|join(', ') }}</p>{% endfor %}</section>
+<section><h2>Khen thưởng</h2>{% for a in p.awards %}<p>{{ a }}</p>{% endfor %}</section>
+</div></div>

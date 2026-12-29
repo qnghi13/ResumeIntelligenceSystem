@@ -4,16 +4,23 @@ version = "0.1.0"
 description = "Extract structured data from resumes and answer cited questions about candidates"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2.6.0",
     "openai>=3.76.1",
+    "pdfplumber>=0.11.11",
     "pillow>=13.0.0",
     "pydantic>=2.9",
+    "pypdfium2>=5.16.1",
     "python-dotenv>=1.0",
+    "rapidfuzz>=4.0.1",
 ]
 
 [dependency-groups]
 dev = [
+    "jinja2>=3.1.6",
     "jsonschema>=4.23",
+    "playwright>=1.66.1",
     "pytest>=8.3",
+    "pyyaml>=6.0.5",
     "ruff>=0.8",
 ]
 
