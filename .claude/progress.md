@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 4 đã duyệt và nằm trên `main`.
-**Tiếp theo:** Task 5. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
+**Đang ở:** Task 1 đến 4 đã duyệt và nằm trên `main`. Task 5 xong trên nhánh `task-05-read-pages`, chờ duyệt.
+**Tiếp theo:** Task 6. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
 
@@ -13,7 +13,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 2 | Lớp gọi LLM, đo giới hạn Groq | Xong |
 | 3 | Dữ liệu đợt 1, nhãn nháp | Xong (24 CV, 40 câu hỏi) |
 | 4 | Chuẩn hóa, metric trích xuất | Xong |
-| 5 | Đọc trang | Chưa làm |
+| 5 | Đọc trang | Xong, chờ duyệt |
 | 6 | `extract` | Chưa làm |
 | 7 | Metric truy xuất, hỏi đáp | Chưa làm |
 | 8 | `index` | Chưa làm |
@@ -42,8 +42,6 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
 - Các lệnh hiện là bản giả trong `ris/stubs.py`; task 6, 8, 9, 10 thay dần rồi xóa file.
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
-- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 2: khoảng 0,006 USD).
+- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 5: khoảng 0,03 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
-- Ảnh chụp thật lưu nằm ngang, xoay bằng cờ EXIF (cv_11): Task 5 phải xoay theo cờ này trước khi gửi model.
-- PDF scan bằng iPhone có trang rất lớn (cv_06: 2175 × 3082 pt): Task 5 phải giới hạn số pixel khi render, không chỉ đặt DPI.
-- cv_02 có dấu tiếng Việt vẽ rời: xem D19 trước khi làm Task 5.
+- cv_08 chưa được gửi qua Groq. Đọc bằng Tesseract thì thiếu 9/26 giá trị nhãn, nên cần vision (chờ U2).
