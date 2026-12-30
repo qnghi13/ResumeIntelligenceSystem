@@ -46,6 +46,16 @@
       "top_k": 5,
       "planning": "names",
       "candidates": "groups"
+    },
+    "metadata_filter": {
+      "chunking": "section",
+      "embedding": "e5-small",
+      "retrieval": "dense",
+      "vision": "llm",
+      "rerank": false,
+      "top_k": 5,
+      "planning": "filter",
+      "candidates": "filtered"
     }
   },
   "splits": {
@@ -54,14 +64,14 @@
         "extraction": {
           "n": 12,
           "micro": {
-            "tp": 474,
-            "fp": 3,
-            "fn": 6,
-            "precision": 0.9937,
-            "recall": 0.9875,
-            "f1": 0.9906
+            "tp": 477,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.9958,
+            "recall": 0.9938,
+            "f1": 0.9948
           },
-          "mean_resume_f1": 0.9884,
+          "mean_resume_f1": 0.9941,
           "resumes": {
             "cv_01": {
               "tp": 45,
@@ -72,12 +82,12 @@
               "f1": 1.0
             },
             "cv_02": {
-              "tp": 39,
+              "tp": 40,
               "fp": 1,
-              "fn": 1,
-              "precision": 0.975,
-              "recall": 0.975,
-              "f1": 0.975
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
             },
             "cv_03": {
               "tp": 31,
@@ -120,12 +130,12 @@
               "f1": 1.0
             },
             "cv_08": {
-              "tp": 25,
-              "fp": 1,
-              "fn": 2,
-              "precision": 0.9615,
-              "recall": 0.9259,
-              "f1": 0.9434
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
             },
             "cv_09": {
               "tp": 27,
@@ -202,12 +212,12 @@
               "f1": 1.0
             },
             "skills": {
-              "tp": 112,
-              "fp": 2,
-              "fn": 2,
-              "precision": 0.9825,
-              "recall": 0.9825,
-              "f1": 0.9825
+              "tp": 114,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9913,
+              "recall": 1.0,
+              "f1": 0.9956
             },
             "projects": {
               "tp": 73,
@@ -218,12 +228,12 @@
               "f1": 1.0
             },
             "certifications": {
-              "tp": 38,
+              "tp": 39,
               "fp": 1,
-              "fn": 3,
-              "precision": 0.9744,
-              "recall": 0.9268,
-              "f1": 0.95
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
             }
           },
           "subfields": {
@@ -372,12 +382,12 @@
               "f1": 1.0
             },
             "certifications.name": {
-              "tp": 16,
+              "tp": 17,
               "fp": 0,
-              "fn": 2,
+              "fn": 1,
               "precision": 1.0,
-              "recall": 0.8889,
-              "f1": 0.9412
+              "recall": 0.9444,
+              "f1": 0.9714
             },
             "certifications.issuer": {
               "tp": 9,
@@ -401,8 +411,8 @@
             "type": {
               "text_pdf": {
                 "n": 5,
-                "f1": 0.9934,
-                "mean_resume_f1": 0.9924
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
               },
               "scanned_pdf": {
                 "n": 3,
@@ -411,8 +421,8 @@
               },
               "image": {
                 "n": 4,
-                "f1": 0.9844,
-                "mean_resume_f1": 0.9813
+                "f1": 0.9961,
+                "mean_resume_f1": 0.9955
               }
             },
             "layout": {
@@ -423,8 +433,8 @@
               },
               "multi_column": {
                 "n": 4,
-                "f1": 0.9786,
-                "mean_resume_f1": 0.9764
+                "f1": 0.9929,
+                "mean_resume_f1": 0.9937
               },
               "designed": {
                 "n": 3,
@@ -440,8 +450,8 @@
               },
               "vi": {
                 "n": 6,
-                "f1": 0.9846,
-                "mean_resume_f1": 0.9834
+                "f1": 0.9949,
+                "mean_resume_f1": 0.9949
               }
             }
           }
@@ -490,9 +500,9 @@
         },
         "answers": {
           "n": 40,
-          "correct": 0.6,
+          "correct": 0.575,
           "partial": 0.3,
-          "incorrect": 0.1,
+          "incorrect": 0.125,
           "by_type": {
             "single": {
               "n": 7,
@@ -508,9 +518,9 @@
             },
             "compare": {
               "n": 8,
-              "correct": 0.875,
+              "correct": 0.75,
               "partial": 0.125,
-              "incorrect": 0.0
+              "incorrect": 0.125
             },
             "jd": {
               "n": 6,
@@ -527,10 +537,10 @@
           }
         },
         "citations": {
-          "n": 77,
-          "accuracy": 0.9091,
+          "n": 72,
+          "accuracy": 0.9167,
           "quote_found": 1.0,
-          "source_recall": 0.6778
+          "source_recall": 0.7009
         },
         "refusals": {
           "correct_refusal": 1.0,
@@ -540,19 +550,19 @@
           "errors": 0
         },
         "cost_usd": {
-          "per_resume": 0.0035,
+          "per_resume": 0.0033,
           "per_question": 0.0007,
-          "system": 0.0683,
-          "judge": 0.022
+          "system": 0.0671,
+          "judge": 0.0219
         },
         "seconds": {
           "per_resume": {
-            "mean": 10.9175,
-            "max": 26.77
+            "mean": 17.4658,
+            "max": 65.47
           },
           "per_question": {
-            "mean": 0.8866,
-            "max": 1.9034
+            "mean": 0.9832,
+            "max": 2.1145
           }
         },
         "verdicts": {
@@ -580,7 +590,7 @@
           "d22": "correct",
           "d23": "correct",
           "d24": "partial",
-          "d25": "correct",
+          "d25": "incorrect",
           "d26": "partial",
           "d27": "correct",
           "d28": "partial",
@@ -602,14 +612,14 @@
         "extraction": {
           "n": 12,
           "micro": {
-            "tp": 474,
-            "fp": 3,
-            "fn": 6,
-            "precision": 0.9937,
-            "recall": 0.9875,
-            "f1": 0.9906
+            "tp": 477,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.9958,
+            "recall": 0.9938,
+            "f1": 0.9948
           },
-          "mean_resume_f1": 0.9884,
+          "mean_resume_f1": 0.9941,
           "resumes": {
             "cv_01": {
               "tp": 45,
@@ -620,12 +630,12 @@
               "f1": 1.0
             },
             "cv_02": {
-              "tp": 39,
+              "tp": 40,
               "fp": 1,
-              "fn": 1,
-              "precision": 0.975,
-              "recall": 0.975,
-              "f1": 0.975
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
             },
             "cv_03": {
               "tp": 31,
@@ -668,12 +678,12 @@
               "f1": 1.0
             },
             "cv_08": {
-              "tp": 25,
-              "fp": 1,
-              "fn": 2,
-              "precision": 0.9615,
-              "recall": 0.9259,
-              "f1": 0.9434
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
             },
             "cv_09": {
               "tp": 27,
@@ -750,12 +760,12 @@
               "f1": 1.0
             },
             "skills": {
-              "tp": 112,
-              "fp": 2,
-              "fn": 2,
-              "precision": 0.9825,
-              "recall": 0.9825,
-              "f1": 0.9825
+              "tp": 114,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9913,
+              "recall": 1.0,
+              "f1": 0.9956
             },
             "projects": {
               "tp": 73,
@@ -766,12 +776,12 @@
               "f1": 1.0
             },
             "certifications": {
-              "tp": 38,
+              "tp": 39,
               "fp": 1,
-              "fn": 3,
-              "precision": 0.9744,
-              "recall": 0.9268,
-              "f1": 0.95
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
             }
           },
           "subfields": {
@@ -920,12 +930,12 @@
               "f1": 1.0
             },
             "certifications.name": {
-              "tp": 16,
+              "tp": 17,
               "fp": 0,
-              "fn": 2,
+              "fn": 1,
               "precision": 1.0,
-              "recall": 0.8889,
-              "f1": 0.9412
+              "recall": 0.9444,
+              "f1": 0.9714
             },
             "certifications.issuer": {
               "tp": 9,
@@ -949,8 +959,8 @@
             "type": {
               "text_pdf": {
                 "n": 5,
-                "f1": 0.9934,
-                "mean_resume_f1": 0.9924
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
               },
               "scanned_pdf": {
                 "n": 3,
@@ -959,8 +969,8 @@
               },
               "image": {
                 "n": 4,
-                "f1": 0.9844,
-                "mean_resume_f1": 0.9813
+                "f1": 0.9961,
+                "mean_resume_f1": 0.9955
               }
             },
             "layout": {
@@ -971,8 +981,8 @@
               },
               "multi_column": {
                 "n": 4,
-                "f1": 0.9786,
-                "mean_resume_f1": 0.9764
+                "f1": 0.9929,
+                "mean_resume_f1": 0.9937
               },
               "designed": {
                 "n": 3,
@@ -988,8 +998,8 @@
               },
               "vi": {
                 "n": 6,
-                "f1": 0.9846,
-                "mean_resume_f1": 0.9834
+                "f1": 0.9949,
+                "mean_resume_f1": 0.9949
               }
             }
           }
@@ -1075,10 +1085,10 @@
           }
         },
         "citations": {
-          "n": 94,
-          "accuracy": 0.9574,
+          "n": 95,
+          "accuracy": 0.9684,
           "quote_found": 1.0,
-          "source_recall": 0.8255
+          "source_recall": 0.8394
         },
         "refusals": {
           "correct_refusal": 1.0,
@@ -1088,19 +1098,19 @@
           "errors": 0
         },
         "cost_usd": {
-          "per_resume": 0.0035,
+          "per_resume": 0.0033,
           "per_question": 0.0015,
-          "system": 0.1038,
-          "judge": 0.022
+          "system": 0.0998,
+          "judge": 0.0223
         },
         "seconds": {
           "per_resume": {
-            "mean": 10.9767,
-            "max": 26.78
+            "mean": 17.5208,
+            "max": 65.49
           },
           "per_question": {
-            "mean": 1.313,
-            "max": 2.716
+            "mean": 1.6042,
+            "max": 6.8302
           }
         },
         "verdicts": {
@@ -1135,14 +1145,14 @@
           "d29": "correct",
           "d30": "partial",
           "d31": "partial",
-          "d32": "correct",
+          "d32": "incorrect",
           "d33": "correct",
           "d34": "partial",
           "d35": "partial",
-          "d36": "partial",
-          "d37": "incorrect",
+          "d36": "correct",
+          "d37": "correct",
           "d38": "partial",
-          "d39": "correct",
+          "d39": "partial",
           "d40": "partial"
         }
       },
@@ -1150,14 +1160,14 @@
         "extraction": {
           "n": 12,
           "micro": {
-            "tp": 474,
-            "fp": 3,
-            "fn": 6,
-            "precision": 0.9937,
-            "recall": 0.9875,
-            "f1": 0.9906
+            "tp": 477,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.9958,
+            "recall": 0.9938,
+            "f1": 0.9948
           },
-          "mean_resume_f1": 0.9884,
+          "mean_resume_f1": 0.9941,
           "resumes": {
             "cv_01": {
               "tp": 45,
@@ -1168,12 +1178,12 @@
               "f1": 1.0
             },
             "cv_02": {
-              "tp": 39,
+              "tp": 40,
               "fp": 1,
-              "fn": 1,
-              "precision": 0.975,
-              "recall": 0.975,
-              "f1": 0.975
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
             },
             "cv_03": {
               "tp": 31,
@@ -1216,12 +1226,12 @@
               "f1": 1.0
             },
             "cv_08": {
-              "tp": 25,
-              "fp": 1,
-              "fn": 2,
-              "precision": 0.9615,
-              "recall": 0.9259,
-              "f1": 0.9434
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
             },
             "cv_09": {
               "tp": 27,
@@ -1298,12 +1308,12 @@
               "f1": 1.0
             },
             "skills": {
-              "tp": 112,
-              "fp": 2,
-              "fn": 2,
-              "precision": 0.9825,
-              "recall": 0.9825,
-              "f1": 0.9825
+              "tp": 114,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9913,
+              "recall": 1.0,
+              "f1": 0.9956
             },
             "projects": {
               "tp": 73,
@@ -1314,12 +1324,12 @@
               "f1": 1.0
             },
             "certifications": {
-              "tp": 38,
+              "tp": 39,
               "fp": 1,
-              "fn": 3,
-              "precision": 0.9744,
-              "recall": 0.9268,
-              "f1": 0.95
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
             }
           },
           "subfields": {
@@ -1468,12 +1478,12 @@
               "f1": 1.0
             },
             "certifications.name": {
-              "tp": 16,
+              "tp": 17,
               "fp": 0,
-              "fn": 2,
+              "fn": 1,
               "precision": 1.0,
-              "recall": 0.8889,
-              "f1": 0.9412
+              "recall": 0.9444,
+              "f1": 0.9714
             },
             "certifications.issuer": {
               "tp": 9,
@@ -1497,8 +1507,8 @@
             "type": {
               "text_pdf": {
                 "n": 5,
-                "f1": 0.9934,
-                "mean_resume_f1": 0.9924
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
               },
               "scanned_pdf": {
                 "n": 3,
@@ -1507,8 +1517,8 @@
               },
               "image": {
                 "n": 4,
-                "f1": 0.9844,
-                "mean_resume_f1": 0.9813
+                "f1": 0.9961,
+                "mean_resume_f1": 0.9955
               }
             },
             "layout": {
@@ -1519,8 +1529,8 @@
               },
               "multi_column": {
                 "n": 4,
-                "f1": 0.9786,
-                "mean_resume_f1": 0.9764
+                "f1": 0.9929,
+                "mean_resume_f1": 0.9937
               },
               "designed": {
                 "n": 3,
@@ -1536,8 +1546,8 @@
               },
               "vi": {
                 "n": 6,
-                "f1": 0.9846,
-                "mean_resume_f1": 0.9834
+                "f1": 0.9949,
+                "mean_resume_f1": 0.9949
               }
             }
           }
@@ -1586,8 +1596,8 @@
         },
         "answers": {
           "n": 40,
-          "correct": 0.5,
-          "partial": 0.275,
+          "correct": 0.475,
+          "partial": 0.3,
           "incorrect": 0.225,
           "by_type": {
             "single": {
@@ -1610,8 +1620,8 @@
             },
             "jd": {
               "n": 6,
-              "correct": 0.5,
-              "partial": 0.3333,
+              "correct": 0.3333,
+              "partial": 0.5,
               "incorrect": 0.1667
             },
             "unanswerable": {
@@ -1623,32 +1633,32 @@
           }
         },
         "citations": {
-          "n": 57,
-          "accuracy": 0.9825,
+          "n": 54,
+          "accuracy": 0.9815,
           "quote_found": 1.0,
-          "source_recall": 0.637
+          "source_recall": 0.6
         },
         "refusals": {
           "correct_refusal": 1.0,
-          "false_refusal": 0.1944,
+          "false_refusal": 0.2222,
           "n_unanswerable": 4,
           "n_answerable": 36,
           "errors": 0
         },
         "cost_usd": {
-          "per_resume": 0.0035,
-          "per_question": 0.0004,
-          "system": 0.06,
+          "per_resume": 0.0033,
+          "per_question": 0.0005,
+          "system": 0.0583,
           "judge": 0.0218
         },
         "seconds": {
           "per_resume": {
-            "mean": 10.9883,
-            "max": 26.79
+            "mean": 17.5142,
+            "max": 65.45
           },
           "per_question": {
-            "mean": 0.7313,
-            "max": 3.8607
+            "mean": 0.7888,
+            "max": 1.8209
           }
         },
         "verdicts": {
@@ -1667,7 +1677,7 @@
           "d13": "correct",
           "d14": "incorrect",
           "d15": "correct",
-          "d16": "correct",
+          "d16": "partial",
           "d17": "correct",
           "d18": "correct",
           "d19": "correct",
@@ -1698,14 +1708,14 @@
         "extraction": {
           "n": 12,
           "micro": {
-            "tp": 474,
-            "fp": 3,
-            "fn": 6,
-            "precision": 0.9937,
-            "recall": 0.9875,
-            "f1": 0.9906
+            "tp": 477,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.9958,
+            "recall": 0.9938,
+            "f1": 0.9948
           },
-          "mean_resume_f1": 0.9884,
+          "mean_resume_f1": 0.9941,
           "resumes": {
             "cv_01": {
               "tp": 45,
@@ -1716,12 +1726,12 @@
               "f1": 1.0
             },
             "cv_02": {
-              "tp": 39,
+              "tp": 40,
               "fp": 1,
-              "fn": 1,
-              "precision": 0.975,
-              "recall": 0.975,
-              "f1": 0.975
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
             },
             "cv_03": {
               "tp": 31,
@@ -1764,12 +1774,12 @@
               "f1": 1.0
             },
             "cv_08": {
-              "tp": 25,
-              "fp": 1,
-              "fn": 2,
-              "precision": 0.9615,
-              "recall": 0.9259,
-              "f1": 0.9434
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
             },
             "cv_09": {
               "tp": 27,
@@ -1846,12 +1856,12 @@
               "f1": 1.0
             },
             "skills": {
-              "tp": 112,
-              "fp": 2,
-              "fn": 2,
-              "precision": 0.9825,
-              "recall": 0.9825,
-              "f1": 0.9825
+              "tp": 114,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9913,
+              "recall": 1.0,
+              "f1": 0.9956
             },
             "projects": {
               "tp": 73,
@@ -1862,12 +1872,12 @@
               "f1": 1.0
             },
             "certifications": {
-              "tp": 38,
+              "tp": 39,
               "fp": 1,
-              "fn": 3,
-              "precision": 0.9744,
-              "recall": 0.9268,
-              "f1": 0.95
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
             }
           },
           "subfields": {
@@ -2016,12 +2026,12 @@
               "f1": 1.0
             },
             "certifications.name": {
-              "tp": 16,
+              "tp": 17,
               "fp": 0,
-              "fn": 2,
+              "fn": 1,
               "precision": 1.0,
-              "recall": 0.8889,
-              "f1": 0.9412
+              "recall": 0.9444,
+              "f1": 0.9714
             },
             "certifications.issuer": {
               "tp": 9,
@@ -2045,8 +2055,8 @@
             "type": {
               "text_pdf": {
                 "n": 5,
-                "f1": 0.9934,
-                "mean_resume_f1": 0.9924
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
               },
               "scanned_pdf": {
                 "n": 3,
@@ -2055,8 +2065,8 @@
               },
               "image": {
                 "n": 4,
-                "f1": 0.9844,
-                "mean_resume_f1": 0.9813
+                "f1": 0.9961,
+                "mean_resume_f1": 0.9955
               }
             },
             "layout": {
@@ -2067,8 +2077,8 @@
               },
               "multi_column": {
                 "n": 4,
-                "f1": 0.9786,
-                "mean_resume_f1": 0.9764
+                "f1": 0.9929,
+                "mean_resume_f1": 0.9937
               },
               "designed": {
                 "n": 3,
@@ -2084,8 +2094,8 @@
               },
               "vi": {
                 "n": 6,
-                "f1": 0.9846,
-                "mean_resume_f1": 0.9834
+                "f1": 0.9949,
+                "mean_resume_f1": 0.9949
               }
             }
           }
@@ -2134,8 +2144,8 @@
         },
         "answers": {
           "n": 40,
-          "correct": 0.85,
-          "partial": 0.15,
+          "correct": 0.875,
+          "partial": 0.125,
           "incorrect": 0.0,
           "by_type": {
             "single": {
@@ -2146,8 +2156,8 @@
             },
             "multi": {
               "n": 15,
-              "correct": 0.7333,
-              "partial": 0.2667,
+              "correct": 0.8,
+              "partial": 0.2,
               "incorrect": 0.0
             },
             "compare": {
@@ -2171,10 +2181,10 @@
           }
         },
         "citations": {
-          "n": 106,
-          "accuracy": 0.9434,
+          "n": 103,
+          "accuracy": 0.9515,
           "quote_found": 1.0,
-          "source_recall": 0.9435
+          "source_recall": 0.925
         },
         "refusals": {
           "correct_refusal": 1.0,
@@ -2184,19 +2194,19 @@
           "errors": 0
         },
         "cost_usd": {
-          "per_resume": 0.0035,
-          "per_question": 0.0021,
-          "system": 0.1282,
-          "judge": 0.0222
+          "per_resume": 0.0033,
+          "per_question": 0.0022,
+          "system": 0.1299,
+          "judge": 0.0219
         },
         "seconds": {
           "per_resume": {
-            "mean": 11.0017,
-            "max": 26.85
+            "mean": 17.53,
+            "max": 65.51
           },
           "per_question": {
-            "mean": 2.0788,
-            "max": 4.8001
+            "mean": 2.9411,
+            "max": 10.1949
           }
         },
         "verdicts": {
@@ -2229,7 +2239,7 @@
           "d27": "correct",
           "d28": "partial",
           "d29": "correct",
-          "d30": "partial",
+          "d30": "correct",
           "d31": "correct",
           "d32": "partial",
           "d33": "correct",
@@ -2238,6 +2248,554 @@
           "d36": "correct",
           "d37": "partial",
           "d38": "correct",
+          "d39": "correct",
+          "d40": "partial"
+        }
+      },
+      "metadata_filter": {
+        "extraction": {
+          "n": 12,
+          "micro": {
+            "tp": 477,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.9958,
+            "recall": 0.9938,
+            "f1": 0.9948
+          },
+          "mean_resume_f1": 0.9941,
+          "resumes": {
+            "cv_01": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_02": {
+              "tp": 40,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
+            },
+            "cv_03": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_04": {
+              "tp": 62,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9841,
+              "recall": 1.0,
+              "f1": 0.992
+            },
+            "cv_05": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_06": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.963,
+              "f1": 0.9811
+            },
+            "cv_07": {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_08": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_09": {
+              "tp": 27,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9643,
+              "f1": 0.9818
+            },
+            "cv_10": {
+              "tp": 72,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_11": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_12": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9744,
+              "f1": 0.987
+            }
+          },
+          "fields": {
+            "name": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "email": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "phone": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education": {
+              "tp": 95,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9896,
+              "f1": 0.9948
+            },
+            "experience": {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "skills": {
+              "tp": 114,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9913,
+              "recall": 1.0,
+              "f1": 0.9956
+            },
+            "projects": {
+              "tp": 73,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "certifications": {
+              "tp": 39,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
+            }
+          },
+          "subfields": {
+            "education.institution": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.degree": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.field": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.start_date": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.end_date": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.gpa": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333
+            },
+            "experience.company": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.title": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.start_date": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.end_date": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.is_current": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.description": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.name": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.role": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.description": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.technologies": {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.start_date": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.end_date": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "certifications.name": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9444,
+              "f1": 0.9714
+            },
+            "certifications.issuer": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9
+            },
+            "certifications.date": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "errors": 0,
+          "by": {
+            "type": {
+              "text_pdf": {
+                "n": 5,
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
+              },
+              "scanned_pdf": {
+                "n": 3,
+                "f1": 0.9919,
+                "mean_resume_f1": 0.991
+              },
+              "image": {
+                "n": 4,
+                "f1": 0.9961,
+                "mean_resume_f1": 0.9955
+              }
+            },
+            "layout": {
+              "single_column": {
+                "n": 5,
+                "f1": 0.998,
+                "mean_resume_f1": 0.9984
+              },
+              "multi_column": {
+                "n": 4,
+                "f1": 0.9929,
+                "mean_resume_f1": 0.9937
+              },
+              "designed": {
+                "n": 3,
+                "f1": 0.9882,
+                "mean_resume_f1": 0.9877
+              }
+            },
+            "language": {
+              "en": {
+                "n": 6,
+                "f1": 0.9947,
+                "mean_resume_f1": 0.9934
+              },
+              "vi": {
+                "n": 6,
+                "f1": 0.9949,
+                "mean_resume_f1": 0.9949
+              }
+            }
+          }
+        },
+        "retrieval": {
+          "n": 36,
+          "recall@1": 0.9444,
+          "recall@3": 0.838,
+          "recall@5": 0.8671,
+          "mrr": 0.9653,
+          "context_recall": 0.0,
+          "by_type": {
+            "single": {
+              "n": 7,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "mrr": 1.0,
+              "context_recall": 0.0
+            },
+            "multi": {
+              "n": 15,
+              "recall@1": 0.9333,
+              "recall@3": 0.8,
+              "recall@5": 0.7811,
+              "mrr": 0.9667,
+              "context_recall": 0.0
+            },
+            "compare": {
+              "n": 8,
+              "recall@1": 1.0,
+              "recall@3": 0.8958,
+              "recall@5": 0.8958,
+              "mrr": 1.0,
+              "context_recall": 0.0
+            },
+            "jd": {
+              "n": 6,
+              "recall@1": 0.8333,
+              "recall@3": 0.6667,
+              "recall@5": 0.8889,
+              "mrr": 0.875,
+              "context_recall": 0.0
+            }
+          }
+        },
+        "answers": {
+          "n": 40,
+          "correct": 0.8,
+          "partial": 0.1,
+          "incorrect": 0.1,
+          "by_type": {
+            "single": {
+              "n": 7,
+              "correct": 0.8571,
+              "partial": 0.0,
+              "incorrect": 0.1429
+            },
+            "multi": {
+              "n": 15,
+              "correct": 0.8,
+              "partial": 0.1333,
+              "incorrect": 0.0667
+            },
+            "compare": {
+              "n": 8,
+              "correct": 0.625,
+              "partial": 0.125,
+              "incorrect": 0.25
+            },
+            "jd": {
+              "n": 6,
+              "correct": 0.8333,
+              "partial": 0.1667,
+              "incorrect": 0.0
+            },
+            "unanswerable": {
+              "n": 4,
+              "correct": 1.0,
+              "partial": 0.0,
+              "incorrect": 0.0
+            }
+          }
+        },
+        "citations": {
+          "n": 100,
+          "accuracy": 0.97,
+          "quote_found": 1.0,
+          "source_recall": 0.8347
+        },
+        "refusals": {
+          "correct_refusal": 1.0,
+          "false_refusal": 0.1111,
+          "n_unanswerable": 4,
+          "n_answerable": 36,
+          "errors": 0
+        },
+        "cost_usd": {
+          "per_resume": 0.0033,
+          "per_question": 0.0013,
+          "system": 0.0916,
+          "judge": 0.022
+        },
+        "seconds": {
+          "per_resume": {
+            "mean": 17.53,
+            "max": 65.5
+          },
+          "per_question": {
+            "mean": 14.0195,
+            "max": 69.3116
+          }
+        },
+        "verdicts": {
+          "d01": "correct",
+          "d02": "correct",
+          "d03": "correct",
+          "d04": "correct",
+          "d05": "incorrect",
+          "d06": "correct",
+          "d07": "correct",
+          "d08": "correct",
+          "d09": "correct",
+          "d10": "correct",
+          "d11": "correct",
+          "d12": "incorrect",
+          "d13": "correct",
+          "d14": "incorrect",
+          "d15": "correct",
+          "d16": "correct",
+          "d17": "correct",
+          "d18": "correct",
+          "d19": "correct",
+          "d20": "correct",
+          "d21": "correct",
+          "d22": "correct",
+          "d23": "correct",
+          "d24": "partial",
+          "d25": "correct",
+          "d26": "partial",
+          "d27": "correct",
+          "d28": "correct",
+          "d29": "correct",
+          "d30": "correct",
+          "d31": "correct",
+          "d32": "correct",
+          "d33": "correct",
+          "d34": "correct",
+          "d35": "correct",
+          "d36": "correct",
+          "d37": "partial",
+          "d38": "incorrect",
           "d39": "correct",
           "d40": "partial"
         }
