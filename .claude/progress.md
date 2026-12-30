@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 9 và bộ dev 40 câu đã duyệt, nằm trên `main`. 20 câu test mới (t21 đến t40, D55) xong trên nhánh `task-13-test-questions`, chờ duyệt.
+**Đang ở:** Task 1 đến 9 và bộ câu hỏi 40 dev, 40 test (D51, D55) nằm trên `main`. Người dùng đang kiểm t21 đến t40 (U4c).
 **Tiếp theo:** Task 10. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
