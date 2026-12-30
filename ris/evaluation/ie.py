@@ -2,6 +2,8 @@
 
 Every labeled value is one unit. A wrong value is one false positive and one false negative; a value
 empty in both label and prediction is not counted. `is_current` counts as a value only when true.
+`micro` pools the values of all resumes, so long resumes weigh more; `mean_resume_f1` averages the
+scores of single resumes, so each weighs the same.
 List entries are first paired with labeled entries, then compared field by field; an entry without a
 partner is wrong in every value it holds.
 """
@@ -32,15 +34,23 @@ ENTRIES = {
 def score_ie(gold: dict[str, dict], pred: dict[str, dict]) -> dict:
     """Score the resumes in `gold`. A resume missing from `pred` counts as an empty prediction."""
     counts: dict[str, Counter] = defaultdict(Counter)
+    resumes = {}
     for resume_id, label in gold.items():
-        _score_resume(label, pred.get(resume_id) or {}, counts)
+        own: dict[str, Counter] = defaultdict(Counter)
+        _score_resume(label, pred.get(resume_id) or {}, own)
+        resumes[resume_id] = _rates(sum(own.values(), Counter()))
+        for path, count in own.items():
+            counts[path] += count
 
     fields = {}
     for field in ResumeFields.model_fields:
         paths = [path for path in counts if path.split(".")[0] == field]
         fields[field] = sum((counts[path] for path in paths), Counter())
+    scores = [rates["f1"] for rates in resumes.values() if rates["f1"] is not None]
     return {
         "micro": _rates(sum(fields.values(), Counter())),
+        "mean_resume_f1": sum(scores) / len(scores) if scores else None,
+        "resumes": resumes,
         "fields": {field: _rates(count) for field, count in fields.items()},
         "subfields": {path: _rates(count) for path, count in counts.items() if "." in path},
     }

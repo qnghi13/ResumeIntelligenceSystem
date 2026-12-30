@@ -231,6 +231,25 @@ def test_prediction_without_a_label_is_ignored(pred):
     assert result["micro"]["f1"] == 1.0
 
 
+def test_each_resume_has_its_own_score_and_weighs_the_same_in_the_mean():
+    short, long = {"name": "An", "email": "an@example.com"}, {"skills": ["A1", "B2", "C3", "D4"]}
+    result = score_ie({"short": short, "long": long}, {"long": long})
+    assert counts(result["resumes"]["short"]) == (0, 0, 2)
+    assert result["resumes"]["long"]["f1"] == 1.0
+    assert result["mean_resume_f1"] == 0.5
+    assert result["micro"]["f1"] == pytest.approx(0.8)
+
+
+def test_resume_without_any_value_does_not_change_the_mean():
+    result = score_ie({"empty": {}, "full": {"name": "An"}}, {"full": {"name": "An"}})
+    assert result["resumes"]["empty"]["f1"] is None
+    assert result["mean_resume_f1"] == 1.0
+
+
+def test_no_resumes_have_no_mean():
+    assert score_ie({}, {})["mean_resume_f1"] is None
+
+
 def test_real_labels_agree_with_themselves():
     labels = json.loads(Path("labels/ie_gold.json").read_text(encoding="utf-8"))
     shuffled = copy.deepcopy(labels)

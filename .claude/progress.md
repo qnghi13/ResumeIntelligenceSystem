@@ -45,4 +45,3 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 6: khoảng 0,10 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
 - Lỗi trích xuất còn lại trên dev, để dành cho Task 11: đề mục nhóm kỹ năng ở cột bên bị tính là kỹ năng (cv_02, 12), IELTS ở mục ngoại ngữ bị sót (cv_12), vision tự sửa lỗi chính tả và đọc "Cảng" thành "Công" (cv_08). Đổi một chỗ xuống dòng trong prompt cũng làm F1 dao động khoảng 0,003.
-- Cần người dùng xem: cv_04 in "Riverbend Professional Track" dưới chứng chỉ đầu tiên, nhãn đang để `issuer` là `null`.
