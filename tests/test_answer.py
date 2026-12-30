@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import replace
 
 import jsonschema
@@ -18,10 +19,12 @@ from ris.answer import (
 from ris.config import BASELINE, PipelineConfig
 from ris.index import build_index, load_index
 from ris.llm import LLMUnavailable
-from ris.schema import Education, Experience, PageText, Resume, Source
+from ris.schema import Certification, Education, Experience, PageText, Resume, Source
 from tests.fakes import FakeEmbedder, FakeLLM
 
-# The variants in which the model plans the search; the baseline has tests of its own
+# Dense search over 200-word chunks and one model call
+SIMPLE = PipelineConfig()
+# The variants in which the model plans the search
 CFG = PipelineConfig(planning="llm", candidates="table")
 GROUPS = PipelineConfig(planning="llm", candidates="groups")
 FULL_TEXT = PipelineConfig(planning="llm", candidates="groups_full_text")
@@ -101,16 +104,16 @@ def found(hits):
     return {hit.chunk.resume_id for hit in hits}
 
 
-# The baseline: search with the question itself, then one model call
+# Plain search: search with the question itself, then one model call
 
 
-def test_baseline_answers_with_one_call_from_the_search_results_only(make_index):
+def test_plain_search_answers_with_one_call_from_the_search_results_only(make_index):
     jobs = [Experience(company=f"Company{n}") for n in range(8)]
     index = make_index(
         *(record(f"cv_{n}", f"Person {n}", experience=[job]) for n, job in enumerate(jobs))
     )
     llm = FakeLLM([said("x", ("cv_1", "Person 1"))])
-    trace = ask(index, llm, "Person 1", cfg=BASELINE)
+    trace = ask(index, llm, "Person 1", cfg=SIMPLE)
     assert len(llm.calls) == 1
     assert len(trace.hits) == len(trace.context) == 5
     seen = llm.calls[0]["user"]
@@ -121,7 +124,7 @@ def test_baseline_answers_with_one_call_from_the_search_results_only(make_index)
 @pytest.mark.parametrize("question", ["Nguyen Van An làm ở đâu?", "Ai biết Python?"])
 def test_baseline_always_shows_the_job_description(index, question):
     llm = FakeLLM([said("FPT", ("cv_an", "FPT Software"))])
-    ask(index, llm, question, jd="Needs FastAPI", cfg=BASELINE)
+    ask(index, llm, question, jd="Needs FastAPI", cfg=SIMPLE)
     assert "Needs FastAPI" in llm.calls[0]["user"]
 
 
@@ -141,7 +144,7 @@ def test_baseline_searches_the_resumes_of_full_names(make_index, question, kind,
     )
     plan = plan_by_names(question, index)
     assert (plan.kind, plan.queries) == (kind, [])
-    assert found(retrieve(question, plan, index, BASELINE)) == searched
+    assert found(retrieve(question, plan, index, SIMPLE)) == searched
 
 
 @pytest.mark.parametrize(
@@ -173,7 +176,7 @@ def test_question_language_is_found_by_code(question, language):
 def test_baseline_tells_the_model_the_language(index, question, expected):
     fake = said("Google", ("cv_an", "Google Vietnam"))
     llm = FakeLLM([fake, fake])
-    trace = ask(index, llm, question, cfg=BASELINE)
+    trace = ask(index, llm, question, cfg=SIMPLE)
     assert f"Answer in {expected}" in llm.calls[0]["user"]
     # The refusal written by code follows it too
     assert ("Không" in trace.answer["answer"]) == (expected == "Vietnamese")
@@ -183,7 +186,7 @@ def test_baseline_tells_the_model_the_language(index, question, expected):
 
 
 def test_table_adds_everyone_to_questions_about_several_people(index):
-    cfg = replace(BASELINE, candidates="table")
+    cfg = replace(SIMPLE, candidates="table")
     llm = FakeLLM([said("x", ("cv_an", "Python")), said("x", ("cv_an", "Python"))])
     ask(index, llm, "Ai biết Python?", cfg=cfg)
     ask(index, llm, cfg=cfg)  # names one person
@@ -193,7 +196,7 @@ def test_table_adds_everyone_to_questions_about_several_people(index):
 
 
 def test_groups_screens_everyone_with_the_job_description(index):
-    cfg = replace(BASELINE, candidates="groups")
+    cfg = replace(SIMPLE, candidates="groups")
     llm = ScreeningLLM([said("An", ("cv_an", "Python"))], matching={"cv_an"})
     ask(index, llm, "Ai hợp nhất?", jd="Needs FastAPI", cfg=cfg)
     assert [call["ids"] for call in llm.screenings] == [["cv_an", "cv_ha"]]
@@ -205,7 +208,7 @@ def test_groups_screens_everyone_with_the_job_description(index):
 
 # Metadata filter: the model writes conditions, code selects people, the answer is read from fields
 
-FILTER = replace(BASELINE, chunking="section", planning="filter", candidates="filtered")
+FILTER = BASELINE
 
 
 def filtering(*conditions, ids=(), everyone=False):
@@ -287,6 +290,130 @@ def test_one_person_against_everyone_keeps_the_others(staff):
 def test_filter_survives_a_failed_planning_call(staff):
     llm = FakeLLM([LLMUnavailable("down"), said("x", ("cv_1", "tool1"))])
     assert ask(staff, llm, "Ai biết tool1?", cfg=FILTER).answer["answerable"] is True
+
+
+# Filtered candidates with their whole text, and reranking down to five
+
+TEXTS = replace(FILTER, candidates="filtered_full_text")
+RERANK = replace(TEXTS, rerank=True)
+
+
+def ranking(*numbers):
+    return {"resume_ids": [f"cv_{n}" for n in numbers]}
+
+
+def tools(*numbers):
+    return filtering(("skill", "contains", [f"tool{n}" for n in numbers]))
+
+
+def test_full_text_adds_the_resumes_of_those_who_were_selected(staff):
+    llm = FakeLLM([tools(3, 7), said("x", ("cv_3", "Person 3"))])
+    trace = ask(staff, llm, "Ai biết tool3 hoặc tool7?", cfg=TEXTS)
+    seen = llm.calls[1]["user"]
+    assert profiles_in(llm.calls[1]) == [3, 7]
+    assert re.findall(r'<resume id="(\w+)"', seen) == ["cv_3", "cv_7"]
+    assert trace.context == [("cv_3", 1), ("cv_7", 1)]
+
+
+class RankingLLM(FakeLLM):
+    """Ranks the candidates it is shown by number, the highest first."""
+
+    def complete(self, role, system, user, images=(), schema=None):
+        if list(schema["properties"]) == ["resume_ids"]:
+            shown = [int(n) for n in re.findall(r'"resume_id": "cv_(\d+)"', user)]
+            self.responses.insert(0, ranking(*sorted(shown, reverse=True)))
+        return super().complete(role, system, user, images, schema)
+
+
+def test_rerank_keeps_the_five_the_model_puts_first(staff):
+    llm = RankingLLM([filtering(), said("x")])
+    ask(staff, llm, "Ai hợp nhất?", jd="Needs FastAPI", cfg=RERANK)
+    ten = profiles_in(llm.calls[1])
+    assert len(ten) == 10 and "Needs FastAPI" in llm.calls[1]["user"]
+    assert profiles_in(llm.calls[2]) == ten[-5:]
+
+
+def test_rerank_ignores_unknown_and_repeated_ids_and_fills_up_to_five(staff):
+    llm = FakeLLM([filtering(), ranking(9, 9, 99), said("x", ("cv_9", "tool9"))])
+    ask(staff, llm, "Ai hợp nhất? " + " ".join(f"tool{n}" for n in range(3, 13)), cfg=RERANK)
+    shown = profiles_in(llm.calls[2])
+    assert len(shown) == 5 and 9 in shown
+
+
+def test_rerank_never_drops_someone_who_meets_the_conditions(staff):
+    llm = FakeLLM([tools(*range(3, 10)), said("x", ("cv_3", "tool3"))])
+    ask(staff, llm, "Ai biết?", cfg=RERANK)
+    assert len(llm.calls) == 2  # code decides, so no ranking call
+    assert profiles_in(llm.calls[1]) == [3, 4, 5, 6, 7, 8, 9]
+
+
+def test_rerank_fills_with_people_whose_field_is_empty(make_index):
+    knows = [record(f"cv_{n}", "Go", name=f"Person N{n}", skills=["Go"]) for n in range(2)]
+    empty = [record(f"cv_{n}", "nothing", name=f"Person N{n}") for n in range(2, 9)]
+    llm = FakeLLM([filtering(("skill", "contains", ["Go"])), said("x", ("cv_0", "Go"))])
+    ask(make_index(*knows, *empty), llm, "Ai biết Go?", cfg=RERANK)
+    shown = profiles_in(llm.calls[1])
+    assert len(shown) == 5 and {0, 1} <= set(shown)
+    [line] = [x for x in llm.calls[1]["user"].split("\n") if x.startswith("- The field is empty")]
+    assert "(3)" in line  # only those the model can check
+
+
+def test_rerank_leaves_named_people_alone(staff):
+    llm = FakeLLM([filtering(), said("x", ("cv_2", "tool2"))])
+    ask(staff, llm, "Person Number2 biết gì?", cfg=RERANK)
+    assert len(llm.calls) == 2
+
+
+def test_failed_rerank_falls_back_to_similarity(staff):
+    llm = FakeLLM([filtering(), LLMUnavailable("down"), said("x", ("cv_5", "tool5"))])
+    trace = ask(staff, llm, "tool5?", cfg=RERANK)
+    shown = profiles_in(llm.calls[2])
+    assert trace.error is None and len(shown) == 5 and 5 in shown
+
+
+# The model names the entry, code finds the line
+
+ENTRIES = replace(FILTER, citing="entries")
+COURSE = "Trần Bích\nChứng chỉ\nIELTS 7.5\nBritish Council, cấp 05/2023\nSở thích\nĐọc sách"
+
+
+def pointed(text, *citations):
+    cited = [{"resume_id": r, "entry": e, "quote": q} for r, e, q in citations]
+    return {"citations": cited, "answer": text, "answerable": True}
+
+
+@pytest.fixture
+def teacher(make_index):
+    course = Certification(name="IELTS 7.5", issuer="British Council", date="2023-05")
+    return make_index(record("cv_b", COURSE, name="Trần Bích", certifications=[course]))
+
+
+@pytest.mark.parametrize(
+    ("entry", "quote", "expected"),
+    [
+        ("certifications.0", "2023-05", "IELTS 7.5 British Council, cấp 05/2023"),
+        ("certifications.0", "British Council", "British Council"),  # printed, so kept
+        ("name", "", "Trần Bích"),
+    ],
+)
+def test_code_quotes_the_entry_when_the_value_is_not_printed(teacher, entry, quote, expected):
+    llm = FakeLLM([filtering(), pointed("05/2023", ("cv_b", entry, quote))])
+    trace = ask(teacher, llm, "Ai có chứng chỉ năm 2023?", cfg=ENTRIES)
+    assert len(llm.calls) == 2
+    assert '"id": "certifications.0"' in llm.calls[1]["user"]
+    assert trace.answer["citations"] == [{"resume_id": "cv_b", "page": 1, "quote": expected}]
+
+
+def test_an_entry_that_does_not_exist_proves_nothing(teacher):
+    wrong = pointed("x", ("cv_b", "certifications.7", "2023-05"))
+    trace = ask(teacher, FakeLLM([filtering(), wrong, wrong]), "Ai?", cfg=ENTRIES)
+    assert trace.answer["answerable"] is False
+
+
+def test_quotes_mode_does_not_ask_for_entries(teacher):
+    llm = FakeLLM([filtering(), said("x", ("cv_b", "IELTS 7.5"))])
+    ask(teacher, llm, "Ai?", cfg=FILTER)
+    assert "certifications.0" not in llm.calls[1]["user"] + llm.calls[1]["system"]
 
 
 # Who the question is about
@@ -735,7 +862,8 @@ def cli(index, tmp_path, monkeypatch):
 
 def test_ask_writes_one_line_per_question_in_order(cli, capsys):
     good = said("FPT", ("cv_an", "FPT Software"))
-    llm = FakeLLM([good, LLMUnavailable("HTTP 500"), good])
+    plan = filtering()
+    llm = FakeLLM([plan, good, plan, LLMUnavailable("HTTP 500"), plan, good])
     code, lines = cli(llm, "a?", "b?", "c?")
     assert code == 0
     assert [(line["id"], line["answerable"]) for line in lines] == [

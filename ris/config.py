@@ -12,7 +12,7 @@ class PipelineConfig:
     embedding: str = "e5-small"  # a key of ris.model_files.MODELS
     retrieval: Literal["dense", "hybrid"] = "dense"
     vision: Literal["llm", "tesseract"] = "llm"
-    rerank: bool = False
+    rerank: bool = False  # filtered candidates only: five are enough unless more fit
     top_k: int = 5
     # What decides whom and what to search for: the full names in the question, or a model call that
     # also sorts the question by kind and writes more search phrases, or a model call that writes
@@ -20,13 +20,19 @@ class PipelineConfig:
     planning: Literal["names", "llm", "filter"] = "names"
     # What questions about several people get besides the search results: nothing; one table with
     # everyone's fields; the fields of those who pass a screening in small groups; or their text
-    # "filtered" replaces the search results: only the fields of the people a question is about
-    candidates: Literal["none", "table", "groups", "groups_full_text", "filtered"] = "none"
+    # "filtered" replaces the search results: only the fields of the people a question is about.
+    # "filtered_full_text" adds the whole text of these people
+    candidates: Literal[
+        "none", "table", "groups", "groups_full_text", "filtered", "filtered_full_text"
+    ] = "none"
+    # What proves an answer: words the model copies, or an extracted entry that it names and code
+    # finds in the resume
+    citing: Literal["quotes", "entries"] = "quotes"
 
 
 # BASELINE is frozen once measured. FINAL is what run.py uses.
-BASELINE = PipelineConfig()
-FINAL = PipelineConfig()
+BASELINE = PipelineConfig(chunking="section", planning="filter", candidates="filtered")
+FINAL = BASELINE
 
 
 @dataclass(frozen=True)

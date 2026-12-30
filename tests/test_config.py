@@ -5,16 +5,17 @@ import pytest
 from ris.config import BASELINE, FINAL, PipelineConfig, Settings
 
 
-def test_baseline_is_dense_search_over_token_chunks_and_nothing_else():
+def test_baseline_filters_on_metadata_and_answers_from_fields():
     assert (
         PipelineConfig(
-            chunking="tokens",
+            chunking="section",
             retrieval="dense",
             vision="llm",
             rerank=False,
             top_k=5,
-            planning="names",
-            candidates="none",
+            planning="filter",
+            candidates="filtered",
+            citing="quotes",
         )
         == BASELINE
     )

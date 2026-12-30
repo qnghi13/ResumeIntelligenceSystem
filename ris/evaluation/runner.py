@@ -25,15 +25,14 @@ from ris.schema import Resume
 
 log = logging.getLogger(__name__)
 
-# Each variant changes one setting of the baseline, except the last, a different architecture
+# Each variant changes one setting of the baseline; `rerank_full_text` changes one of `full_text`.
+# The variants of the first round (docs/experiments.md) were measured at commit d82fb9b
+FULL_TEXT = replace(BASELINE, candidates="filtered_full_text")
 VARIANTS: dict[str, PipelineConfig] = {
     "baseline": BASELINE,
-    "table": replace(BASELINE, candidates="table"),
-    "section_chunks": replace(BASELINE, chunking="section"),
-    "groups": replace(BASELINE, candidates="groups"),
-    "metadata_filter": replace(
-        BASELINE, chunking="section", planning="filter", candidates="filtered"
-    ),
+    "full_text": FULL_TEXT,
+    "rerank_full_text": replace(FULL_TEXT, rerank=True),
+    "cite_entries": replace(BASELINE, citing="entries"),
 }
 # Years of experience are counted up to this month, so the answers do not change with the calendar
 TODAY = "December 2026"

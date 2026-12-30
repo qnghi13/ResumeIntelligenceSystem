@@ -122,17 +122,19 @@ def test_every_metric_of_the_baseline_is_written(evaluate, tmp_path):
 
 
 def test_every_variant_changes_one_thing():
-    for name, cfg in VARIANTS.items():
-        if name == "metadata_filter":  # an architecture of its own, reported as such
-            continue
-        changed = [key for key, value in asdict(cfg).items() if value != getattr(BASELINE, key)]
-        assert len(changed) == (name != "baseline"), name
+    def changed(name, base):
+        return {k for k, v in asdict(VARIANTS[name]).items() if v != getattr(VARIANTS[base], k)}
+
+    assert VARIANTS["baseline"] == BASELINE
+    assert changed("full_text", "baseline") == {"candidates"}
+    assert changed("rerank_full_text", "full_text") == {"rerank"}
+    assert changed("cite_entries", "baseline") == {"citing"}
 
 
 def test_every_variant_is_measured(evaluate, monkeypatch):
     monkeypatch.setattr(runner, "VARIANTS", VARIANTS)
     scores = evaluate()["splits"]["dev"]
-    assert list(scores) == ["baseline", "table", "section_chunks", "groups", "metadata_filter"]
+    assert list(scores) == ["baseline", "full_text", "rerank_full_text", "cite_entries"]
     assert all(variant["answers"]["correct"] == 1 for variant in scores.values())
 
 
@@ -207,11 +209,11 @@ def test_a_failing_judge_stops_the_run_and_keeps_the_old_metrics(evaluate, tmp_p
 def test_cost_and_time_do_not_shrink_when_answers_are_cached(evaluate):
     scores = evaluate()["splits"]["dev"]["baseline"]
 
-    # One extraction call per resume and one answering call per question
+    # One extraction call per resume and two calls per question: conditions and answer
     assert scores["cost_usd"] == {
-        "per_resume": 0.01, "per_question": 0.01, "system": 0.04, "judge": 0.02
+        "per_resume": 0.01, "per_question": 0.02, "system": 0.06, "judge": 0.02
     }  # fmt: skip
-    assert scores["seconds"]["per_question"] == {"mean": 2, "max": 2}
+    assert scores["seconds"]["per_question"] == {"mean": 4, "max": 4}
     assert 2 <= scores["seconds"]["per_resume"]["mean"] < 4
 
 

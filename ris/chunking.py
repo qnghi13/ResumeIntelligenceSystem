@@ -63,29 +63,74 @@ class _Line:
     text: str  # folded
 
 
+@dataclass(frozen=True)
+class _Entry:
+    id: str  # such as "experience.0", its place in the extracted record
+    label: str
+    keys: list[str]
+    years: list[str]
+    row: int  # the line where it begins
+
+
 def _entry_starts(resume: Resume) -> dict[int, dict[int, str]]:
     """Where the entries of the extracted record are printed: page -> offset -> label."""
+    lines, entries = _locate(resume)
+    starts: dict[int, dict[int, str]] = {}
+    for entry in entries:
+        line = lines[entry.row]
+        starts.setdefault(line.page, {})[line.start] = entry.label
+    return starts
+
+
+def entry_lines(resume: Resume) -> dict[str, tuple[int, str]]:
+    """Where each entry is printed: its page, and its first lines as far as needed to show its
+    names and years. Entries that are not found are left out."""
+    lines, entries = _locate(resume)
+    text = {page.page: page.text for page in resume.source.pages}
+    first_rows = {entry.row for entry in entries}
+    quotes = {}
+    for entry in entries:
+        page, end = lines[entry.row].page, entry.row + 1
+        while end < min(entry.row + NEAR, len(lines)) and lines[end].page == page:
+            if end in first_rows:
+                break
+            end += 1
+        block = lines[entry.row : end]
+        patterns = [_pattern(value) for value in entry.keys + entry.years]
+        places = ([n for n, x in enumerate(block) if p.search(x.text)] for p in patterns)
+        last = max((rows[0] for rows in places if rows), default=0)
+        stop = block[last].start + len(text[page][block[last].start :].split("\n", 1)[0])
+        quotes[entry.id] = (page, " ".join(text[page][block[0].start : stop].split()))
+    return quotes
+
+
+def _locate(resume: Resume) -> tuple[list[_Line], list[_Entry]]:
     lines = [
         _Line(page.page, match.start(), " ".join(fold(match[0]).split()))
         for page in resume.source.pages
         for match in re.finditer(r"[^\n]+", page.text)
     ]
-    entries = [
-        (section, [value for key in keys if (value := getattr(entry, key))], entry)
+    record = [
+        (
+            f"{section}.{number}",
+            section,
+            [value for key in keys if (value := getattr(entry, key))],
+            entry,
+        )
         for section, keys in ENTRY_KEYS.items()
-        for entry in getattr(resume, section)
+        for number, entry in enumerate(getattr(resume, section))
     ]
     if resume.skills:
-        entries.append(("skills", resume.skills, None))
-    starts: dict[int, dict[int, str]] = {}
+        record.append(("skills", "skills", resume.skills, None))
+    entries = []
     taken: set[int] = set()
-    for section, keys, entry in entries:
+    for entry_id, section, keys, entry in record:
         dates = [getattr(entry, name, None) for name in ("start_date", "end_date", "date")]
-        row = _find_entry(lines, keys, [date[:4] for date in dates if date], taken)
+        years = [date[:4] for date in dates if date]
+        row = _find_entry(lines, keys, years, taken)
         if row is not None:
-            line = lines[row]
-            starts.setdefault(line.page, {})[line.start] = f"{section}: {', '.join(keys)}"
-    return starts
+            entries.append(_Entry(entry_id, f"{section}: {', '.join(keys)}", keys, years, row))
+    return lines, entries
 
 
 def _find_entry(

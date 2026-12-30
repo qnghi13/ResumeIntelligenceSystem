@@ -1,5 +1,6 @@
 """Answer questions about the indexed candidates, with checked citations."""
 
+import copy
 import json
 import logging
 import re
@@ -11,19 +12,20 @@ from typing import Literal, get_args
 from pydantic import BaseModel, ValidationError
 
 from ris import prompts
-from ris.chunking import Chunk
+from ris.chunking import ENTRY_KEYS, Chunk, entry_lines
 from ris.config import PipelineConfig
 from ris.filters import CONDITION_SCHEMA, Condition, Selection, describe, facts, select, usable
 from ris.grounding import find_quote
 from ris.index import Hit, Index
 from ris.llm import LLMClient, LLMUnavailable, Meter
 from ris.normalize import fold
-from ris.schema import PageText
+from ris.schema import PageText, Resume
 
 log = logging.getLogger(__name__)
 
 Kind = Literal["single", "multi", "compare", "jd"]
 MAX_FILTERED = 10  # candidates whose fields are read after filtering
+MAX_RERANKED = 5  # with `rerank`, unless more people meet the conditions
 MAX_CONTEXT_CHARS = 150_000  # about 50,000 tokens, or 80 one-page resumes
 # Candidates screened in one call. Reading all 12 dev resumes at once, the model named exactly the
 # right people for 8 of 15 questions; screening them in groups of 4 it did for 13 of 14
@@ -88,6 +90,11 @@ ANSWER_SCHEMA = {
     "additionalProperties": False,
 }
 
+ENTRY_ANSWER_SCHEMA = copy.deepcopy(ANSWER_SCHEMA)
+_CITED = ENTRY_ANSWER_SCHEMA["properties"]["citations"]["items"]
+_CITED["properties"] = {name: {"type": "string"} for name in ("resume_id", "entry", "quote")}
+_CITED["required"] = ["resume_id", "entry", "quote"]
+
 _GAP = re.compile(r"\.{3,}|…|\n")
 _JSON_VALUE = re.compile(r'"\w+":\s*"([^"]+)"')
 
@@ -121,6 +128,7 @@ class _Finding(BaseModel):
 class _Quote(BaseModel):
     resume_id: str
     quote: str
+    entry: str = ""  # the extracted entry that holds it, when the model was asked for one
 
 
 class _Reply(BaseModel):
@@ -344,8 +352,8 @@ def _gather(
 ) -> _Evidence:
     """The search results. For questions about several people, `cfg.candidates` can add their
     extracted fields or their whole text."""
-    if cfg.candidates == "filtered":
-        return _filtered(question, plan, index, cfg, today)
+    if cfg.candidates in ("filtered", "filtered_full_text"):
+        return _filtered(question, plan, index, llm, cfg, jd, today)
     hits = retrieve(question, plan, index, cfg)
     found = sorted((hit.chunk for hit in hits), key=_position)
     named = plan.resume_ids
@@ -367,10 +375,17 @@ def _gather(
 
 
 def _filtered(
-    question: str, plan: QuestionPlan, index: Index, cfg: PipelineConfig, today: str
+    question: str,
+    plan: QuestionPlan,
+    index: Index,
+    llm: Meter,
+    cfg: PipelineConfig,
+    jd: str | None,
+    today: str,
 ) -> _Evidence:
     """The fields of at most `MAX_FILTERED` people: those the question names, or those who fit its
-    conditions. The search only decides who comes first."""
+    conditions. The search only decides who comes first. With `rerank`, a model chooses
+    `MAX_RERANKED` of them when no condition could."""
     ranked = index.search([question], len(index.chunks))
     by_similarity = list(dict.fromkeys(hit.chunk.resume_id for hit in ranked))
     selection = None
@@ -385,10 +400,44 @@ def _filtered(
                 for group in (selection.meet, selection.mention, selection.unknown)
                 for resume_id in sorted(group, key=by_similarity.index)
             ]
+        fitting = selection.meet + selection.mention if selection else []
         people = list(dict.fromkeys([*people, *chosen]))[:MAX_FILTERED]
+        if cfg.rerank and fitting:
+            keep = max(MAX_RERANKED, len({*plan.resume_ids, *fitting}))
+            people = people[:keep]
+            checked = [resume_id for resume_id in selection.unknown if resume_id in people]
+            selection = replace(selection, unknown=checked)
+        elif cfg.rerank and len(people) > MAX_RERANKED:
+            ranked_people = _rerank(question, people, index, llm, jd, today)
+            order = dict.fromkeys([*plan.resume_ids, *ranked_people, *people])
+            people = list(order)[: max(MAX_RERANKED, len(plan.resume_ids))]
     hits = [hit for hit in ranked if hit.chunk.resume_id in people][: cfg.top_k]
-    profiles = _profiles(people, index, today)
-    return _Evidence(hits, [], plan.resume_ids, profiles=profiles, selection=selection)
+    text = _full_text(people, index) if cfg.candidates == "filtered_full_text" else []
+    profiles = _profiles(people, index, today, with_ids=cfg.citing == "entries")
+    return _Evidence(hits, text, plan.resume_ids, profiles=profiles, selection=selection)
+
+
+def _rerank(
+    question: str, people: list[str], index: Index, llm: Meter, jd: str | None, today: str
+) -> list[str]:
+    """The candidates a model finds most relevant, best first. Nobody when the call fails."""
+    ids = {"type": "array", "items": {"type": "string"}}
+    schema = {
+        "type": "object",
+        "properties": {"resume_ids": ids},
+        "required": ["resume_ids"],
+        "additionalProperties": False,
+    }
+    system = prompts.RERANK_SYSTEM.format(count=MAX_RERANKED)
+    user = prompts.screen_user(
+        question, [], _names(index), today, _profiles(people, index, today), jd
+    )
+    try:
+        chosen = llm.complete("text", system, user, schema=schema).data["resume_ids"]
+    except LLMUnavailable as error:
+        log.warning("no reranking (%s); keeping the order of the search", error)
+        return []
+    return [resume_id for resume_id in chosen if resume_id in people]
 
 
 def _full_text(resume_ids: list[str], index: Index) -> list[Chunk]:
@@ -430,9 +479,11 @@ def _screen(
     return findings
 
 
-def _profiles(resume_ids: list[str], index: Index, today: str | None = None) -> str:
+def _profiles(
+    resume_ids: list[str], index: Index, today: str | None = None, with_ids: bool = False
+) -> str:
     """The extracted fields, one JSON line per candidate, without the empty ones. With `today`, also
-    what code has counted."""
+    what code has counted. `with_ids` names every entry, such as "experience.0"."""
 
     def compact(value):
         if isinstance(value, dict):
@@ -442,6 +493,12 @@ def _profiles(resume_ids: list[str], index: Index, today: str | None = None) -> 
     lines = []
     for resume_id in resume_ids:
         fields = index.resumes[resume_id].model_dump(exclude={"source", "meta"})
+        if with_ids:
+            for section in ENTRY_KEYS:
+                fields[section] = [
+                    {"id": f"{section}.{number}"} | entry
+                    for number, entry in enumerate(fields[section])
+                ]
         if today:
             fields["counted"] = facts(index.resumes[resume_id], today)
         lines.append(json.dumps({"resume_id": resume_id} | compact(fields), ensure_ascii=False))
@@ -489,7 +546,7 @@ def _reply(
     about_job = plan.kind == "jd" or cfg.planning != "llm"
     jd = (jd or prompts.NO_JOB_DESCRIPTION) if about_job else None
     evidence = _gather(question, plan, index, llm, cfg, jd, today)
-    reply = _ask_model(question, plan, evidence, index, llm, jd, today)
+    reply = _ask_model(question, plan, evidence, index, llm, cfg, jd, today)
     if reply.answerable and _verified(reply, evidence, index):
         return reply, evidence
     guessed = bool(plan.resume_ids) and not plan.certain and plan.kind != "multi"
@@ -498,7 +555,7 @@ def _reply(
     if guessed:
         evidence = _gather(question, replace(plan, resume_ids=[]), index, llm, cfg, jd, today)
     rejected = [item.quote for item in reply.citations] if reply.answerable else None
-    return _ask_model(question, plan, evidence, index, llm, jd, today, rejected), evidence
+    return _ask_model(question, plan, evidence, index, llm, cfg, jd, today, rejected), evidence
 
 
 def _ask_model(
@@ -507,6 +564,7 @@ def _ask_model(
     evidence: _Evidence,
     index: Index,
     llm: Meter,
+    cfg: PipelineConfig,
     jd: str | None,
     today: str,
     rejected: list[str] | None = None,
@@ -525,7 +583,8 @@ def _ask_model(
         rejected=rejected,
         selected=_selection_text(plan, evidence.selection, index) if evidence.selection else "",
     )
-    result = llm.complete("text", prompts.ANSWER_SYSTEM, user, schema=ANSWER_SCHEMA)
+    schema = ENTRY_ANSWER_SCHEMA if cfg.citing == "entries" else ANSWER_SCHEMA
+    result = llm.complete("text", prompts.answer_system(cfg.citing), user, schema=schema)
     return _Reply.model_validate(result.data)
 
 
@@ -553,9 +612,15 @@ def _verified(reply: _Reply, evidence: _Evidence, index: Index) -> list[dict]:
         resume = index.resumes.get(item.resume_id)
         if resume is None:
             continue
-        # The same words may be printed twice; prefer the page the model has read
-        pages = sorted(resume.source.pages, key=lambda p: (item.resume_id, p.page) not in read)
+        page, line = _entry_line(item.entry, resume) if item.entry else (None, "")
+        # The same words may be printed twice; prefer the page the model has read or pointed to
+        pages = sorted(
+            resume.source.pages,
+            key=lambda p: (p.page != page, (item.resume_id, p.page) not in read),
+        )
         found = [(part, find_quote(part, pages)) for part in _quote_parts(item.quote, pages)]
+        if line and not any(match for _, match in found):  # such as 2023-05 for "May 2023"
+            found = [(line, find_quote(line, pages))]
         for part, match in found:
             if match is None:
                 log.debug("quote not found in %s: %s", item.resume_id, part)
@@ -564,6 +629,14 @@ def _verified(reply: _Reply, evidence: _Evidence, index: Index) -> list[dict]:
             if citation not in citations:
                 citations.append(citation)
     return citations
+
+
+def _entry_line(entry: str, resume: Resume) -> tuple[int | None, str]:
+    """The page and the printed lines of an entry of the record."""
+    if entry == "name":
+        return None, resume.name or ""
+    page, line = entry_lines(resume).get(entry, (None, ""))
+    return page, "" if entry == "skills" else line  # one skill does not prove another
 
 
 def _quote_parts(quote: str, pages: list[PageText]) -> list[str]:

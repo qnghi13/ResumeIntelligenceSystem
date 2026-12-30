@@ -1,4 +1,4 @@
-from ris.chunking import OVERLAP, SIZE, chunk_resume
+from ris.chunking import OVERLAP, SIZE, chunk_resume, entry_lines
 from ris.config import PipelineConfig
 from ris.schema import Certification, Education, Experience, PageText, Resume, Source
 
@@ -190,3 +190,36 @@ def test_a_date_above_may_take_two_lines():
     jobs = [Experience(company="Harbourline", title="Senior Accountant", start_date="2018-05")]
     chunks = chunk_resume(resume(text, experience=jobs), SECTIONS)
     assert chunks[-1].text == "May 2018 -\nPresent\nSenior Accountant\nHarbourline"
+
+
+def test_entry_lines_give_the_key_and_the_date_of_each_entry():
+    text = (
+        "Lan Tran\nexperience\nMay 2018 -\nPresent\nSenior Accountant\nHarbourline\nClosed books\n"
+        "in 2020\nCourses\nCourse A\nApr 2026"
+    )
+    item = resume(
+        text,
+        experience=[
+            Experience(company="Harbourline", title="Senior Accountant", start_date="2018-05")
+        ],
+        certifications=[
+            Certification(name="Course A", date="2026-04"),
+            Certification(name="Not printed", date="2020"),
+        ],
+    )
+    assert entry_lines(item) == {
+        "experience.0": (1, "May 2018 - Present Senior Accountant Harbourline"),
+        "certifications.0": (1, "Course A Apr 2026"),
+    }
+
+
+def test_entry_lines_stop_before_the_next_entry():
+    record = [Certification(name=f"Course {x}", date="2026") for x in "AB"]
+    item = resume("Course A\nCourse B\n2026", certifications=record)
+    assert entry_lines(item)["certifications.0"] == (1, "Course A")
+
+
+def test_entry_lines_stop_at_the_first_place_with_the_year():
+    record = [Certification(name="TOGAF 9", date="2016-11")]
+    item = resume("TOGAF 9, Nov 2016\nSelected Talks\nTraffic, 2016", certifications=record)
+    assert entry_lines(item) == {"certifications.0": (1, "TOGAF 9, Nov 2016")}
