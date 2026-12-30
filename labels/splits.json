@@ -1,5 +1,5 @@
 {
-  "test_locked": false,
+  "test_locked": true,
   "resumes": {
     "cv_01": {
       "split": "dev",
