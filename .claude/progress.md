@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 11 xong trên nhánh `task-11-baseline`, tag `baseline` mới ở local, chờ người dùng duyệt để gộp. Người dùng đang kiểm t21 đến t40 (U4c).
+**Đang ở:** Task 1 đến 11 đã nằm trên `main`, tag `baseline` đã push. Đang làm Task 12. Người dùng đang kiểm t21 đến t40 (U4c).
 **Tiếp theo:** Task 12, ba thí nghiệm `table`, `section_chunks`, `groups` (D60, D62). Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
@@ -19,7 +19,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 8 | `index` | Xong (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
 | 9 | `ask` | Xong (baseline tạm trên 20 câu dev cũ, đã chỉnh prompt theo dev: đúng 19/20, đúng một phần 1; 42/42 trích dẫn đúng; từ chối đúng 4/4) |
 | 10 | `eval` | Xong (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
-| 11 | Baseline dev, phân tích lỗi | Chờ duyệt (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
+| 11 | Baseline dev, phân tích lỗi | Xong (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
 | 12 | Thí nghiệm Task 2 | Chưa làm |
 | 13 | Đợt 2, khóa test | Chưa làm (cần U4c, U6) |
 | 14 | Chạy test, kiểm chứng LLM chấm | Chưa làm (cần U7) |
