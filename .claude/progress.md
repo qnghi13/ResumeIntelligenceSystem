@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 4 đã duyệt và nằm trên `main`. Task 5 xong trên nhánh `task-05-read-pages`, chờ duyệt.
+**Đang ở:** Task 1 đến 5 đã duyệt và nằm trên `main`.
 **Tiếp theo:** Task 6. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
@@ -13,7 +13,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 2 | Lớp gọi LLM, đo giới hạn Groq | Xong |
 | 3 | Dữ liệu đợt 1, nhãn nháp | Xong (24 CV, 40 câu hỏi) |
 | 4 | Chuẩn hóa, metric trích xuất | Xong |
-| 5 | Đọc trang | Xong, chờ duyệt |
+| 5 | Đọc trang | Xong |
 | 6 | `extract` | Chưa làm |
 | 7 | Metric truy xuất, hỏi đáp | Chưa làm |
 | 8 | `index` | Chưa làm |
@@ -29,7 +29,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 ## Việc của người dùng
 
 - [x] U1: key Groq trong `.env`
-- [ ] U2: đồng ý của chủ CV cv_08, cv_16 (vào repo, gửi qua API: hỏi lại trước khi chạy cv_08 qua Groq, repo công khai hay không)
+- [x] U2: chủ CV cv_08 và cv_16 đồng ý cho dùng CV và gửi qua API (người dùng xác nhận 30/12)
 - [x] U3: đủ 24 CV. Người dùng xác nhận thông tin liên hệ trên cv_08, 16, 21 đã được thay
 - [x] U4: kiểm nhãn đợt 1: 40 câu hỏi và `ie_gold.json` (30/12)
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
@@ -44,4 +44,3 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 5: khoảng 0,03 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
-- cv_08 chưa được gửi qua Groq. Đọc bằng Tesseract thì thiếu 9/26 giá trị nhãn, nên cần vision (chờ U2).
