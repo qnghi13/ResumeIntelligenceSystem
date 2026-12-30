@@ -1,15 +1,19 @@
-"""Retrieval metrics over (resume, page) pairs, best result first."""
+"""Retrieval metrics over (resume, page) pairs, best result first.
+
+`recall@k` is normalized: the relevant pages among the first k, divided by how many could fit there.
+Questions need one to five pages, so plain recall would punish a perfect ranking at a small k.
+`recall@3` is the main number; it was chosen before any search had run.
+"""
 
 from collections.abc import Mapping, Sequence
 
 Page = tuple[str, int]
-CUTOFFS = (1, 3, 5, 10)
+CUTOFFS = (1, 3, 5)
 
 
-def recall_at_k(ranked: Sequence[Page], relevant: set[Page], k: int) -> float:
-    """Share of the relevant pages among the first k different pages."""
+def normalized_recall(ranked: Sequence[Page], relevant: set[Page], k: int) -> float:
     _require(relevant)
-    return len(set(_distinct(ranked)[:k]) & relevant) / len(relevant)
+    return len(set(_distinct(ranked)[:k]) & relevant) / min(k, len(relevant))
 
 
 def mrr(ranked: Sequence[Page], relevant: set[Page]) -> float:
@@ -21,26 +25,43 @@ def mrr(ranked: Sequence[Page], relevant: set[Page]) -> float:
     return 0.0
 
 
-def retrieval_scores(ranked: Mapping[str, Sequence[Page]], gold: Mapping[str, dict]) -> dict:
-    """Means over the answerable questions. A question missing from `ranked` found nothing."""
-    pairs = [
-        (ranked.get(question_id) or [], source_pages(label))
-        for question_id, label in gold.items()
-        if label["answerable"]
-    ]
+def context_recall(context: Sequence[Page], relevant: set[Page]) -> float:
+    """Share of the relevant pages with a chunk in the prompt. Grows with the prompt size, so it
+    shows what the model could know, not how good the ranking is."""
+    _require(relevant)
+    return len(set(context) & relevant) / len(relevant)
 
-    def mean(values: list[float]) -> float | None:
-        return sum(values) / len(values) if values else None
 
-    recalls = {
-        f"recall@{k}": mean([recall_at_k(found, relevant, k) for found, relevant in pairs])
-        for k in CUTOFFS
+def retrieval_scores(
+    ranked: Mapping[str, Sequence[Page]],
+    context: Mapping[str, Sequence[Page]],
+    gold: Mapping[str, dict],
+) -> dict:
+    """Means over the answerable questions, for all and for each question type. `ranked` is the
+    search result, `context` the pages of the chunks sent to the model. A missing question found
+    nothing."""
+    answerable = {q: label for q, label in gold.items() if label["answerable"]}
+
+    def means(questions: list[str]) -> dict:
+        pairs = [(ranked.get(q) or [], source_pages(gold[q])) for q in questions]
+        scores = {
+            f"recall@{k}": [normalized_recall(found, pages, k) for found, pages in pairs]
+            for k in CUTOFFS
+        }
+        scores["mrr"] = [mrr(found, pages) for found, pages in pairs]
+        scores["context_recall"] = [
+            context_recall(context.get(q) or [], source_pages(gold[q])) for q in questions
+        ]
+        return {"n": len(questions)} | {
+            name: sum(values) / len(values) if values else None for name, values in scores.items()
+        }
+
+    types = dict.fromkeys(label["type"] for label in answerable.values())
+    by_type = {
+        kind: means([q for q, label in answerable.items() if label["type"] == kind])
+        for kind in types
     }
-    return {
-        "n": len(pairs),
-        **recalls,
-        "mrr": mean([mrr(found, relevant) for found, relevant in pairs]),
-    }
+    return means(list(answerable)) | {"by_type": by_type}
 
 
 def source_pages(label: dict) -> set[Page]:
