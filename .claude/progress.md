@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 9 và bộ câu hỏi 40 dev, 40 test nằm trên `main`. Task 10 xong trên nhánh `task-10-eval`, chờ duyệt. Người dùng đang kiểm t21 đến t40 (U4c).
+**Đang ở:** Task 1 đến 10 và bộ câu hỏi 40 dev, 40 test đã nằm trên `main`. Người dùng đang kiểm t21 đến t40 (U4c). Chờ người dùng cho bắt đầu Task 11.
 **Tiếp theo:** Task 11. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
@@ -18,7 +18,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 7 | Metric truy xuất, hỏi đáp | Xong |
 | 8 | `index` | Xong (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
 | 9 | `ask` | Xong (baseline tạm trên 20 câu dev cũ, đã chỉnh prompt theo dev: đúng 19/20, đúng một phần 1; 42/42 trích dẫn đúng; từ chối đúng 4/4) |
-| 10 | `eval` | Chờ duyệt (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
+| 10 | `eval` | Xong (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
 | 11 | Baseline dev, phân tích lỗi | Chưa làm (cần U4 phần dev) |
 | 12 | Thí nghiệm Task 2 | Chưa làm |
 | 13 | Đợt 2, khóa test | Chưa làm (cần U4c, U6) |
