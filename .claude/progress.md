@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 11 đã nằm trên `main`, tag `baseline` đã push. Đang làm Task 12. Người dùng đang kiểm t21 đến t40 (U4c).
-**Tiếp theo:** Task 12, ba thí nghiệm `table`, `section_chunks`, `groups` (D60, D62). Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
+**Đang ở:** Task 1 đến 11 đã nằm trên `main`, tag `baseline` đã push. Task 12 đã đo xong trên nhánh `task-12-experiments`, chờ người dùng chọn `FINAL`. Người dùng đang kiểm t21 đến t40 (U4c).
+**Tiếp theo:** đặt `FINAL`, gắn tag `final-candidate`, rồi Task 13. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
 
@@ -20,7 +20,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 9 | `ask` | Xong (baseline tạm trên 20 câu dev cũ, đã chỉnh prompt theo dev: đúng 19/20, đúng một phần 1; 42/42 trích dẫn đúng; từ chối đúng 4/4) |
 | 10 | `eval` | Xong (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
 | 11 | Baseline dev, phân tích lỗi | Xong (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
-| 12 | Thí nghiệm Task 2 | Chưa làm |
+| 12 | Thí nghiệm Task 2 | Chờ duyệt (đúng trên 40 câu dev, hai lần chạy: baseline 23, 24; `table` 30, 28; `section_chunks` 20; `groups` 34, 34). Xem `docs/experiments.md` |
 | 13 | Đợt 2, khóa test | Chưa làm (cần U4c, U6) |
 | 14 | Chạy test, kiểm chứng LLM chấm | Chưa làm (cần U7) |
 | 15 | Báo cáo | Chưa làm |
@@ -42,9 +42,9 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 ## Đang chờ hoặc cần biết
 
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
-- `eval` gọi API thật (D56), khoảng 0,09 USD mỗi lần `--fresh` trên dev. `metrics.json` là lần chạy `.ris/runs/baseline_final`; ba lần trước khi sửa lỗi ngôn ngữ ở `baseline_1` đến `_3`.
+- `eval` gọi API thật (D56), khoảng 0,29 USD mỗi lần `--fresh` cho 4 cấu hình trên dev. Số baseline của Task 11 là lần chạy `.ris/runs/baseline_final`; ba lần trước khi sửa lỗi ngôn ngữ ở `baseline_1` đến `_3`.
 - d28 trả lời đủ ý nhưng LLM chấm cho `partial`; để U7 xem.
-- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 11: khoảng 2,28 USD).
+- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 12: khoảng 2,85 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
 - Hai biến thể của `ask` đã viết sẵn cho Task 12 (D47). d30 đến d40 (trước là m02 đến m15) đã được người dùng kiểm (30/12).
 - Truy xuất tạm trên 15 câu m01 đến m15 (trước khi bỏ 4 câu): Recall@3 0,267, MRR 0,467, context_recall 0,244 (`groups_full_text`: 0,967). Đã kiểm, không phải lỗi đo: truy vấn tiếng Việt do LLM viết thêm kéo về CV tiếng Việt, nên "PostgreSQL" trượt cả hai CV có đúng từ đó. Để Task 11, 12 xem xét (`hybrid`, cách gộp nhiều truy vấn).

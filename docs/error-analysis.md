@@ -5,7 +5,8 @@ question itself, sends the 5 best chunks of 200 words and the job description to
 checks every quote in code. If the question contains a full name, only that person's resume is
 searched.
 
-`metrics.json` holds one run of `eval --fresh`, which asks every model again.
+The numbers come from one run of `eval --fresh`, which asks every model again. They are the content of
+`metrics.json` in commit `784d621`; the current file also has the experiments of `experiments.md`.
 
 ## Results
 
