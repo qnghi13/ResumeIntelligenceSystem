@@ -27,6 +27,16 @@ MAX_CONTEXT_CHARS = 150_000  # about 50,000 tokens, or 80 one-page resumes
 # right people for 8 of 15 questions; screening them in groups of 4 it did for 13 of 14
 GROUP = 4
 _VIETNAMESE = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.IGNORECASE)
+# Common words of questions, without accents. Left out are words that exist in both languages or are
+# also names, such as "an", "do", "so" and "nam"
+_VIETNAMESE_WORDS = (
+    "ai bao biet cac cho co cua cung dang dau duoc gi hien hoc hon khong kinh la lam nao nghiem "
+    "nguoi nhat nhieu nhung o sanh tai theo truong tu tung ung va vao vi viec vien voi"
+)
+_ENGLISH_WORDS = (
+    "a and are as at been by compare did does for from has have her his how in is list many most "
+    "of on or that the their they to was what when where which who whose why with"
+)
 NOT_FOUND = {
     "en": "This information was not found in the resumes.",
     "vi": "Không tìm thấy thông tin này trong các CV.",
@@ -75,7 +85,7 @@ class QuestionPlan:
     kind: Kind
     resume_ids: list[str]  # the candidates the question names
     queries: list[str]  # searched in addition to the question itself
-    language: Literal["en", "vi"] | None = None  # None: the answering model sees for itself
+    language: Literal["en", "vi"] = "en"
     certain: bool = False  # the question gives the full name of every one of them
 
 
@@ -171,13 +181,12 @@ def answer_question(
         reply, evidence = _reply(question, plan, index, meter, cfg, jd, today)
         citations = _verified(reply, evidence, index)
         if reply.answerable and not citations:
-            language = plan.language or _guess_language(question)
-            reply = _Reply(citations=[], answer=NOT_FOUND[language], answerable=False)
+            reply = _Reply(citations=[], answer=NOT_FOUND[plan.language], answerable=False)
     except Exception as problem:  # one bad question must not stop the others
         log.debug("question %s failed", qid, exc_info=True)
         error = f"{type(problem).__name__}: {problem}"
         citations = []
-        language = (plan and plan.language) or _guess_language(question)
+        language = plan.language if plan else question_language(question)
         reply = _Reply(citations=[], answer=TECHNICAL_ERROR[language], answerable=False)
     line = {
         "id": qid,
@@ -196,7 +205,7 @@ def plan_by_names(question: str, index: Index) -> QuestionPlan:
     """Without a model: search with the question itself, in the resumes of the people it names."""
     named = _full_names(question, index)
     kind = "single" if len(named) == 1 else "compare" if named else "multi"
-    return QuestionPlan(kind, named, [], certain=bool(named))
+    return QuestionPlan(kind, named, [], question_language(question), certain=bool(named))
 
 
 def make_plan(question: str, index: Index, llm: LLMClient, jd: str | None) -> QuestionPlan:
@@ -474,7 +483,18 @@ def _quote_parts(quote: str, pages: list[PageText]) -> list[str]:
     return [piece for piece in pieces if piece]
 
 
-def _guess_language(question: str) -> Literal["en", "vi"]:
-    """Only for the messages written by code. Skips names, which have accents in English too."""
-    words = [word for word in re.findall(r"\w+", question) if not word[0].isupper()]
-    return "vi" if _VIETNAMESE.search(" ".join(words)) else "en"
+def question_language(question: str) -> Literal["en", "vi"]:
+    """Decided by the question's own words. Names are skipped: they have accents in English too."""
+    words = re.findall(r"\w+", question)
+    if not any(word[0].islower() for word in words):
+        words = [word.lower() for word in words]
+    own = [
+        word
+        for n, word in enumerate(words)
+        if (n == 0 or not word[0].isupper()) and not (len(word) > 1 and word.isupper())
+    ]
+    vietnamese = sum(
+        bool(_VIETNAMESE.search(w)) or fold(w) in _VIETNAMESE_WORDS.split() for w in own
+    )
+    english = sum(word.lower() in _ENGLISH_WORDS.split() for word in own)
+    return "vi" if vietnamese > english else "en"

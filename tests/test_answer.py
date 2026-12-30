@@ -11,6 +11,7 @@ from ris.answer import (
     answer_question,
     make_plan,
     plan_by_names,
+    question_language,
     read_questions,
     retrieve,
 )
@@ -143,24 +144,39 @@ def test_baseline_searches_the_resumes_of_full_names(make_index, question, kind,
     assert found(retrieve(question, plan, index, BASELINE)) == searched
 
 
-def test_baseline_leaves_the_language_to_the_answering_model(index):
-    llm = FakeLLM([said("FPT", ("cv_an", "FPT Software"))])
-    ask(index, llm, "Nguyen Van An lam o dau?", cfg=BASELINE)
-    assert "Answer in the language of the question" in llm.calls[0]["user"]
+@pytest.mark.parametrize(
+    ("question", "language"),
+    [
+        ("Where does Nguyễn Văn An work?", "en"),  # only the name has accents
+        ("Compare Trần An and Lê Hà.", "en"),
+        ("Does she list AI on her résumé?", "en"),
+        ("AI experience?", "en"),  # not the Vietnamese "ai"
+        ("Who worked as a giáo viên at a school?", "en"),
+        ("Nguyễn Văn An làm ở đâu?", "vi"),
+        ("Email của Daniel Tran là gì?", "vi"),
+        ("Ai có AWS?", "vi"),
+        ("Nguyen Van An lam o dau?", "vi"),  # typed without accents
+        ("Ung vien nao biet Python?", "vi"),
+        ("So sanh GPA cua An va Ha", "vi"),
+        ("AI BIẾT PYTHON?", "vi"),
+        ("Python?", "en"),
+    ],
+)
+def test_question_language_is_found_by_code(question, language):
+    assert question_language(question) == language
 
 
 @pytest.mark.parametrize(
-    ("question", "vietnamese"),
-    [
-        ("Where does Nguyễn Văn An work?", False),  # only the name has accents
-        ("Nguyễn Văn An làm ở đâu?", True),
-        ("Email của Nguyễn Văn An là gì?", True),
-    ],
+    ("question", "expected"),
+    [("Nguyen Van An lam o dau?", "Vietnamese"), ("Where does Nguyễn Văn An work?", "English")],
 )
-def test_refusal_written_by_code_ignores_the_accents_of_names(index, question, vietnamese):
+def test_baseline_tells_the_model_the_language(index, question, expected):
     fake = said("Google", ("cv_an", "Google Vietnam"))
-    trace = ask(index, FakeLLM([fake, fake]), question, cfg=BASELINE)
-    assert ("Không" in trace.answer["answer"]) == vietnamese
+    llm = FakeLLM([fake, fake])
+    trace = ask(index, llm, question, cfg=BASELINE)
+    assert f"Answer in {expected}" in llm.calls[0]["user"]
+    # The refusal written by code follows it too
+    assert ("Không" in trace.answer["answer"]) == (expected == "Vietnamese")
 
 
 # Who the question is about
