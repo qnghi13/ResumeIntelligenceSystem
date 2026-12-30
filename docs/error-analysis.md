@@ -45,6 +45,8 @@ Cost: USD 0.0034 per resume and USD 0.0014 per question. Technical errors: none.
 
 Recall@3 and MRR describe the search among the selected people. The search only orders these people;
 the passages it finds are not shown to the model.
+They were computed from the first 5 chunks. `eval` now takes 10 and also reports recall@10, so later
+values of Recall@3 and MRR are not comparable with this table.
 
 ## The system is not stable
 

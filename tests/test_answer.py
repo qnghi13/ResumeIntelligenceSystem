@@ -249,6 +249,12 @@ def test_filter_shows_the_fields_of_the_matches_and_no_resume_text(staff):
     assert trace.answer["citations"] == [{"resume_id": "cv_3", "page": 1, "quote": "tool3"}]
 
 
+def test_filter_reports_ten_search_results_that_the_model_does_not_see(staff):
+    llm = FakeLLM([filtering(), said("x", ("cv_5", "tool5"))])
+    trace = ask(staff, llm, "tool5?", cfg=FILTER)
+    assert len(trace.hits) == 10 and trace.context == []
+
+
 def test_filter_without_conditions_takes_the_ten_most_similar(staff):
     llm = FakeLLM([filtering(), said("x", ("cv_5", "tool5"))])
     ask(staff, llm, "tool5?", cfg=FILTER)

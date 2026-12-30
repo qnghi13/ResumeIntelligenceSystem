@@ -65,7 +65,7 @@ def question(*sources, answerable=True, kind="single"):
     return {"answerable": answerable, "type": kind, "sources": pages}
 
 
-NAMES = {"n", "recall@1", "recall@3", "recall@5", "mrr", "context_recall"}
+NAMES = {"n", "recall@1", "recall@3", "recall@5", "recall@10", "mrr", "context_recall"}
 
 
 def test_scores_average_answerable_questions_only():
@@ -75,6 +75,12 @@ def test_scores_average_answerable_questions_only():
     assert set(scores) == NAMES | {"by_type"}
     assert (scores["n"], scores["recall@1"], scores["recall@3"]) == (2, 0.5, 1)
     assert (scores["mrr"], scores["context_recall"]) == (0.75, 0.5)
+
+
+def test_recall_at_ten_reaches_the_tenth_page():
+    ranked = {"q": [(f"cv_{n}", 1) for n in range(9)] + [A1]}
+    scores = retrieval_scores(ranked, {}, {"q": question(A1)})
+    assert (scores["recall@5"], scores["recall@10"], scores["mrr"]) == (0, 1, 0.1)
 
 
 def test_scores_are_split_by_question_type():

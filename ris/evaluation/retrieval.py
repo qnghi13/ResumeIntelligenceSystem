@@ -8,7 +8,7 @@ Questions need one to five pages, so plain recall would punish a perfect ranking
 from collections.abc import Mapping, Sequence
 
 Page = tuple[str, int]
-CUTOFFS = (1, 3, 5)
+CUTOFFS = (1, 3, 5, 10)
 
 
 def normalized_recall(ranked: Sequence[Page], relevant: set[Page], k: int) -> float:

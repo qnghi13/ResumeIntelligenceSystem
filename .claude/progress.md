@@ -43,6 +43,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
 - `eval` gọi API thật (D56), khoảng 0,29 USD mỗi lần `--fresh` cho 4 cấu hình trên dev. Số baseline của Task 11 là lần chạy `.ris/runs/baseline_final`; ba lần trước khi sửa lỗi ngôn ngữ ở `baseline_1` đến `_3`.
+- `eval` đã có Recall@10 và lấy 10 đoạn (D67), nhưng `metrics.json` chưa chạy lại nên chưa có số này.
 - d28 trả lời đủ ý nhưng LLM chấm cho `partial`; để U7 xem.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 12: khoảng 3,53 USD, giới hạn phát triển là 4 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.

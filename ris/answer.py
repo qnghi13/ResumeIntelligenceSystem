@@ -25,6 +25,7 @@ log = logging.getLogger(__name__)
 
 Kind = Literal["single", "multi", "compare", "jd"]
 MAX_FILTERED = 10  # candidates whose fields are read after filtering
+SEARCH_DEPTH = 10  # results reported for filtered candidates; the model does not see them
 MAX_RERANKED = 5  # with `rerank`, unless more people meet the conditions
 MAX_CONTEXT_CHARS = 150_000  # about 50,000 tokens, or 80 one-page resumes
 # Candidates screened in one call. Reading all 12 dev resumes at once, the model named exactly the
@@ -411,7 +412,7 @@ def _filtered(
             ranked_people = _rerank(question, people, index, llm, jd, today)
             order = dict.fromkeys([*plan.resume_ids, *ranked_people, *people])
             people = list(order)[: max(MAX_RERANKED, len(plan.resume_ids))]
-    hits = [hit for hit in ranked if hit.chunk.resume_id in people][: cfg.top_k]
+    hits = [hit for hit in ranked if hit.chunk.resume_id in people][:SEARCH_DEPTH]
     text = _full_text(people, index) if cfg.candidates == "filtered_full_text" else []
     profiles = _profiles(people, index, today, with_ids=cfg.citing == "entries")
     return _Evidence(hits, text, plan.resume_ids, profiles=profiles, selection=selection)

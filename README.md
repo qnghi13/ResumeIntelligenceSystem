@@ -96,7 +96,7 @@ the metrics to one file. It calls the models with your API key: about USD 0.15 a
 `labels/splits.json` is `true`.
 
 - **Extraction:** precision, recall and F1, by field, file type, layout and language
-- **Search:** recall@1/3/5 and MRR over (resume, page) pairs, by question type
+- **Search:** recall@1/3/5/10 and MRR over (resume, page) pairs, by question type
 - **Answers:** correct, partial or incorrect according to a judge model, by question type; citation
   accuracy; correct and false refusals
 - **Cost and time** per resume and per question
