@@ -5,8 +5,9 @@ import io
 from PIL import Image
 
 
-def make_pdf(items, image=None, hidden=False, size=(600, 800)) -> bytes:
-    """`items` are (x, y, text) drawn in this order at 10 pt. `image` fills the whole page."""
+def make_pdf(items, image=None, hidden=False, size=(600, 800), encrypted=False) -> bytes:
+    """`items` are (x, y, text) drawn in this order at 10 pt. `image` fills the whole page.
+    `encrypted` asks for a password that nobody has."""
     width, height = size
     drawing = f"q {width} 0 0 {height} 0 0 cm /Im0 Do Q\n" if image else ""
     mode = "3 Tr " if hidden else ""
@@ -42,11 +43,18 @@ def make_pdf(items, image=None, hidden=False, size=(600, 800)) -> bytes:
         out += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
     table = "".join(f"{offset:010d} 00000 n \n" for offset in offsets)
     total = len(objects) + 1
+    secret = "ab" * 32
+    lock = (
+        f"/ID [<{secret}> <{secret}>] "
+        f"/Encrypt << /Filter /Standard /V 1 /R 2 /P -4 /O <{secret}> /U <{secret}> >> "
+        if encrypted
+        else ""
+    )
     return (
         out
         + (
             f"xref\n0 {total}\n0000000000 65535 f \n{table}"
-            f"trailer << /Size {total} /Root 1 0 R >>\nstartxref\n{len(out)}\n%%EOF\n"
+            f"trailer << /Size {total} /Root 1 0 R {lock}>>\nstartxref\n{len(out)}\n%%EOF\n"
         ).encode()
     )
 

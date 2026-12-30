@@ -65,7 +65,8 @@ class Source(_Model):
 class Meta(_Model):
     languages: list[str] = []
     models: list[str] = []
-    errors: list[str] = []
+    errors: list[str] = []  # why the record is empty
+    warnings: list[str] = []  # values that need a second look
     cost_usd: float = 0.0
     latency_s: float = 0.0
 

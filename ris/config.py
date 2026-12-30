@@ -76,6 +76,7 @@ class Settings:
     state_dir: Path
     index_dir: Path
     max_cost_usd: float | None
+    concurrency: int = 4
 
     @classmethod
     def load(cls) -> "Settings":
@@ -101,4 +102,5 @@ class Settings:
             state_dir=state_dir,
             index_dir=Path(env("RIS_INDEX_DIR", str(state_dir / "index"))),
             max_cost_usd=float(budget) if budget else None,
+            concurrency=max(1, int(env("RIS_CONCURRENCY", "4"))),
         )

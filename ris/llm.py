@@ -57,6 +57,7 @@ class LLMResult:
     cost_usd: float
     latency_s: float
     replayed: bool
+    model: str = ""
 
 
 class LLMClient:
@@ -114,7 +115,12 @@ class LLMClient:
                 self.replayed_calls += 1
             saved = json.loads(path.read_text(encoding="utf-8"))
             return LLMResult(
-                saved["text"], saved["data"], saved["cost_usd"], saved["latency_s"], replayed=True
+                saved["text"],
+                saved["data"],
+                saved["cost_usd"],
+                saved["latency_s"],
+                replayed=True,
+                model=model,
             )
         if self.mode == "replay":
             with self._lock:
@@ -153,7 +159,9 @@ class LLMClient:
                 problem = str(error)
                 cost += error.cost_usd
                 continue
-            return LLMResult(text, data, cost, time.monotonic() - started, replayed=False)
+            return LLMResult(
+                text, data, cost, time.monotonic() - started, replayed=False, model=model
+            )
         raise LLMUnavailable(f"{model}: {problem}")
 
     def _send(self, request: dict, spec: ModelSpec) -> tuple[str, float]:

@@ -1,11 +1,9 @@
 """Placeholder commands with valid output. Each one is replaced by a later task in docs/plan.md."""
 
-import hashlib
 import json
 from pathlib import Path
 
 from ris.config import Settings
-from ris.schema import Resume, Source
 
 RESUME_SUFFIXES = {".pdf", ".jpg", ".jpeg", ".png"}
 NOT_IMPLEMENTED = "not implemented yet"
@@ -14,21 +12,6 @@ NOT_IMPLEMENTED = "not implemented yet"
 def _write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
-def extract(input_dir: Path, output_dir: Path) -> int:  # Task 6
-    output_dir.mkdir(parents=True, exist_ok=True)
-    for path in sorted(input_dir.iterdir()):
-        if path.suffix.lower() not in RESUME_SUFFIXES:
-            continue
-        source = Source(
-            resume_id=path.stem,
-            file=path.name,
-            sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-        )
-        record = Resume.empty(source, NOT_IMPLEMENTED)
-        _write_json(output_dir / f"{path.stem}.json", record.model_dump(mode="json"))
-    return 0
 
 
 def index(input_dir: Path) -> int:  # Task 8

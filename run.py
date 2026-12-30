@@ -1,10 +1,14 @@
 """Command line entry point: extract, index, ask, eval."""
 
 import argparse
+import logging
 import sys
 from pathlib import Path
 
 from ris import stubs
+from ris.config import FINAL, Settings
+from ris.extract import extract_dir
+from ris.llm import LLMClient
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -33,12 +37,27 @@ def require(condition: bool, message: str) -> None:
         raise FileNotFoundError(message)
 
 
+def run_extract(input_dir: Path, output_dir: Path) -> int:
+    settings = Settings.load()
+    llm = LLMClient(settings)
+    summary = extract_dir(input_dir, output_dir, llm, FINAL, settings.concurrency)
+    if not summary.ok + summary.failed:
+        print(f"no resumes (.pdf, .jpg, .jpeg, .png) found in {input_dir}", file=sys.stderr)
+        return 0
+    print(
+        f"{summary.ok} resumes extracted, {summary.failed} failed, "
+        f"model cost ${summary.cost_usd:.4f}",
+        file=sys.stderr,
+    )
+    return 0 if summary.ok else 1
+
+
 def main(argv: list[str]) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "extract":
             require(args.input.is_dir(), f"input folder not found: {args.input}")
-            return stubs.extract(args.input, args.output)
+            return run_extract(args.input, args.output)
         if args.command == "index":
             require(args.input.is_dir(), f"input folder not found: {args.input}")
             return stubs.index(args.input)
@@ -56,4 +75,6 @@ if __name__ == "__main__":
     from dotenv import load_dotenv
 
     load_dotenv()
+    logging.basicConfig(level=logging.WARNING, format="%(message)s")
+    logging.getLogger("ris").setLevel(logging.INFO)
     sys.exit(main(sys.argv[1:]))

@@ -4,8 +4,8 @@ Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and ans
 about candidates, citing the resume and page. Resumes and questions can be in English or
 Vietnamese.
 
-> **Status: work in progress.** All four commands run and write valid output, but extraction,
-> search, answering and evaluation are placeholders for now.
+> **Status: work in progress.** `extract` works. `index`, `ask` and `eval` run and write valid output,
+> but search, answering and evaluation are placeholders for now.
 
 ## Setup
 
@@ -54,7 +54,10 @@ docker run --rm --env-file .env -u "$(id -u):$(id -g)" -v "$PWD:/app" resume-int
 
 Each line of the questions file looks like `{"id": "q1", "question": "Who knows Python?"}`.
 
-Exit codes: `0` success, `2` missing input or wrong arguments.
+A resume that cannot be read still gets a valid, empty JSON file with the reason in `meta.errors`.
+Values that do not appear in the resume text are listed in `meta.warnings`.
+
+Exit codes: `0` success, `1` every resume failed, `2` missing input or wrong arguments.
 
 ## Models
 

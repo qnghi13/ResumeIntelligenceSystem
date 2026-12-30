@@ -3,13 +3,18 @@ import json
 import jsonschema
 import pytest
 
-from ris.schema import json_schema
+import run
+from ris.schema import ResumeFields, json_schema
 from run import main
+from tests.fakes import FakeLLM
+from tests.pdfs import make_pdf
 
 
 @pytest.fixture(autouse=True)
 def isolated_state(tmp_path, monkeypatch):
+    monkeypatch.setenv("RIS_STATE_DIR", str(tmp_path / "state"))
     monkeypatch.setenv("RIS_INDEX_DIR", str(tmp_path / "state" / "index"))
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
 
 
 @pytest.fixture
@@ -30,11 +35,30 @@ def write_questions(path, *questions):
 def test_extract_writes_one_valid_json_per_resume(resumes, tmp_path):
     out = tmp_path / "out"
 
-    assert main(["extract", "--input", str(resumes), "--output", str(out)]) == 0
+    # Neither file can be opened, so the run fails, but every resume still gets a record
+    assert main(["extract", "--input", str(resumes), "--output", str(out)]) == 1
 
     assert sorted(p.name for p in out.iterdir()) == ["an.json", "binh.json"]
     for path in out.iterdir():
         jsonschema.validate(json.loads(path.read_text(encoding="utf-8")), json_schema())
+
+
+def test_extract_succeeds_when_some_resumes_are_read(resumes, tmp_path, monkeypatch):
+    (resumes / "good.pdf").write_bytes(make_pdf([(40, 700, "Nguyen Van An, engineer, " * 4)]))
+    monkeypatch.setattr(
+        run, "LLMClient", lambda settings: FakeLLM([{**ResumeFields().model_dump()}])
+    )
+    out = tmp_path / "out"
+
+    assert main(["extract", "--input", str(resumes), "--output", str(out)]) == 0
+    assert len(list(out.iterdir())) == 3
+
+
+def test_extract_without_resumes_says_so(tmp_path, capsys):
+    (tmp_path / "in").mkdir()
+
+    assert main(["extract", "--input", str(tmp_path / "in"), "--output", str(tmp_path / "o")]) == 0
+    assert "no resumes" in capsys.readouterr().err
 
 
 def test_index_accepts_extracted_or_original_resumes(resumes, tmp_path):
