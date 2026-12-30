@@ -4,8 +4,8 @@ Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and ans
 about candidates, citing the resume and page. Resumes and questions can be in English or
 Vietnamese.
 
-> **Status: work in progress.** All four commands work. The evaluation report is
-> still to come.
+Results, experiments and limits are in [REPORT.md](REPORT.md). How AI tools were used is in
+[AI_USAGE.md](AI_USAGE.md).
 
 ## Setup
 
@@ -93,19 +93,26 @@ reason is printed to stderr. The questions file may also use `query` or `text` i
 ## Evaluation
 
 `eval` runs the whole system on the labeled resumes and questions, with its own index, and writes
-the metrics to one file. It calls the models with your API key: about USD 0.40 and 5 minutes for the
-12 resumes and 40 questions of the dev split, in five configurations. The test split is measured only when `test_locked` in
-`labels/splits.json` is `true`.
+the metrics to one file. It calls the models with your API key: about USD 0.70 and 11 minutes for
+24 resumes and 80 questions in five configurations. The test split is measured only when `test_locked`
+in `labels/splits.json` is `true`, as it is now.
 
 - **Extraction:** precision, recall and F1, by field, file type, layout and language
 - **Search:** recall@1/3/5/10 and MRR over (resume, page) pairs, by question type
 - **Answers:** correct, partial or incorrect according to a judge model, by question type; citation
   accuracy; correct and false refusals
+- **Judge:** agreement with the author's own grades in `labels/judge_human.jsonl`
 - **Cost and time** per resume and per question
 
 Models do not answer in exactly the same way every time, so expect numbers close to the report, not
 identical. A repeated run reuses the answers in `.ris/cache`; add `--fresh` to ask the models again.
 Extracted records, answers and search results of the last run are in `.ris/eval`.
+
+## Expected cost
+
+Measured with the default Groq models: about USD 0.0033 per resume and USD 0.0021 per question. That is
+**about USD 0.10 for 30 resumes**, plus USD 0.10 for 50 questions. Set `RIS_MAX_COST_USD` in `.env` to stop
+before a limit.
 
 ## Models
 
@@ -131,6 +138,8 @@ uv sync
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
+
+After a new `eval`, run `uv run python -m tools.report_tables` to rewrite the tables of `REPORT.md`.
 
 After changing `ris/schema.py`, run `uv run python -m ris.schema` to regenerate
 `resume.schema.json`.

@@ -3,6 +3,17 @@
 Claude Code (Claude Opus 5.6) helped with the design, the plan, the code and the tests.
 The author approved the design and the plan, and reviews each task before the next one starts.
 
+## How it was used
+
+- **Tools:** Claude Code in VS Code, with project instructions in `CLAUDE.md` and rules in `.claude/rules/`.
+  Decisions and their reasons are logged in `.claude/decisions.md` (in Vietnamese).
+- **Way of working:** one task at a time, a failing test first, then the code. The author chose the
+  baseline, the experiments and the final version, and graded 20 answers by hand.
+- **Key prompts**, translated from Vietnamese and shortened:
+  - "Read all the documents and check how much of the assignment our system covers."
+  - "`cite_entries` does not look like an experiment to me, more like a repair. What do you think?"
+  - "Do not change it any more, we hand in this version. Run the numbers on test for the report."
+
 ## Where the AI was wrong
 
 | Date | What was wrong | How it was noticed |
@@ -30,3 +41,6 @@ The author approved the design and the plan, and reviews each task before the ne
 | 2026-12-30 | Reported that section chunks were cut correctly after counting them only. Some began at the wrong line: a certificate lost its expiry date to the next one, and two jobs were mixed. The variant was measured once with these mistakes. | A question about that expiry date failed only for this variant. All 97 chunks were then read, the cuts fixed with tests, and every variant measured again. |
 | 2026-12-30 | Built a variant that shows the model only extracted fields but still requires quotes printed in the resume. A line in the prompt was meant to stop it from quoting reformatted dates; it did not, and three correct answers became refusals. | Three answers in the evaluation were the refusal text written by code. Asking them again while printing the rejected quotes showed the cause. |
 | 2026-12-30 | Wrote an example into the reranking prompt that was almost the expected answer of a dev question (d26), which would have made the measurement worthless for that question. | Reading the prompt again before the run. The example was removed before anything was measured. |
+| 2026-12-30 | Counted `cite_entries` as the second main experiment and advised against another one. It repairs the same fault as `full_text`, so the two hardly tested different ideas. | The author said that it did not look like an experiment. Vision model against OCR was measured instead. |
+| 2026-12-30 | The script that fills the tables of the report deleted the text between two empty tables, among it the start of the experiments section. | The test that compares the report with `metrics.json` failed. Empty tables now have a test. |
+| 2026-12-30 | The first draft of the report gave reasons that were not true: no time for a fix that the author had decided against, and a missed certificate that belonged to another file type. | Checking each sentence of the draft against the logs before handing it over. |

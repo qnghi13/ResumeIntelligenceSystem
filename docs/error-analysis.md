@@ -11,7 +11,7 @@ Dev has 12 resumes and 40 questions (36 answerable). For each question, the base
    quote, the answer becomes a refusal.
 
 The numbers come from `eval --fresh`, which asks every model again. They are the values of `baseline`
-in `metrics.json`. The earlier run is `metadata_filter` in the `metrics.json` of commit `d82fb9b`; it
+in `metrics.json` at commit `4515d30`. The errors of the final system on test are in `REPORT.md`. The earlier run is `metadata_filter` in the `metrics.json` of commit `d82fb9b`; it
 is the same system.
 
 An earlier baseline, plain search over 200-word chunks, answered 23 or 24 questions correctly. Its

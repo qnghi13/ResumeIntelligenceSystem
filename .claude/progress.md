@@ -3,7 +3,7 @@
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
 **Đang ở:** Task 1 đến 11 đã nằm trên `main`. Baseline của Task 1 là lọc metadata (D65). Trên nhánh `task-12-experiments` đã đo vòng thí nghiệm thứ hai (D66): baseline 28/40, `full_text` 31, `rerank_full_text` 32, `cite_entries` 27. Lần đo sau (D69): baseline 29, `full_text` 34, `tesseract` 25. `FINAL` là `full_text` (D68), chưa gộp. Người dùng đang kiểm t21 đến t40 (U4c).
-**Tiếp theo:** đã khóa test và chạy `eval` chính thức (D70), bản lưu ở `.ris/runs/final_1`, câu trả lời đã ghi trong `.ris/cache`. Đang chờ U7: người dùng chấm 20 câu trong `labels/judge_human.jsonl`, không cho họ xem điểm của LLM trước. Có điểm thì chạy lại `eval` không kèm `--fresh` để thêm `judge_check`, rồi viết `REPORT.md` (Task 15). Không sửa hệ thống theo kết quả test.
+**Tiếp theo:** `REPORT.md`, README, `AI_USAGE.md` đã viết (Task 15), chờ người dùng đọc. Sau đó gộp vào `main`, push, rồi Task 16. Không chạy lại `eval` hay sửa hệ thống trước khi nộp; nếu chạy lại thì chạy `python -m tools.report_tables`.
 
 ## Task
 
@@ -22,8 +22,8 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 11 | Baseline dev, phân tích lỗi | Xong (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
 | 12 | Thí nghiệm Task 2 | Đang làm, thêm thí nghiệm trên baseline mới (đúng trên 40 câu dev, ba lần chạy: baseline 23, 24, 23; `table` 30, 28, 28; `section_chunks` 20, 19; `groups` 34, 34, 35; `metadata_filter` 32, chạy một lần). Xem `docs/experiments.md` |
 | 13 | Đợt 2, khóa test | Xong: bỏ đợt 2, khóa 12 CV và 40 câu (còn U4c) |
-| 14 | Chạy test, kiểm chứng LLM chấm | Đã chạy test, chờ U7 |
-| 15 | Báo cáo | Chưa làm |
+| 14 | Chạy test, kiểm chứng LLM chấm | Xong (test: đúng 28/40, F1 0,966, Recall@3 0,843; LLM chấm khớp 16/20) |
+| 15 | Báo cáo | Đã viết, chờ người dùng đọc |
 | 16 | Kiểm tra bản clone sạch, nộp | Chưa làm |
 
 ## Việc của người dùng
@@ -36,7 +36,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - [ ] U4c: kiểm 20 câu test mới t21 đến t40, xong trước khi khóa test
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
 - [x] U6: bỏ đợt 2 (D70)
-- [ ] U7: chấm tay 20 câu
+- [x] U7: chấm tay 20 câu (30/12)
 - [ ] U8: gửi email nộp bài
 
 ## Đang chờ hoặc cần biết

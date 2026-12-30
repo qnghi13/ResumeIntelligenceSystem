@@ -1,5 +1,8 @@
 # Task 2 experiments on dev
 
+> These are the working notes of the experiments, with the numbers of the runs in which decisions were
+> made. The final numbers, on dev and test, are in `REPORT.md` and `metrics.json`.
+
 The two main experiments are `full_text` (how the answer is written) and `tesseract` (how scanned pages
 are read). Both change one setting of the same baseline; see "Vision model or OCR" for the second.
 
@@ -17,7 +20,7 @@ Numbers of different runs should not be compared: see "The system is not stable"
 | `rerank_full_text` | `full_text`, and a model chooses five of the ten people when no condition decides. Everyone who meets the conditions stays |
 | `cite_entries` | The model names the extracted entry that proves the answer; code quotes its printed lines when the value itself is not printed |
 
-40 questions, one `eval --fresh` run, from `metrics.json`. All four share the extracted records and the
+40 questions, one `eval --fresh` run, from `metrics.json` at commit `4515d30`. All four share the extracted records and the
 conditions, so a difference comes from the changed setting or from the answering model's variation.
 
 | | baseline | full_text | rerank_full_text | cite_entries |
@@ -75,8 +78,8 @@ better, which is within the variation between runs, and it can drop people who b
 | `tesseract` | Scanned pages and photos are read by Tesseract (`eng+vie`) instead of the vision model |
 
 A separate run with new model answers for the baseline, `full_text` and `tesseract`, on the same 12
-resumes and 40 questions. It is not in `metrics.json` yet: the next complete `eval` measures all five
-variants together. No page of the baseline fell back to Tesseract. The five resumes that are text PDFs
+resumes and 40 questions. It was not committed; the final `metrics.json` measures all five variants
+again. No page of the baseline fell back to Tesseract. The five resumes that are text PDFs
 are read the same way in all three.
 
 | | baseline | full_text | tesseract |
@@ -117,7 +120,8 @@ extraction took 3 to 4 seconds with the vision model and 3 to 6 with Tesseract.
 
 **Chosen: the vision model.** Tesseract stays as the fallback when the model cannot be reached.
 
-`full_text` gained in both runs, 28 to 31 and 29 to 34, and removed all false refusals both times.
+`full_text` gained in both runs, 28 to 31 and 29 to 34, and removed all false refusals both times. In the
+final run it gained again on dev, 26 to 32, with one false refusal left.
 
 ## First round: from plain search
 
