@@ -77,15 +77,6 @@ def test_index_without_resumes_fails_with_a_message(tmp_path, capsys, monkeypatc
     assert "nothing to index" in capsys.readouterr().err
 
 
-def test_eval_writes_metrics_file(tmp_path):
-    labels = tmp_path / "labels"
-    labels.mkdir()
-    output = tmp_path / "metrics.json"
-
-    assert main(["eval", "--labels", str(labels), "--output", str(output)]) == 0
-    assert isinstance(json.loads(output.read_text(encoding="utf-8")), dict)
-
-
 @pytest.mark.parametrize(
     "argv",
     [

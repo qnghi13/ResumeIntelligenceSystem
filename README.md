@@ -4,8 +4,8 @@ Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and ans
 about candidates, citing the resume and page. Resumes and questions can be in English or
 Vietnamese.
 
-> **Status: work in progress.** `extract`, `index` and `ask` work. `eval` runs and writes valid
-> output, but evaluation is a placeholder for now.
+> **Status: work in progress.** All four commands work. The evaluation report is
+> still to come.
 
 ## Setup
 
@@ -40,7 +40,7 @@ python run.py index --input <dir>
 # 3. Ask: one JSON line per question
 python run.py ask --questions <file.jsonl> --output <answers.jsonl>
 
-# 4. Evaluate: reproduces every metric in REPORT.md
+# 4. Evaluate: measures every metric in REPORT.md
 python run.py eval --labels labels/ --output metrics.json
 ```
 
@@ -57,8 +57,8 @@ Each line of the questions file looks like `{"id": "q1", "question": "Who knows 
 A resume that cannot be read still gets a valid, empty JSON file with the reason in `meta.errors`.
 Values that do not appear in the resume text are listed in `meta.warnings`.
 
-Exit codes: `0` success, `1` every resume or question failed, `2` missing input, no index, or wrong
-arguments.
+Exit codes: `0` success, `1` every resume or question failed or the evaluation could not be finished,
+`2` missing input, no index, no API key for `eval`, or wrong arguments.
 
 ## Search index
 
@@ -87,6 +87,23 @@ Questions about the open position use `job_description.md`. Replace that file to
 A question that fails for a technical reason still gets a line, with `answerable: false`, and the
 reason is printed to stderr. The questions file may also use `query` or `text` instead of
 `question`.
+
+## Evaluation
+
+`eval` runs the whole system on the labeled resumes and questions, with its own index, and writes
+the metrics to one file. It calls the models with your API key: about USD 0.15 and one minute for the
+12 resumes and 40 questions of the dev split. The test split is measured only when `test_locked` in
+`labels/splits.json` is `true`.
+
+- **Extraction:** precision, recall and F1, by field, file type, layout and language
+- **Search:** recall@1/3/5 and MRR over (resume, page) pairs, by question type
+- **Answers:** correct, partial or incorrect according to a judge model, by question type; citation
+  accuracy; correct and false refusals
+- **Cost and time** per resume and per question
+
+Models do not answer in exactly the same way every time, so expect numbers close to the report, not
+identical. A repeated run reuses the answers in `.ris/cache`; add `--fresh` to ask the models again.
+Extracted records, answers and search results of the last run are in `.ris/eval`.
 
 ## Models
 

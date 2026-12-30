@@ -1,4 +1,4 @@
-"""One door to every LLM call: retries, response recording and replay, cost tracking."""
+"""One door to every LLM call: retries, response cache, cost tracking."""
 
 import base64
 import hashlib
@@ -18,7 +18,7 @@ from ris.config import MODELS, ModelSpec, Settings
 log = logging.getLogger(__name__)
 
 Role = Literal["vision", "text", "judge"]
-Mode = Literal["live", "cache", "replay"]
+Mode = Literal["live", "cache"]
 
 MAX_ATTEMPTS = 6
 MAX_WAIT_S = 90  # a longer retry-after means a daily limit, so waiting is pointless
@@ -61,8 +61,8 @@ class LLMResult:
 
 
 class LLMClient:
-    """Modes: `cache` reuses recorded answers and calls for the rest; `live` always calls;
-    `replay` is `cache` that also counts every missing recording. All modes record new answers."""
+    """`cache` reuses recorded answers and calls for the rest; `live` always calls. Both record new
+    answers."""
 
     def __init__(
         self,
@@ -77,7 +77,6 @@ class LLMClient:
         self.record_dir = record_dir or settings.state_dir / "cache"
         self.live_calls = 0
         self.replayed_calls = 0
-        self.replay_misses = 0
         self.last_headers: dict[str, str] = {}
         self._sleep = sleep
         self._lock = threading.Lock()
@@ -122,9 +121,6 @@ class LLMClient:
                 replayed=True,
                 model=model,
             )
-        if self.mode == "replay":
-            with self._lock:
-                self.replay_misses += 1
         if self._api is None:
             raise LLMUnavailable(f"no recorded answer and {self.settings.key_name} is not set")
 
@@ -222,12 +218,14 @@ class Meter:
         self._llm = llm
         self.cost_usd = 0.0
         self.latency_s = 0.0
+        self.replayed_s = 0.0  # time that cached answers took when they were first given
         self.models: list[str] = []
 
     def complete(self, *args, **options) -> LLMResult:
         result = self._llm.complete(*args, **options)
         self.cost_usd += result.cost_usd
         self.latency_s += result.latency_s
+        self.replayed_s += result.latency_s if result.replayed else 0.0
         if result.model and result.model not in self.models:
             self.models.append(result.model)
         return result

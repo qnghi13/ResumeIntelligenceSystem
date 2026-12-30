@@ -148,29 +148,27 @@ def test_live_mode_ignores_cache(settings):
     assert server.client(settings, "live").complete("text", "s", "u").text == "new"
 
 
-def test_replay_miss_without_key_raises_LLMUnavailable(settings):
+def test_no_key_and_no_cached_answer_raises_LLMUnavailable(settings):
     server = Server()
-    client = server.client(replace(settings, api_key=None), "replay")
+    client = server.client(replace(settings, api_key=None))
 
     with pytest.raises(LLMUnavailable, match="GROQ_API_KEY"):
         client.complete("text", "s", "u")
-    assert client.replay_misses == 1
     assert server.requests == []
 
 
-def test_replay_returns_recorded_cost_and_latency(settings, tmp_path):
+def test_cached_answer_keeps_its_cost_and_latency(settings, tmp_path):
     record_dir = tmp_path / "recorded"
     first = (
         Server(reply()).client(settings, "live", record_dir=record_dir).complete("text", "s", "u")
     )
-    offline = Server().client(replace(settings, api_key=None), "replay", record_dir=record_dir)
+    offline = Server().client(replace(settings, api_key=None), record_dir=record_dir)
 
     replayed = offline.complete("text", "s", "u")
 
     assert replayed.replayed is True
     assert replayed.cost_usd == first.cost_usd > 0
     assert replayed.latency_s == first.latency_s
-    assert offline.replay_misses == 0
 
 
 def test_budget_stops_before_call(settings):

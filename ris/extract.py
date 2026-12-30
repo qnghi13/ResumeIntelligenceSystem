@@ -82,7 +82,7 @@ def extract_resume(src: SourceFile, llm: LLMClient, cfg: PipelineConfig) -> Resu
         meta.errors = [f"{type(error).__name__}: {error}"]
     meta.models = meter.models
     meta.cost_usd = round(meter.cost_usd, 6)
-    meta.latency_s = round(time.monotonic() - started, 2)
+    meta.latency_s = round(time.monotonic() - started + meter.replayed_s, 2)
     return Resume(**fields.model_dump(), source=source, meta=meta)
 
 
