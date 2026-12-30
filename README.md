@@ -4,8 +4,8 @@ Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and ans
 about candidates, citing the resume and page. Resumes and questions can be in English or
 Vietnamese.
 
-> **Status: work in progress.** `extract` and `index` work. `ask` and `eval` run and write valid
-> output, but answering and evaluation are placeholders for now.
+> **Status: work in progress.** `extract`, `index` and `ask` work. `eval` runs and writes valid
+> output, but evaluation is a placeholder for now.
 
 ## Setup
 
@@ -57,7 +57,8 @@ Each line of the questions file looks like `{"id": "q1", "question": "Who knows 
 A resume that cannot be read still gets a valid, empty JSON file with the reason in `meta.errors`.
 Values that do not appear in the resume text are listed in `meta.warnings`.
 
-Exit codes: `0` success, `1` every resume failed, `2` missing input or wrong arguments.
+Exit codes: `0` success, `1` every resume or question failed, `2` missing input, no index, or wrong
+arguments.
 
 ## Search index
 
@@ -69,6 +70,24 @@ Text is turned into vectors by [`multilingual-e5-small`](https://huggingface.co/
 (MIT), which runs on the CPU without an API. The Docker image contains it. Outside Docker it is
 downloaded once (490 MB) to `.ris/models`, or to `RIS_MODEL_DIR`. To download it in advance, run
 `python -m ris.model_files`.
+
+## Answering questions
+
+Each output line has `id`, `answer`, `citations` (`resume_id`, `page`, `quote`) and `answerable`.
+
+1. A model call finds out what kind of question it is, whom it names and what to search for in both
+   languages. Full names are matched by code, ignoring accents and letter case.
+2. A question about one person uses the search results. A comparison uses the full text of the
+   people it names. A question about everyone first screens all candidates, four at a time, and then
+   uses the full text of those who match.
+3. The model answers in the language of the question and quotes the resumes.
+4. Code looks up every quote and finds its page. Quotes that are not in the resume are dropped. If
+   none is left, the model gets one more try, and after that the answer is a refusal.
+
+Questions about the open position use `job_description.md`. Replace that file to use another one.
+A question that fails for a technical reason still gets a line, with `answerable: false`, and the
+reason is printed to stderr. The questions file may also use `query` or `text` instead of
+`question`.
 
 ## Models
 

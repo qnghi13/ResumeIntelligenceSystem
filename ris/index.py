@@ -24,6 +24,7 @@ from ris.schema import Resume
 log = logging.getLogger(__name__)
 
 FILE_NAME = "index.npz"
+ADVICE = "run `python run.py index --input <dir>` first"
 
 
 class IndexMissing(RuntimeError):
@@ -96,11 +97,16 @@ def build_index(
     return len(resumes)
 
 
-def load_index(index_dir: Path, embedder: Embedder) -> Index:
+def require_index(index_dir: Path) -> Path:
+    """Checked before the embedding model is loaded, which may be a long download."""
     path = index_dir / FILE_NAME
-    advice = "run `python run.py index --input <dir>` first"
     if not path.exists():
-        raise IndexMissing(f"no index in {index_dir}; {advice}")
+        raise IndexMissing(f"no index in {index_dir}; {ADVICE}")
+    return path
+
+
+def load_index(index_dir: Path, embedder: Embedder) -> Index:
+    path = require_index(index_dir)
     try:
         with np.load(path, allow_pickle=False) as stored:
             vectors = stored["vectors"]
@@ -108,10 +114,10 @@ def load_index(index_dir: Path, embedder: Embedder) -> Index:
         resumes = [Resume.model_validate(item) for item in content["resumes"]]
         chunks = [Chunk(**item) for item in content["chunks"]]
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
-        raise IndexMissing(f"the index in {index_dir} cannot be read; {advice}") from error
+        raise IndexMissing(f"the index in {index_dir} cannot be read; {ADVICE}") from error
     if content["embedding"] != embedder.name:
         raise IndexMissing(
-            f"the index was built with {content['embedding']}, not {embedder.name}; {advice}"
+            f"the index was built with {content['embedding']}, not {embedder.name}; {ADVICE}"
         )
     return Index({resume.source.resume_id: resume for resume in resumes}, chunks, vectors, embedder)
 

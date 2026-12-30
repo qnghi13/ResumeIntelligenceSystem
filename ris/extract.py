@@ -15,7 +15,7 @@ from ris import prompts
 from ris.config import PipelineConfig
 from ris.grounding import find_quote
 from ris.ingest import SourceFile, discover, read_pages
-from ris.llm import LLMClient, LLMResult
+from ris.llm import LLMClient, Meter
 from ris.normalize import (
     fold,
     is_present_word,
@@ -39,22 +39,6 @@ class ExtractSummary:
     ok: int
     failed: int
     cost_usd: float
-
-
-class _Meter:
-    """Passes calls on and adds up what one resume cost."""
-
-    def __init__(self, llm: LLMClient):
-        self._llm = llm
-        self.cost_usd = 0.0
-        self.models: list[str] = []
-
-    def complete(self, *args, **options) -> LLMResult:
-        result = self._llm.complete(*args, **options)
-        self.cost_usd += result.cost_usd
-        if result.model and result.model not in self.models:
-            self.models.append(result.model)
-        return result
 
 
 def extract_dir(
@@ -82,7 +66,7 @@ def extract_dir(
 def extract_resume(src: SourceFile, llm: LLMClient, cfg: PipelineConfig) -> Resume:
     """Never raises: problems are written to `meta.errors` of an otherwise empty record."""
     started = time.monotonic()
-    meter = _Meter(llm)
+    meter = Meter(llm)
     source = Source(resume_id=src.resume_id, file=src.path.name, sha256=src.sha256)
     fields, meta = ResumeFields(), Meta()
     try:
@@ -102,7 +86,7 @@ def extract_resume(src: SourceFile, llm: LLMClient, cfg: PipelineConfig) -> Resu
     return Resume(**fields.model_dump(), source=source, meta=meta)
 
 
-def _ask_model(pages: list[PageText], llm: _Meter) -> ResumeFields:
+def _ask_model(pages: list[PageText], llm: Meter) -> ResumeFields:
     user = prompts.extract_user(pages)
     schema = extraction_schema()
     first = llm.complete("text", prompts.EXTRACT_SYSTEM, user, schema=schema)

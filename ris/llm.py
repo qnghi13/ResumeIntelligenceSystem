@@ -215,6 +215,24 @@ class LLMClient:
         return sum(json.loads(line)["cost_usd"] for line in lines if line)
 
 
+class Meter:
+    """Passes calls on and adds up what one resume or question took."""
+
+    def __init__(self, llm: LLMClient):
+        self._llm = llm
+        self.cost_usd = 0.0
+        self.latency_s = 0.0
+        self.models: list[str] = []
+
+    def complete(self, *args, **options) -> LLMResult:
+        result = self._llm.complete(*args, **options)
+        self.cost_usd += result.cost_usd
+        self.latency_s += result.latency_s
+        if result.model and result.model not in self.models:
+            self.models.append(result.model)
+        return result
+
+
 def _key(model, spec, system, user, images, schema) -> str:
     parts = [model, spec.reasoning_effort, system, user, [i.cache_id for i in images], schema]
     payload = json.dumps(parts, ensure_ascii=False, sort_keys=True)

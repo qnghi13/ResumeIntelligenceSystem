@@ -3,14 +3,18 @@
 import argparse
 import logging
 import sys
+from datetime import date
 from pathlib import Path
 
 from ris import stubs
+from ris.answer import answer_file
 from ris.config import FINAL, Settings
 from ris.embed import Embedder
 from ris.extract import extract_dir
-from ris.index import NothingToIndex, build_index
+from ris.index import IndexMissing, NothingToIndex, build_index, load_index, require_index
 from ris.llm import LLMClient
+
+JOB_DESCRIPTION = Path(__file__).resolve().parent / "job_description.md"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -69,6 +73,25 @@ def run_index(input_dir: Path) -> int:
     return 0
 
 
+def run_ask(questions: Path, output: Path) -> int:
+    settings = Settings.load()
+    require_index(settings.index_dir)
+    index = load_index(settings.index_dir, Embedder(FINAL.embedding))
+    jd = None
+    if JOB_DESCRIPTION.exists():
+        jd = JOB_DESCRIPTION.read_text(encoding="utf-8-sig", errors="replace")
+    today = date.today().strftime("%B %Y")
+    llm = LLMClient(settings)
+    traces = answer_file(questions, output, index, llm, FINAL, jd, today, settings.concurrency)
+    failed = sum(trace.error is not None for trace in traces)
+    print(
+        f"{len(traces) - failed} questions answered, {failed} failed, "
+        f"model cost ${sum(trace.cost_usd for trace in traces):.4f}",
+        file=sys.stderr,
+    )
+    return 1 if traces and failed == len(traces) else 0
+
+
 def main(argv: list[str]) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -80,10 +103,10 @@ def main(argv: list[str]) -> int:
             return run_index(args.input)
         if args.command == "ask":
             require(args.questions.is_file(), f"questions file not found: {args.questions}")
-            return stubs.ask(args.questions, args.output)
+            return run_ask(args.questions, args.output)
         require(args.labels.is_dir(), f"labels folder not found: {args.labels}")
         return stubs.evaluate(args.labels, args.output)
-    except FileNotFoundError as error:
+    except (FileNotFoundError, IndexMissing) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

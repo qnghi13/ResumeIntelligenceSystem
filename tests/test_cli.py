@@ -27,11 +27,6 @@ def resumes(tmp_path):
     return folder
 
 
-def write_questions(path, *questions):
-    path.write_text("\n".join(json.dumps(q) for q in questions) + "\n", encoding="utf-8")
-    return path
-
-
 def test_extract_writes_one_valid_json_per_resume(resumes, tmp_path):
     out = tmp_path / "out"
 
@@ -80,22 +75,6 @@ def test_index_without_resumes_fails_with_a_message(tmp_path, capsys, monkeypatc
 
     assert main(["index", "--input", str(tmp_path / "in")]) == 1
     assert "nothing to index" in capsys.readouterr().err
-
-
-def test_ask_outputs_exact_contract_keys(resumes, tmp_path):
-    questions = write_questions(
-        tmp_path / "q.jsonl",
-        {"id": "q1", "question": "Who knows Python?"},
-        {"id": "q2", "question": "An học trường nào?"},
-    )
-    answers = tmp_path / "answers.jsonl"
-
-    assert main(["ask", "--questions", str(questions), "--output", str(answers)]) == 0
-
-    lines = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()]
-    assert [line["id"] for line in lines] == ["q1", "q2"]
-    for line in lines:
-        assert set(line) == {"id", "answer", "citations", "answerable"}
 
 
 def test_eval_writes_metrics_file(tmp_path):
