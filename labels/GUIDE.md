@@ -28,6 +28,10 @@ Labels record **what is printed on the resume**, nothing else.
   candidate has X" when nobody has X, and questions built on a false premise.
 - A candidate may be named without accents, as people type them.
 
+`qa_multi.jsonl` has the same format and only holds questions about several candidates, because
+`qa_gold.jsonl` has four per split. It is reported separately. Its dev questions were written while
+the answering step was being fixed, so their scores are optimistic.
+
 ## Process
 
 1. A script drafts labels from the data used to render each generated resume, or converts the

@@ -207,8 +207,13 @@ def test_no_template_in_both_splits():
 
 
 def test_every_question_is_well_formed():
-    lines = (ROOT / "labels/qa_gold.jsonl").read_text(encoding="utf-8").splitlines()
+    lines = [
+        line
+        for name in ("qa_gold.jsonl", "qa_multi.jsonl")
+        for line in (ROOT / "labels" / name).read_text(encoding="utf-8").splitlines()
+    ]
     questions = [json.loads(line) for line in lines]
+    assert len({q["question"] for q in questions}) == len(questions)
     assert len({q["id"] for q in questions}) == len(questions)
     for q in questions:
         assert q["answerable"] == (q["type"] != "unanswerable") == bool(q["sources"]), q["id"]
