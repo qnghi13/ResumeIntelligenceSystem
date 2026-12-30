@@ -1,7 +1,6 @@
 ---
 paths:
   - "ris/evaluation/**"
-  - "eval/**"
   - "metrics.json"
   - "REPORT.md"
 ---

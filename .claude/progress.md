@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 9 và bộ câu hỏi 40 dev, 40 test (D51, D55) nằm trên `main`. Người dùng đang kiểm t21 đến t40 (U4c).
-**Tiếp theo:** Task 10. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
+**Đang ở:** Task 1 đến 9 và bộ câu hỏi 40 dev, 40 test nằm trên `main`. Task 10 xong trên nhánh `task-10-eval`, chờ duyệt. Người dùng đang kiểm t21 đến t40 (U4c).
+**Tiếp theo:** Task 11. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
 
@@ -18,7 +18,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 7 | Metric truy xuất, hỏi đáp | Xong |
 | 8 | `index` | Xong (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
 | 9 | `ask` | Xong (baseline tạm trên 20 câu dev cũ, đã chỉnh prompt theo dev: đúng 19/20, đúng một phần 1; 42/42 trích dẫn đúng; từ chối đúng 4/4) |
-| 10 | `eval` | Chưa làm |
+| 10 | `eval` | Chờ duyệt (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
 | 11 | Baseline dev, phân tích lỗi | Chưa làm (cần U4 phần dev) |
 | 12 | Thí nghiệm Task 2 | Chưa làm |
 | 13 | Đợt 2, khóa test | Chưa làm (cần U4c, U6) |
@@ -42,8 +42,9 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 ## Đang chờ hoặc cần biết
 
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
-- `eval` còn là bản giả trong `ris/stubs.py`; Task 10 thay rồi xóa file. `eval` phải truyền `today` cố định (D46), lấy `ranked` từ `hits` và `context` từ `AnswerTrace.context` (D44).
-- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 9: khoảng 1,33 USD).
+- `eval` gọi API thật (D56), khoảng 0,15 USD mỗi lần `--fresh` trên dev. Chi tiết từng câu ở `.ris/eval/dev/baseline/details.jsonl`. `metrics.json` commit ở Task 11.
+- Để dành cho Task 11: câu sai hoặc đúng một phần tập trung ở `multi` và `jd`; d27 sai ở mọi lần chạy; kết quả từng câu dao động (D57).
+- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 10: khoảng 1,93 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
 - Hai biến thể của `ask` đã viết sẵn cho Task 12 (D47). d30 đến d40 (trước là m02 đến m15) đã được người dùng kiểm (30/12).
 - Truy xuất tạm trên 15 câu m01 đến m15 (trước khi bỏ 4 câu): Recall@3 0,267, MRR 0,467, context_recall 0,244 (`groups_full_text`: 0,967). Đã kiểm, không phải lỗi đo: truy vấn tiếng Việt do LLM viết thêm kéo về CV tiếng Việt, nên "PostgreSQL" trượt cả hai CV có đúng từ đó. Để Task 11, 12 xem xét (`hybrid`, cách gộp nhiều truy vấn).

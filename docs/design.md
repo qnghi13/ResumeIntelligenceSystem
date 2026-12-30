@@ -47,7 +47,7 @@ Người dùng chọn C.
 **`eval --labels labels/ --output metrics.json`**
 - Chạy toàn bộ pipeline trên dev và test với index riêng, không đụng `.ris/index`.
 - Kết quả gồm metric chính, bảng thí nghiệm Task 2, độ khớp giữa LLM chấm và người chấm, chi phí, độ trễ.
-- Mặc định dùng lại phản hồi LLM đã ghi và commit trong repo, nên ra đúng số trong báo cáo kể cả khi không có key. Tùy chọn `--live` gọi API thật. `metrics.json` ghi rõ chế độ và số lượt phát lại/gọi thật. Báo cáo nêu cả hai chế độ và độ lệch giữa chúng.
+- Gọi API bằng key của người chạy (D56). Không commit phản hồi LLM. Cache nằm ở `.ris/cache` trên máy, `--fresh` bỏ qua cache. LLM không trả lời giống hệt nhau giữa các lần, nên báo cáo nêu mức dao động đo được.
 
 ## 4. Schema JSON
 

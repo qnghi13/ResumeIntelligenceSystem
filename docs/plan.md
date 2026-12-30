@@ -75,7 +75,7 @@ Task 1 ─┬─ Task 2 ──────────────┐
 | `run.py` | Đọc tham số, gọi `ris`, trả exit code |
 | `ris/config.py` | `Settings` từ `.env`; `PipelineConfig`, `BASELINE`, `FINAL` |
 | `ris/schema.py`, `resume.schema.json` | Model pydantic và JSON Schema sinh từ đó |
-| `ris/llm.py` | Gọi LLM, thử lại, cache, ghi/phát lại, tính tiền |
+| `ris/llm.py` | Gọi LLM, thử lại, cache trên máy, tính tiền |
 | `ris/prompts.py` | Mọi prompt |
 | `ris/normalize.py` | Unicode, ngày, số điện thoại, email, bỏ dấu |
 | `ris/grounding.py` | Tìm quote trong các trang |
@@ -87,7 +87,6 @@ Task 1 ─┬─ Task 2 ──────────────┐
 | `tools/` | `make_resumes.py`, `import_rpv.py`, `degrade.py`, `check_labels.py` |
 | `data/resumes/{dev,test}/`, `data/SOURCES.md` | CV và nguồn |
 | `labels/` | `ie_gold.json`, `qa_gold.jsonl`, `splits.json`, `judge_human.jsonl`, `GUIDE.md` |
-| `eval/recorded/` | Phản hồi LLM và embedding đã ghi |
 
 ---
 
@@ -283,23 +282,23 @@ def test_fold():
 
 ### Task 10: Lệnh `eval`
 
-**Files:** Create `ris/evaluation/runner.py`, `eval/recorded/`, `tests/test_eval.py`; Modify `run.py`, `.github/workflows/ci.yml`
+**Files:** Create `ris/evaluation/runner.py`, `tests/test_eval.py`; Modify `run.py`
 **Consumes:** Task 4, 7, 9
 
-**Interfaces — Produces:** `VARIANTS: dict[str, PipelineConfig]`, luôn có `"baseline": BASELINE`; `run_eval(labels_dir, output, live: bool) -> dict`. `metrics.json` có `mode, replayed_calls, live_calls, replay_misses, test_locked, splits.{dev,test}.{variant}.{ie,retrieval,qa,cost,latency}, judge_validation`.
+**Interfaces — Produces:** `VARIANTS: dict[str, PipelineConfig]`, luôn có `"baseline": BASELINE`; `run_eval(...) -> dict`. `metrics.json` có `test_locked, today, models, variants, splits.{dev,test}.{variant}.{extraction, retrieval, answers, citations, refusals, cost_usd, seconds, verdicts}`. Phần kiểm chứng LLM chấm thêm ở Task 14.
 
-**Quyết định:** embedding của corpus đánh giá cũng được ghi lại, vì sai số dấu phẩy động giữa các máy có thể đổi thứ hạng và làm hụt bản ghi. Khi `replay_misses > 0`, in cảnh báo rõ; không có key thì exit code 1.
+**Quyết định:** gọi API thật, không commit phản hồi (D56). Không có key thì exit code 2. LLM chấm lỗi thì không ghi `metrics.json`. Chi tiết từng câu để ở `.ris/eval/`.
 
-- [ ] **Bước 1:** Test, thấy FAIL: `test_test_split_refused_when_unlocked`, `test_eval_does_not_touch_user_index`, `test_replay_twice_gives_identical_metrics`, `test_replay_works_without_key_or_network`, `test_ie_breakdown_by_type_layout_language`.
-- [ ] **Bước 2:** Viết code, test PASS. Thêm vào CI: chạy `eval` ở chế độ phát lại, so với `metrics.json` trong repo.
-- [ ] **Bước 3:** Commit.
+- [x] **Bước 1:** Test, thấy FAIL: `test_test_split_refused_when_unlocked`, `test_eval_does_not_touch_user_index`, `test_eval_without_a_key_says_so`, `test_fresh_ignores_cached_answers`, `test_ie_breakdown_by_type_layout_language`.
+- [x] **Bước 2:** Viết code, test PASS. CI không có key nên chỉ chạy `eval` với LLM giả trong test.
+- [x] **Bước 3:** Commit.
 
 ### Task 11: Baseline trên dev và phân tích lỗi
 
-**Cần:** nhãn dev đã qua U4. **Files:** Create `docs/error-analysis.md`; Modify `eval/recorded/`, `metrics.json`
+**Cần:** nhãn dev đã qua U4. **Files:** Create `docs/error-analysis.md`, `metrics.json`
 
 - [ ] **Bước 1:** Sửa lỗi lập trình rõ ràng, rồi gắn tag `baseline`. Từ đây `BASELINE` không đổi.
-- [ ] **Bước 2:** `python run.py eval --labels labels/ --output metrics.json`. Commit bản ghi và kết quả.
+- [ ] **Bước 2:** `python run.py eval --labels labels/ --output metrics.json`. Commit kết quả. Chạy thêm vài lần `--fresh` để đo mức dao động (D57).
 - [ ] **Bước 3:** Với mỗi lỗi, tìm lỗi bắt đầu ở đâu: đọc trang, trích trường, truy xuất, trả lời, hay chính nhãn sai. Lập bảng số lỗi theo tầng, ít nhất 5 ví dụ có đường dẫn CV.
 - [ ] **Bước 4:** Nêu điểm yếu nhất bằng con số và đề xuất 2–3 thí nghiệm. **Dừng để người dùng chọn.**
 
@@ -331,8 +330,8 @@ def test_fold():
 
 **Cần:** tag `final-candidate` và `test-locked`.
 
-- [ ] **Bước 1:** Chạy `eval` cho baseline và mọi biến thể trên test, commit bản ghi. Không đổi prompt hay cấu hình sau bước này. Nếu lộ lỗi khiến chương trình dừng, chỉ sửa lỗi đó, chạy lại tất cả và ghi rõ trong báo cáo.
-- [ ] **Bước 2:** Chạy `eval --live` một lần, ghi độ lệch so với bản phát lại.
+- [ ] **Bước 1:** Chạy `eval` cho baseline và mọi biến thể trên test, commit `metrics.json`. Không đổi prompt hay cấu hình sau bước này. Nếu lộ lỗi khiến chương trình dừng, chỉ sửa lỗi đó, chạy lại tất cả và ghi rõ trong báo cáo.
+- [ ] **Bước 2:** Chạy `eval --fresh` thêm một lần, ghi độ lệch.
 - [ ] **Bước 3 (U7):** Xuất 20 câu, không kèm điểm của LLM, cho người dùng chấm vào `labels/judge_human.jsonl`. Tính độ khớp.
 - [ ] **Bước 4 (tùy thời gian và ngân sách):** Trích xuất 30 CV từ tập `test` của resume-parsing-vision, mẫu `sidebar`/`two_column`, báo cáo bảng riêng và để `eval` tái tạo được.
 
@@ -342,13 +341,13 @@ def test_fold():
 
 - [ ] **Bước 1:** `REPORT.md`: kiến trúc và lý do, cách thu thập và gán nhãn, cách tính từng metric, kết quả dev và test, bảng Task 2, ít nhất 5 lỗi, giới hạn. Kiểm tra tối đa 4 trang khi xuất PDF.
 - [ ] **Bước 2:** `tests/test_report.py`: mọi số trong các bảng của báo cáo khớp `metrics.json`.
-- [ ] **Bước 3:** `README.md`: cài đặt, bốn lệnh, model, chi phí đo được, cách đổi nhà cung cấp, `--live`. `AI_USAGE.md`: công cụ, prompt chính, ít nhất một lần AI sai và cách phát hiện.
+- [ ] **Bước 3:** `README.md`: cài đặt, bốn lệnh, model, chi phí đo được, cách đổi nhà cung cấp, `--fresh`. `AI_USAGE.md`: công cụ, prompt chính, ít nhất một lần AI sai và cách phát hiện.
 - [ ] **Bước 4:** Người dùng đọc lại toàn bộ và hỏi phần chưa rõ. Commit.
 
 ### Task 16: Kiểm tra lần cuối và nộp
 
 - [ ] **Bước 1:** Clone từ GitHub sang thư mục mới. Làm đúng README bằng Docker và bằng Python.
-- [ ] **Bước 2:** Chạy `extract`, `index`, `ask` trên vài CV ngoài bộ dữ liệu, có một file hỏng. Chạy `eval` không có key và so với `metrics.json`.
+- [ ] **Bước 2:** Chạy `extract`, `index`, `ask` trên vài CV ngoài bộ dữ liệu, có một file hỏng. Chạy `eval --fresh` và so với `metrics.json`: phải nằm trong mức dao động đã báo cáo.
 - [ ] **Bước 3:** Quét secret và số điện thoại, email thật trong toàn bộ lịch sử Git.
 - [ ] **Bước 4:** Đối chiếu từng dòng của đề. Chọn chế độ repo: công khai nếu mọi chủ CV đã đồng ý, ngược lại để riêng tư và mời đội kỹ thuật của công ty.
 - [ ] **Bước 5 (U8):** Gửi email trước 9h ngày 1/1/2027.
