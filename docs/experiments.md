@@ -1,7 +1,71 @@
 # Task 2 experiments on dev
 
-The weakest part of the baseline is questions about all candidates: 3 of 15 are answered correctly,
-because five search results do not cover everyone (see `error-analysis.md`). The first
+There were two rounds. The first one started from plain search and compared four other ways to answer.
+One of them, `metadata_filter`, was then made the baseline of Task 1, because it sends a fixed number
+of people to the model however many resumes there are. The second round improves this baseline.
+Numbers of different runs should not be compared: see "The system is not stable" in
+`error-analysis.md`.
+
+## Second round: from the metadata filter
+
+| Variant | Change |
+|---|---|
+| `full_text` | The model also gets the whole text of the selected people |
+| `rerank_full_text` | `full_text`, and a model chooses five of the ten people when no condition decides. Everyone who meets the conditions stays |
+| `cite_entries` | The model names the extracted entry that proves the answer; code quotes its printed lines when the value itself is not printed |
+
+40 questions, one `eval --fresh` run, from `metrics.json`. All four share the extracted records and the
+conditions, so a difference comes from the changed setting or from the answering model's variation.
+
+| | baseline | full_text | rerank_full_text | cite_entries |
+|---|---|---|---|---|
+| Correct | 28 | 31 | **32** | 27 |
+| Partly correct | 8 | 8 | 7 | 11 |
+| Incorrect | 4 | 1 | 1 | 2 |
+| Correct, `single` (n = 7) | 6 | 7 | 7 | 6 |
+| Correct, `multi` (n = 15) | 8 | 10 | 11 | 7 |
+| Correct, `compare` (n = 8) | 6 | 6 | 6 | 7 |
+| Correct, `jd` (n = 6) | 4 | 4 | 4 | 3 |
+| Correct, `unanswerable` (n = 4) | 4 | 4 | 4 | 4 |
+| Better / worse than baseline | – | 6 / 2 | 6 / 1 | 2 / 2 |
+| Citation accuracy | 0.949 | 0.980 | 0.990 | 0.943 |
+| Share of labeled sources cited | 0.821 | 0.916 | 0.918 | 0.861 |
+| Needed pages shown to the model | 0.000 | 1.000 | 0.975 | 0.000 |
+| False refusals (n = 36) | 4 | 0 | 0 | 2 |
+| USD per question | 0.0014 | 0.0018 | 0.0018 | 0.0014 |
+| Seconds per question, mean / max | 2.5 / 9.9 | 2.9 / 11.6 | 2.8 / 9.9 | 2.3 / 6.8 |
+
+### Why
+
+- **`full_text` helps.** All four false refusals are gone, because the model can quote a date as it is
+  printed. d05 is correct: the expiry date is in the text but not in the schema. It costs 0.0004 USD
+  more per question. One answer got worse for a real reason: in d25 the model counted a job at an
+  airport as accounting. The other one, d09, only names a person twice.
+- **`rerank_full_text` shows no clear gain.** It differs from `full_text` in one verdict, d09. It
+  narrowed the people in 9 questions and dropped somebody who was needed in 3 of them (d26, d35, d40).
+  d35 and d40 ask for a list, but no conditions were written, so the rule took them for questions that
+  need judgement. Dev has too few resumes to show a benefit.
+- **`cite_entries` does not help overall.** It repairs d12 and turns d38 partly correct, but it cannot
+  show facts outside the schema (d05), and d31 is still refused. d09 and d27 got worse.
+
+### What `full_text` still gets wrong
+
+| Question | Problem |
+|---|---|
+| d09 | Right people, one of them named twice |
+| d24 | Leaves out that both degrees are in the same field and year |
+| d25 | Takes a job at an airport for accounting |
+| d26 | Leaves out cv_10, whose titles do not say "backend" |
+| d28 | Leaves out the degree |
+| d35 | No conditions were written; names one of three people |
+| d37 | Right person without the three companies |
+| d38 | Leaves out cv_11, whose date was lost when the photo was read |
+| d40 | No conditions were written; adds cv_11 |
+
+## First round: from plain search
+
+The first baseline was plain search over 200-word chunks. Its weakest part is questions about all candidates: 3 of 15 are answered correctly,
+because five search results do not cover everyone (see `error-analysis.md` at commit `d82fb9b`). The first
 three variants change one setting of the baseline each. `metadata_filter` is a different way to answer
 and changes several. All five were measured in the same `eval --fresh` run and share its extracted
 records, so a difference comes from the changed settings or from the models' own variation.
@@ -15,9 +79,9 @@ records, so a difference comes from the changed settings or from the models' own
 
 In `table` and `groups`, a question with exactly one full name gets only the search results.
 
-## Before and after
+### Before and after, first round
 
-40 questions, from the latest run in `metrics.json`. The first row also gives the two earlier runs.
+40 questions, from the latest run in `metrics.json` at commit `d82fb9b`. The first row also gives the two earlier runs.
 
 | | baseline | table | section_chunks | groups | metadata_filter |
 |---|---|---|---|---|---|
@@ -48,7 +112,7 @@ Between two runs, 1 verdict moves for the baseline, 4 to 6 for `table` and 1 to 
 The times include waiting and retrying when the API is busy or the connection fails. The time of
 `metadata_filter` is probably inflated by this; it was not investigated.
 
-## Why
+### Why, first round
 
 - **`table` helps.** The model sees everyone, so it no longer depends on the search for questions such
   as "who graduated before 2015?" (d39). But it overlooks people in a table of 20,000 characters: in
@@ -68,7 +132,7 @@ The times include waiting and retrying when the API is busy or the connection fa
     quote twice and returned a refusal. The prompt forbids quoting dates; the model did it anyway.
   - d05: asks for an expiry date, which the extraction schema does not have.
 
-## What `groups` still gets wrong
+### What `groups` still gets wrong
 
 | Question | Problem |
 |---|---|
@@ -81,9 +145,11 @@ The times include waiting and retrying when the API is busy or the connection fa
 
 ## Limits
 
+- The second round was measured once. Between two runs, six verdicts of the baseline changed.
 - Dev was used to find the weakness and to compare the variants, so these numbers are optimistic. The
   locked test set gives the final ones.
 - `groups` reads everyone's fields for each question about several people, so its cost and time grow
   with the number of resumes. It suits dozens of resumes, not thousands.
-- `metadata_filter` sends at most ten people however many there are, so it is the way to scale. With 12
-  resumes on dev, this advantage could not be measured.
+- The metadata filter sends at most ten people however many there are, so it is the way to scale. With
+  12 resumes on dev, this advantage could not be measured. In its only run together with `groups`, it
+  had 32 correct answers and `groups` 35.

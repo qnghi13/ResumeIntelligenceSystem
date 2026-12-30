@@ -1,120 +1,116 @@
 # Error analysis of the baseline on dev
 
-Dev has 12 resumes and 40 questions (36 answerable). The baseline (tag `baseline`) searches with the
-question itself, sends the 5 best chunks of 200 words and the job description to the model, and
-checks every quote in code. If the question contains a full name, only that person's resume is
-searched.
+Dev has 12 resumes and 40 questions (36 answerable). For each question, the baseline
 
-The numbers come from one run of `eval --fresh`, which asks every model again. They are the content of
-`metrics.json` in commit `784d621`; the current file also has the experiments of `experiments.md`.
+1. lets a model turn the question into conditions on the extracted fields, such as
+   `certification_year = 2023`; full names are found by code;
+2. lets code select the people: those who are named, or those who meet the conditions, at most ten.
+   Without conditions, or when nobody meets them, these are the ten most similar to the question;
+3. lets a model answer from the extracted fields of these people and the job description;
+4. checks in code that every quote is printed in the resume. After two attempts without a real
+   quote, the answer becomes a refusal.
+
+The numbers come from `eval --fresh`, which asks every model again. They are the values of `baseline`
+in `metrics.json`. The earlier run is `metadata_filter` in the `metrics.json` of commit `d82fb9b`; it
+is the same system.
+
+An earlier baseline, plain search over 200-word chunks, answered 23 or 24 questions correctly. Its
+analysis is this file at commit `d82fb9b`.
 
 ## Results
 
-| Metric | Value | Three earlier runs |
+| Metric | Value | Earlier run |
 |---|---|---|
-| Extraction, micro-F1 | 0.991 | 0.990 / 0.989 / 0.991 |
-| Extraction, mean F1 per resume | 0.989 | 0.986 / 0.985 / 0.991 |
-| Recall@3, normalized (n = 36) | 0.713 | the same |
-| MRR (n = 36) | 0.822 | the same |
-| Correct answers (n = 40) | 24 | 23 / 24 / 24 |
-| Partly correct | 12 | 13 / 12 / 12 |
-| Incorrect | 4 | 4 / 4 / 4 |
-| Citation accuracy | 0.929 | 0.930 / 0.914 / 0.925 |
-| Quotes found in the resume | 1.000 | the same |
-| Correct refusals (n = 4) | 4 | 4 / 4 / 4 |
-| False refusals (n = 36) | 2 | 3 / 3 / 3 |
+| Extraction, micro-F1 | 0.982 | 0.995 |
+| Extraction, mean F1 per resume | 0.979 | 0.994 |
+| Recall@3, normalized (n = 36) | 0.764 | 0.838 |
+| MRR (n = 36) | 0.910 | 0.965 |
+| Correct answers (n = 40) | 28 | 32 |
+| Partly correct | 8 | 4 |
+| Incorrect | 4 | 4 |
+| Citation accuracy | 0.949 | 0.970 |
+| Quotes found in the resume | 1.000 | 1.000 |
+| Correct refusals (n = 4) | 4 | 4 |
+| False refusals (n = 36) | 4 | 4 |
 
-Cost: about USD 0.0034 per resume and USD 0.0006 per question. Technical errors: none.
+Cost: USD 0.0034 per resume and USD 0.0014 per question. Technical errors: none.
 
-The earlier runs used the same system except for one thing: the model was told to use the language of
-the question, instead of being given the language (see below). They show how much the numbers move
-between runs. Only one verdict changed among all four runs (d31), so a variant that gains or loses
-one question is not a real difference.
+| Question type | n | Correct | Earlier run | Recall@3 |
+|---|---|---|---|---|
+| single | 7 | 6 | 6 | 1.000 |
+| compare | 8 | 6 | 5 | 0.896 |
+| unanswerable | 4 | 4 | 4 | – |
+| jd | 6 | 4 | 5 | 0.667 |
+| multi | 15 | 8 | 12 | 0.622 |
 
-| Question type | n | Correct | Recall@3 |
-|---|---|---|---|
-| single | 7 | 7 | 1.000 |
-| compare | 8 | 7 | 1.000 |
-| unanswerable | 4 | 4 | – |
-| jd | 6 | 3 | 0.667 |
-| multi | 15 | 3 | 0.444 |
+Recall@3 and MRR describe the search among the selected people. The search only orders these people;
+the passages it finds are not shown to the model.
+
+## The system is not stable
+
+Six verdicts changed between the two runs, although the temperature is 0. Two causes were found:
+
+- **The model does not always write conditions.** In this run it wrote none for d09, d10, d20, d35
+  and d40, which had conditions in the earlier run; for d31 it was the other way round. The answer
+  then depends on ten similar people instead of a selection by code. d35 turned partly correct.
+- **The vision model skipped every date in the right column of `cv_11`** (a tilted photo). This did
+  not happen in the seven earlier runs that were kept. It accounts for 8 of the 12 missing values in
+  this run, and it made d32 name a person who has a job.
 
 ## Where wrong answers begin
 
-16 questions were not judged fully correct. Each is counted at the first step that went wrong.
+12 questions were not judged fully correct. Each is counted at the first step that went wrong.
 
 | Step | Questions | Which |
 |---|---|---|
-| Page reading | 0 | |
-| Field extraction | 0 | the baseline does not answer from the extracted fields |
-| Search: needed text not in the prompt | 14 | d08, d09, d11, d15, d26, d30, d32, d34 to d40 |
-| Answering: text was in the prompt | 1 | d24 |
+| Page reading | 1 | d32 |
+| Field extraction: the schema has no such field | 1 | d05 |
+| Selection: no conditions were written | 2 | d35, d40 |
+| Answering: details left out | 4 | d24, d26, d30, d37 |
+| Citing: no quote was real, so code refused | 3 | d12, d31, d38 |
 | Judging: the answer has everything that was asked | 1 | d28 |
-| Wrong label | 0 | |
 
-**The weakest part is questions about all candidates.** The search brings every needed page for only
-3 of the 15 `multi` questions. The model then answers from what it sees, and nothing tells it that
-other candidates were left out.
+**In both runs, everyone needed was among the selected people** in the questions about all
+candidates. With 12 resumes this is easy when no conditions are written, because ten of twelve are
+shown. With hundreds it would not be.
 
 ### Examples
 
-Files are in `data/resumes/dev/`. Ranks are those of the best chunk of the page, among all 29 chunks.
+Files are in `data/resumes/dev/`.
 
 | Question | Resume, page | What happened | Cause |
 |---|---|---|---|
-| d15 Best match for the job? | `cv_01`, p. 1 | Named cv_10. No chunk of cv_01, the right person, was in the prompt. | Search: "best match for the job description" resembles no resume text. Its best chunk ranked 6th. |
-| d37 Who worked at 3 or more companies? | `cv_10`, p. 1 and 2 | Said that nobody did. | Search: ranks 16 and 17. Counting needs every resume. |
-| d39 Who graduated before 2015? | `cv_06`, p. 1; `cv_10`, p. 2 | Said that nobody did. | Search: ranks 18 and 29. Embeddings do not compare dates. |
-| d32 Who is not working now? | `cv_12`, p. 1 | Named cv_05, who has a job. | Search: rank 14. The chunk of cv_05 in the prompt held only the earlier job. |
-| d09 Who lists Python? | `cv_02`, p. 1; `cv_10`, p. 2; `cv_11`, p. 1 | Named 2 of 5 people. | Search: ranks 9, 6 and 7. Five chunks cannot hold five people reliably. |
-| d31 Who has the most experience? | `cv_10`, p. 2 | Right person, but "12.5 years" instead of about 18 in one earlier run. | Search: page 2 was found, but not the chunk with the first job. Page-level recall hides this. |
-| d24 What do two educations have in common? | `cv_04`, p. 1; `cv_07`, p. 1 | Left out the second shared degree. | Answering: both degrees were in the prompt. |
-| d28 Which nice-to-have points are met? | `cv_02`, p. 1 | Gave all four points, judged partly correct. | Judging: probably because the label also lists what the resume lacks, which was not asked. In the earlier runs the answer did leave out the degree. |
-
-### An error that the scores did not show
-
-In the three earlier runs, 8 or 9 of the 20 Vietnamese questions were answered in English. The judge
-ignores language, so no score showed it. The model had been told to use the language of the question.
-Code now finds the language and names it in the prompt; in this run, no answer has the wrong language.
-This was fixed before the baseline was frozen, because it was a defect and not an experiment.
+| d12 Who started programming earlier? | `cv_01`, p. 1; `cv_02`, p. 1 | Refused. | Citing: asked again with logging, the model was right but quoted `2021-09` from the fields. The resume prints `09/2021`. |
+| d38 Who got a certificate in 2023? | `cv_05`, `cv_11`, `cv_12`, p. 1 | Refused. | Citing: the same, with `2023-05` and others. In this run the date of `cv_11` was also lost. |
+| d31 Who has the most experience? | `cv_10`, p. 1 and 2 | Refused. | Citing: probably because the total was counted by code and is printed nowhere. Not checked. |
+| d05 When does the certificate expire? | `cv_04`, p. 2 | Said that no expiry date is given. | The schema keeps one date per certificate, and the model does not see the resume. |
+| d32 Who is not working now? | `cv_11`, p. 1 | Also named cv_11. | Page reading: "02/2022 - nay" was skipped, so no job was current. |
+| d35 Who was ever an intern? | `cv_12`, p. 1 | Left out one of three. | Selection: no conditions, so the model had to find them among ten profiles and overlooked one. |
+| d40 Who gives no GPA? | `cv_03`, `cv_11`, p. 1 | Added two people. | Selection: the same. In the earlier run, code checked it; one person was added because the grade "Khá" of `cv_09` was not extracted. |
+| d30 Who has a TOEIC score? | `cv_02`, `cv_03`, `cv_08`, p. 1 | Named all three without their scores. | Answering: judged partly correct. |
 
 ### Extraction
 
-4 false positives and 5 false negatives, with 480 labeled values.
+5 false positives and 12 false negatives, with 480 labeled values.
 
-| Resume | Error | Runs (of 4) |
+| Resume | Error | Runs (of 2) |
 |---|---|---|
-| `cv_12` | IELTS score under "Languages" not taken as a certificate | 4 |
-| `cv_02` | Skill group heading taken as a skill | 4 |
-| `cv_04` | Program name taken as the issuer of a certificate | 4 |
-| `cv_06` | Issuer of a certificate missing | 4 |
-| `cv_09` (photo) | Grade "Khá" missing | 4 |
-| `cv_08` (photo) | Two skills on one line not separated | 3 |
-| `cv_10` | Wrong end date of a project; once also two descriptions missing | 2 |
-| `cv_02` | TOEIC score not taken as a certificate | 2, not in this one |
-| `cv_09` (photo) | Email read wrongly | 2, not in this one |
+| `cv_11` (photo) | All dates missing | 1 |
+| `cv_09` (photo) | Grade "Khá" missing | 2 |
+| `cv_09` (photo) | Email read wrongly | 1 |
+| `cv_12` | IELTS score under "Languages" not taken as a certificate | 2 |
+| `cv_02` | Skill group heading taken as a skill | 2 |
+| `cv_04` | Program name taken as the issuer of a certificate | 2 |
+| `cv_06` | Issuer of a certificate missing | 2 |
+| `cv_10` | Wrong end date of a project | 1 |
 
-## Would a better search be enough?
+## Experiments chosen
 
-Simulated on the index of an earlier run, without model calls: the number of questions for which every needed
-page is among the first k chunks. These numbers do not come from `eval`; they only guide the choice
-of experiments.
+They were chosen after the earlier run, in which four questions were incorrect (d05, d12, d14, d38).
 
-| Search | multi, k = 5 | multi, k = 10 | compare, k = 5 |
-|---|---|---|---|
-| 200-word chunks, dense (baseline) | 3/15 | 6/15 | 8/8 |
-| 200-word chunks, BM25 and dense | 5/15 | 5/15 | 8/8 |
-| One chunk per JSON entry, dense | 4/15 | 5/15 | 6/8 |
-| One chunk per JSON entry, BM25 and dense | 5/15 | 8/15 | 3/8 |
-
-No search reaches more than 8 of 15. For 10 of the 14 search failures, the best chunk of a needed page ranks
-11th or lower, so a reranker over the first 10 results could not find it either.
-
-## Experiments chosen for Task 2
-
-1. **`table`**: add the extracted fields of every candidate to the prompt. It does not depend on the
-   search, so it can reach all 14 search failures. Risk: the model overlooks people in a long table.
-2. **`section_chunks`**: one chunk per JSON entry, with the original resume text. The simulation
-   predicts little gain for `multi` and a loss for `compare`.
-3. **`groups`**: read the fields of all candidates four at a time, then answer from those who match.
-   It addresses the risk of experiment 1.
+1. **`full_text`**: also show the whole resumes of the selected people. Dates can then be quoted as
+   printed, and facts outside the schema are visible. It can reach all four.
+2. **`rerank_full_text`**: the same, but let a model choose five of the ten when no condition decides.
+   It addresses long prompts, not a specific error.
+3. **`cite_entries`**: the model names the entry that proves the answer, and code quotes the printed
+   lines. It can reach three of the four, without more text.
