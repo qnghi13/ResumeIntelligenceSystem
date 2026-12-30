@@ -1,5 +1,5 @@
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
@@ -206,13 +206,18 @@ def test_no_template_in_both_splits():
     assert {t: s for t, s in splits.items() if len(s) > 1} == {}
 
 
+def load_questions():
+    lines = (ROOT / "labels/qa_gold.jsonl").read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines]
+
+
+def test_dev_questions_have_the_agreed_mix_of_types():
+    types = Counter(q["type"] for q in load_questions() if q["split"] == "dev")
+    assert types == {"single": 7, "unanswerable": 4, "multi": 15, "compare": 8, "jd": 6}
+
+
 def test_every_question_is_well_formed():
-    lines = [
-        line
-        for name in ("qa_gold.jsonl", "qa_multi.jsonl")
-        for line in (ROOT / "labels" / name).read_text(encoding="utf-8").splitlines()
-    ]
-    questions = [json.loads(line) for line in lines]
+    questions = load_questions()
     assert len({q["question"] for q in questions}) == len(questions)
     assert len({q["id"] for q in questions}) == len(questions)
     for q in questions:

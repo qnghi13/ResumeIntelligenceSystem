@@ -28,9 +28,13 @@ Labels record **what is printed on the resume**, nothing else.
   candidate has X" when nobody has X, and questions built on a false premise.
 - A candidate may be named without accents, as people type them.
 
-`qa_multi.jsonl` has the same format and only holds questions about several candidates, because
-`qa_gold.jsonl` has four per split. It is reported separately. Its dev questions were written while
-the answering step was being fixed, so their scores are optimistic.
+- When the resumes hold only part of the information, the question is answerable and the answer says
+  what is missing (one of two candidates gives no GPA).
+- `jd` questions are answered against `job_description.md`. If it changes, check them again.
+
+Dev has 40 questions: 7 `single`, 15 `multi`, 8 `compare`, 6 `jd` and 4 `unanswerable`. Scores are
+reported by type. Most of the `multi` questions `m02` to `m15` were used while the answering step was
+being fixed, so dev scores on them are optimistic.
 
 ## Process
 
