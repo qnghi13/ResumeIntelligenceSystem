@@ -44,5 +44,5 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 9: khoảng 1,33 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
-- Hai biến thể của `ask` đã viết sẵn cho Task 12 (D47). Dev chỉ có 4 câu về nhiều người nên không phân biệt được chúng; đang đề xuất thêm 15 câu tự viết làm bộ dev phụ, chờ người dùng quyết định và duyệt đáp án.
+- Hai biến thể của `ask` đã viết sẵn cho Task 12 (D47). `labels/qa_multi.jsonl` (15 câu dev, bảng riêng, D50) là bản nháp, chờ người dùng kiểm đáp án; `eval` ở Task 10 phải đọc file này. Đang đề xuất 10 câu tương tự cho test ở Task 13, chờ người dùng quyết định.
 - Lỗi trích xuất còn lại trên dev, để dành cho Task 11: đề mục nhóm kỹ năng ở cột bên bị tính là kỹ năng (cv_02, 12), IELTS ở mục ngoại ngữ bị sót (cv_12), vision tự sửa lỗi chính tả và đọc "Cảng" thành "Công" (cv_08). Đổi một chỗ xuống dòng trong prompt cũng làm F1 dao động khoảng 0,003.
