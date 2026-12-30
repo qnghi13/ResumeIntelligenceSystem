@@ -1,0 +1,573 @@
+{
+  "test_locked": false,
+  "today": "December 2026",
+  "models": {
+    "text": "openai/gpt-oss-120b",
+    "vision": "qwen/qwen3.8-27b",
+    "judge": "qwen/qwen3.8-27b"
+  },
+  "variants": {
+    "baseline": {
+      "chunking": "tokens",
+      "embedding": "e5-small",
+      "retrieval": "dense",
+      "vision": "llm",
+      "rerank": false,
+      "top_k": 5,
+      "planning": "names",
+      "candidates": "none"
+    }
+  },
+  "splits": {
+    "dev": {
+      "baseline": {
+        "extraction": {
+          "n": 12,
+          "micro": {
+            "tp": 474,
+            "fp": 4,
+            "fn": 6,
+            "precision": 0.9916,
+            "recall": 0.9875,
+            "f1": 0.9896
+          },
+          "mean_resume_f1": 0.9864,
+          "resumes": {
+            "cv_01": {
+              "tp": 45,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_02": {
+              "tp": 40,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9756,
+              "recall": 1.0,
+              "f1": 0.9877
+            },
+            "cv_03": {
+              "tp": 31,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_04": {
+              "tp": 62,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9841,
+              "recall": 1.0,
+              "f1": 0.992
+            },
+            "cv_05": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_06": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.963,
+              "f1": 0.9811
+            },
+            "cv_07": {
+              "tp": 39,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_08": {
+              "tp": 25,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.9615,
+              "recall": 0.9259,
+              "f1": 0.9434
+            },
+            "cv_09": {
+              "tp": 26,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.963,
+              "recall": 0.9286,
+              "f1": 0.9455
+            },
+            "cv_10": {
+              "tp": 72,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_11": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "cv_12": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9744,
+              "f1": 0.987
+            }
+          },
+          "fields": {
+            "name": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "email": {
+              "tp": 11,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9167,
+              "recall": 0.9167,
+              "f1": 0.9167
+            },
+            "phone": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education": {
+              "tp": 95,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9896,
+              "f1": 0.9948
+            },
+            "experience": {
+              "tp": 120,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "skills": {
+              "tp": 112,
+              "fp": 2,
+              "fn": 2,
+              "precision": 0.9825,
+              "recall": 0.9825,
+              "f1": 0.9825
+            },
+            "projects": {
+              "tp": 73,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "certifications": {
+              "tp": 39,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.975,
+              "recall": 0.9512,
+              "f1": 0.963
+            }
+          },
+          "subfields": {
+            "education.institution": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.degree": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.field": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.start_date": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.end_date": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "education.gpa": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333
+            },
+            "experience.company": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.title": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.start_date": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.end_date": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.is_current": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "experience.description": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.name": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.role": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.description": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.technologies": {
+              "tp": 40,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.start_date": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "projects.end_date": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "certifications.name": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.9444,
+              "f1": 0.9714
+            },
+            "certifications.issuer": {
+              "tp": 9,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9
+            },
+            "certifications.date": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "errors": 0,
+          "by": {
+            "type": {
+              "text_pdf": {
+                "n": 5,
+                "f1": 0.9956,
+                "mean_resume_f1": 0.9949
+              },
+              "scanned_pdf": {
+                "n": 3,
+                "f1": 0.9919,
+                "mean_resume_f1": 0.991
+              },
+              "image": {
+                "n": 4,
+                "f1": 0.9766,
+                "mean_resume_f1": 0.9722
+              }
+            },
+            "layout": {
+              "single_column": {
+                "n": 5,
+                "f1": 0.998,
+                "mean_resume_f1": 0.9984
+              },
+              "multi_column": {
+                "n": 4,
+                "f1": 0.9822,
+                "mean_resume_f1": 0.9795
+              },
+              "designed": {
+                "n": 3,
+                "f1": 0.9765,
+                "mean_resume_f1": 0.9755
+              }
+            },
+            "language": {
+              "en": {
+                "n": 6,
+                "f1": 0.9947,
+                "mean_resume_f1": 0.9934
+              },
+              "vi": {
+                "n": 6,
+                "f1": 0.9821,
+                "mean_resume_f1": 0.9794
+              }
+            }
+          }
+        },
+        "retrieval": {
+          "n": 36,
+          "recall@1": 0.7778,
+          "recall@3": 0.713,
+          "recall@5": 0.7333,
+          "mrr": 0.8218,
+          "context_recall": 0.7333,
+          "by_type": {
+            "single": {
+              "n": 7,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "mrr": 1.0,
+              "context_recall": 1.0
+            },
+            "multi": {
+              "n": 15,
+              "recall@1": 0.6,
+              "recall@3": 0.4444,
+              "recall@5": 0.4711,
+              "mrr": 0.6722,
+              "context_recall": 0.4711
+            },
+            "compare": {
+              "n": 8,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "mrr": 1.0,
+              "context_recall": 1.0
+            },
+            "jd": {
+              "n": 6,
+              "recall@1": 0.6667,
+              "recall@3": 0.6667,
+              "recall@5": 0.7222,
+              "mrr": 0.75,
+              "context_recall": 0.7222
+            }
+          }
+        },
+        "answers": {
+          "n": 40,
+          "correct": 0.575,
+          "partial": 0.325,
+          "incorrect": 0.1,
+          "by_type": {
+            "single": {
+              "n": 7,
+              "correct": 1.0,
+              "partial": 0.0,
+              "incorrect": 0.0
+            },
+            "multi": {
+              "n": 15,
+              "correct": 0.1333,
+              "partial": 0.6667,
+              "incorrect": 0.2
+            },
+            "compare": {
+              "n": 8,
+              "correct": 0.875,
+              "partial": 0.125,
+              "incorrect": 0.0
+            },
+            "jd": {
+              "n": 6,
+              "correct": 0.5,
+              "partial": 0.3333,
+              "incorrect": 0.1667
+            },
+            "unanswerable": {
+              "n": 4,
+              "correct": 1.0,
+              "partial": 0.0,
+              "incorrect": 0.0
+            }
+          }
+        },
+        "citations": {
+          "n": 71,
+          "accuracy": 0.9296,
+          "quote_found": 1.0,
+          "source_recall": 0.6731
+        },
+        "refusals": {
+          "correct_refusal": 1.0,
+          "false_refusal": 0.0833,
+          "n_unanswerable": 4,
+          "n_answerable": 36,
+          "errors": 0
+        },
+        "cost_usd": {
+          "per_resume": 0.0034,
+          "per_question": 0.0007,
+          "system": 0.068,
+          "judge": 0.0219
+        },
+        "seconds": {
+          "per_resume": {
+            "mean": 11.2817,
+            "max": 32.66
+          },
+          "per_question": {
+            "mean": 0.8666,
+            "max": 1.9698
+          }
+        },
+        "verdicts": {
+          "d01": "correct",
+          "d02": "correct",
+          "d03": "correct",
+          "d04": "correct",
+          "d05": "correct",
+          "d06": "correct",
+          "d07": "correct",
+          "d08": "partial",
+          "d09": "partial",
+          "d10": "correct",
+          "d11": "partial",
+          "d12": "correct",
+          "d13": "correct",
+          "d14": "correct",
+          "d15": "incorrect",
+          "d16": "correct",
+          "d17": "correct",
+          "d18": "correct",
+          "d19": "correct",
+          "d20": "correct",
+          "d21": "correct",
+          "d22": "correct",
+          "d23": "correct",
+          "d24": "partial",
+          "d25": "correct",
+          "d26": "partial",
+          "d27": "correct",
+          "d28": "partial",
+          "d29": "correct",
+          "d30": "partial",
+          "d31": "partial",
+          "d32": "incorrect",
+          "d33": "correct",
+          "d34": "partial",
+          "d35": "partial",
+          "d36": "partial",
+          "d37": "incorrect",
+          "d38": "partial",
+          "d39": "incorrect",
+          "d40": "partial"
+        }
+      }
+    }
+  }
+}
