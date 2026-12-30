@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 7 đã duyệt và nằm trên `main`. Task 8 xong trên nhánh `task-08-index`, chờ duyệt.
+**Đang ở:** Task 1 đến 8 đã duyệt và nằm trên `main`.
 **Tiếp theo:** Task 9. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
@@ -16,7 +16,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 5 | Đọc trang | Xong |
 | 6 | `extract` | Xong (F1 tạm trên dev: 0,991, đã chỉnh prompt theo dev) |
 | 7 | Metric truy xuất, hỏi đáp | Xong |
-| 8 | `index` | Xong, chờ duyệt (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
+| 8 | `index` | Xong (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
 | 9 | `ask` | Chưa làm |
 | 10 | `eval` | Chưa làm |
 | 11 | Baseline dev, phân tích lỗi | Chưa làm (cần U4 phần dev) |
