@@ -147,3 +147,46 @@ def test_a_name_printed_on_two_lines_is_found():
     record = [Certification(name="AWS Certified Cloud Practitioner")]
     chunks = chunk_resume(resume(text, certifications=record), SECTIONS)
     assert chunks[-1].text == "AWS Certified Cloud\nPractitioner\n03/2024"
+
+
+def test_a_date_stays_with_its_entry():
+    below = "Course A\nApr 2026 - Apr 2029\n\nCourse B\nApr 2026"
+    record = [Certification(name=f"Course {x}", date="2026-04") for x in "AB"]
+    chunks = chunk_resume(resume(below, certifications=record), SECTIONS)
+    assert [chunk.text for chunk in chunks] == [
+        "Course A\nApr 2026 - Apr 2029",
+        "Course B\nApr 2026",
+    ]
+    tight = chunk_resume(resume(below.replace("\n\n", "\n"), certifications=record), SECTIONS)
+    assert [chunk.text for chunk in tight] == [chunk.text for chunk in chunks]
+
+    above = "2020 - 2022\nAcme Corp\nSold tools\n2018 - 2020\nBeta Ltd"
+    jobs = [
+        Experience(company="Acme Corp", start_date="2020", end_date="2022"),
+        Experience(company="Beta Ltd", start_date="2018", end_date="2020"),
+    ]
+    chunks = chunk_resume(resume(above, experience=jobs), SECTIONS)
+    assert [chunk.text for chunk in chunks] == [
+        "2020 - 2022\nAcme Corp\nSold tools",
+        "2018 - 2020\nBeta Ltd",
+    ]
+
+
+def test_a_similar_title_above_belongs_to_the_job_before():
+    text = "Kestrel 2011\nSenior Software Engineer\nMetro 2008\nSoftware Engineer\nFare rules"
+    jobs = [
+        Experience(company="Kestrel", title="Senior Software Engineer", start_date="2011"),
+        Experience(company="Metro", title="Software Engineer", start_date="2008"),
+    ]
+    chunks = chunk_resume(resume(text, experience=jobs), SECTIONS)
+    assert [chunk.text for chunk in chunks] == [
+        "Kestrel 2011\nSenior Software Engineer",
+        "Metro 2008\nSoftware Engineer\nFare rules",
+    ]
+
+
+def test_a_date_above_may_take_two_lines():
+    text = "experience\nMay 2018 -\nPresent\nSenior Accountant\nHarbourline"
+    jobs = [Experience(company="Harbourline", title="Senior Accountant", start_date="2018-05")]
+    chunks = chunk_resume(resume(text, experience=jobs), SECTIONS)
+    assert chunks[-1].text == "May 2018 -\nPresent\nSenior Accountant\nHarbourline"

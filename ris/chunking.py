@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from ris.config import PipelineConfig
-from ris.normalize import fold
+from ris.normalize import fold, is_present_word
 from ris.schema import Resume
 
 SIZE = 200
@@ -83,7 +83,6 @@ def _entry_starts(resume: Resume) -> dict[int, dict[int, str]]:
         dates = [getattr(entry, name, None) for name in ("start_date", "end_date", "date")]
         row = _find_entry(lines, keys, [date[:4] for date in dates if date], taken)
         if row is not None:
-            taken.add(row)
             line = lines[row]
             starts.setdefault(line.page, {})[line.start] = f"{section}: {', '.join(keys)}"
     return starts
@@ -97,32 +96,49 @@ def _find_entry(
     patterns = [_pattern(value) for value in keys]
     hints = [_pattern(year) for year in years]
 
-    def key_length(row: int) -> int:
-        """Letters of this line that belong to a key, which may go on in the next line."""
+    def key_length(pattern: re.Pattern, row: int) -> int:
+        """Letters of this line that belong to the key, which may go on in the next line."""
         text = lines[row].text
         both = f"{text} {lines[row + 1].text}" if row + 1 < len(lines) else text
-        matches = [pattern.search(text) or pattern.search(both) for pattern in patterns]
-        return max((min(m.end(), len(text)) - m.start() for m in matches if m), default=0)
+        match = pattern.search(text) or pattern.search(both)
+        return max(0, min(match.end(), len(text)) - match.start()) if match else 0
+
+    def below(row: int, count: int) -> list[_Line]:
+        return [line for line in lines[row : row + count] if line.page == lines[row].page]
 
     def together(row: int) -> tuple[int, float]:
-        near = [line.text for line in lines[row : row + NEAR] if line.page == lines[row].page]
-        found = sum(any(p.search(text) for text in near) for p in patterns + hints)
-        return found, key_length(row) / len(lines[row].text)
+        near = below(row, NEAR)
+        found = sum(any(p.search(line.text) for line in near) for p in patterns + hints)
+        return found, max(key_length(p, row) for p in patterns) / len(lines[row].text)
 
-    rows = [row for row in range(len(lines)) if row not in taken and key_length(row) > 0]
+    rows = [
+        row
+        for row in range(len(lines))
+        if row not in taken and any(key_length(p, row) for p in patterns)
+    ]
     if not rows:
         return None
     best = max(rows, key=together)  # the first one of equals
+    # A date above the entry is its own only when none follows; else it ends the entry before
+    dated = hints and any(all(h.search(x.text) for h in hints) for x in below(best, 3))
 
     def belongs(row: int) -> bool:
         if row < 0 or row in taken or lines[row].page != lines[best].page:
             return False
-        letters = sum(char.isalpha() for char in lines[row].text)
-        is_date = letters <= DATE_LETTERS and any(hint.search(lines[row].text) for hint in hints)
-        return key_length(row) > 0 or is_date
+        text = lines[row].text
+        if any(key_length(p, row) for p in patterns):
+            return True
+        short = sum(char.isalpha() for char in text) <= DATE_LETTERS
+        is_date = short and any(hint.search(text) for hint in hints)
+        return not dated and (is_date or (is_present_word(text) and belongs(row - 1)))
 
     while belongs(best - 1):
         best -= 1
+    # A later entry with a similar title must not start at a line of this one
+    taken.add(best)
+    for pattern in patterns:
+        own = (best + n for n, line in enumerate(below(best, NEAR)) if pattern.search(line.text))
+        taken.update(list(own)[:1])
     return best
 
 
