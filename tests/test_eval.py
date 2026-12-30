@@ -185,11 +185,11 @@ def test_a_failing_judge_stops_the_run_and_keeps_the_old_metrics(evaluate, tmp_p
 def test_cost_and_time_do_not_shrink_when_answers_are_cached(evaluate):
     scores = evaluate()["splits"]["dev"]["baseline"]
 
-    # One extraction call per resume; a planning and an answering call per question
+    # One extraction call per resume and one answering call per question
     assert scores["cost_usd"] == {
-        "per_resume": 0.01, "per_question": 0.02, "system": 0.06, "judge": 0.02
+        "per_resume": 0.01, "per_question": 0.01, "system": 0.04, "judge": 0.02
     }  # fmt: skip
-    assert scores["seconds"]["per_question"] == {"mean": 4, "max": 4}
+    assert scores["seconds"]["per_question"] == {"mean": 2, "max": 2}
     assert 2 <= scores["seconds"]["per_resume"]["mean"] < 4
 
 

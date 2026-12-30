@@ -264,6 +264,10 @@ missing. If the resumes do not prove the answer, set answerable to false."""
 
 
 LANGUAGES = {"en": "English", "vi": "Vietnamese, with accents"}
+SAME_LANGUAGE = (
+    "the language of the question, English or Vietnamese with accents, going by its own words and "
+    "not by the names in it"
+)
 
 
 def answer_user(
@@ -271,7 +275,7 @@ def answer_user(
     chunks: Sequence[Chunk],
     names: Mapping[str, str | None],
     today: str,
-    language: str,
+    language: str | None,
     about: Sequence[str] = (),
     profiles: str = "",
     findings: Mapping[str, tuple[bool, str]] | None = None,
@@ -290,8 +294,9 @@ def answer_user(
         total = f"{len(findings)} candidates in total, {matching} match"  # models miscount
         parts.append(f"<findings>\n{total}\n{_inert(lines)}\n</findings>")
     people = ", ".join(f"{resume_id} ({names.get(resume_id) or 'unknown'})" for resume_id in about)
+    answer_language = LANGUAGES[language] if language else SAME_LANGUAGE
     parts.append(
-        f"The current month is {today}. Answer in {LANGUAGES[language]}.\n"
+        f"The current month is {today}. Answer in {answer_language}.\n"
         + (f"The question is about {_inert(people)}.\n" if people else "")
         + f"<question>\n{_inert(question)}\n</question>"
     )

@@ -75,7 +75,7 @@ class QuestionPlan:
     kind: Kind
     resume_ids: list[str]  # the candidates the question names
     queries: list[str]  # searched in addition to the question itself
-    language: Literal["en", "vi"] = "en"
+    language: Literal["en", "vi"] | None = None  # None: the answering model sees for itself
     certain: bool = False  # the question gives the full name of every one of them
 
 
@@ -166,16 +166,18 @@ def answer_question(
     try:
         if not question.strip():
             raise ValueError("the line has no question")
-        plan = make_plan(question, index, meter, jd)
+        by_model = cfg.planning == "llm"
+        plan = make_plan(question, index, meter, jd) if by_model else plan_by_names(question, index)
         reply, evidence = _reply(question, plan, index, meter, cfg, jd, today)
         citations = _verified(reply, evidence, index)
         if reply.answerable and not citations:
-            reply = _Reply(citations=[], answer=NOT_FOUND[plan.language], answerable=False)
+            language = plan.language or _guess_language(question)
+            reply = _Reply(citations=[], answer=NOT_FOUND[language], answerable=False)
     except Exception as problem:  # one bad question must not stop the others
         log.debug("question %s failed", qid, exc_info=True)
         error = f"{type(problem).__name__}: {problem}"
         citations = []
-        language = plan.language if plan else _guess_language(question)
+        language = (plan and plan.language) or _guess_language(question)
         reply = _Reply(citations=[], answer=TECHNICAL_ERROR[language], answerable=False)
     line = {
         "id": qid,
@@ -188,6 +190,13 @@ def answer_question(
 
 
 # Planning
+
+
+def plan_by_names(question: str, index: Index) -> QuestionPlan:
+    """Without a model: search with the question itself, in the resumes of the people it names."""
+    named = _full_names(question, index)
+    kind = "single" if len(named) == 1 else "compare" if named else "multi"
+    return QuestionPlan(kind, named, [], certain=bool(named))
 
 
 def make_plan(question: str, index: Index, llm: LLMClient, jd: str | None) -> QuestionPlan:
@@ -210,8 +219,7 @@ def make_plan(question: str, index: Index, llm: LLMClient, jd: str | None) -> Qu
         ).data
     except LLMUnavailable as error:
         log.warning("planning failed (%s); searching with the question itself", error)
-        kind = "single" if len(named) == 1 else "compare" if named else "multi"
-        return QuestionPlan(kind, named, [], _guess_language(question), certain=bool(named))
+        return plan_by_names(question, index)
     guessed = [resume_id for resume_id in data["resume_ids"] if resume_id in index.resumes]
     resume_ids = list(dict.fromkeys(named + guessed))
     certain = bool(named) and set(guessed) <= set(named)
@@ -278,12 +286,12 @@ def _gather(
     jd: str | None,
     today: str,
 ) -> _Evidence:
-    """One person: the search results. Several people: also their extracted fields, or their whole
-    text, depending on `cfg.candidates`."""
+    """The search results. For questions about several people, `cfg.candidates` can add their
+    extracted fields or their whole text."""
     hits = retrieve(question, plan, index, cfg)
     found = sorted((hit.chunk for hit in hits), key=_position)
     named = plan.resume_ids
-    if plan.kind == "single":
+    if plan.kind == "single" or cfg.candidates == "none":
         return _Evidence(hits, found, named)
     if cfg.candidates == "table":
         return _Evidence(hits, found, named, profiles=_profiles(list(index.resumes), index))
@@ -391,7 +399,9 @@ def _reply(
     today: str,
 ) -> tuple[_Reply, _Evidence]:
     """Ask once, and once more when no quote is real or when the wrong person was searched."""
-    jd = (jd or prompts.NO_JOB_DESCRIPTION) if plan.kind == "jd" else None
+    # Without a planning model nobody knows which questions are about the job, so all of them get it
+    about_job = plan.kind == "jd" or cfg.planning == "names"
+    jd = (jd or prompts.NO_JOB_DESCRIPTION) if about_job else None
     evidence = _gather(question, plan, index, llm, cfg, jd, today)
     reply = _ask_model(question, plan, evidence, index, llm, jd, today)
     if reply.answerable and _verified(reply, evidence, index):
@@ -465,5 +475,6 @@ def _quote_parts(quote: str, pages: list[PageText]) -> list[str]:
 
 
 def _guess_language(question: str) -> Literal["en", "vi"]:
-    """Only for when the model could not be asked."""
-    return "vi" if _VIETNAMESE.search(question) else "en"
+    """Only for the messages written by code. Skips names, which have accents in English too."""
+    words = [word for word in re.findall(r"\w+", question) if not word[0].isupper()]
+    return "vi" if _VIETNAMESE.search(" ".join(words)) else "en"

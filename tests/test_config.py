@@ -5,9 +5,17 @@ import pytest
 from ris.config import BASELINE, FINAL, PipelineConfig, Settings
 
 
-def test_baseline_is_token_chunks_with_dense_search():
+def test_baseline_is_dense_search_over_token_chunks_and_nothing_else():
     assert (
-        PipelineConfig(chunking="tokens", retrieval="dense", vision="llm", rerank=False, top_k=5)
+        PipelineConfig(
+            chunking="tokens",
+            retrieval="dense",
+            vision="llm",
+            rerank=False,
+            top_k=5,
+            planning="names",
+            candidates="none",
+        )
         == BASELINE
     )
     assert FINAL == BASELINE

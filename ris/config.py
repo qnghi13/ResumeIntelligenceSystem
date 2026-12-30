@@ -14,9 +14,12 @@ class PipelineConfig:
     vision: Literal["llm", "tesseract"] = "llm"
     rerank: bool = False
     top_k: int = 5
-    # How questions about several people are answered: from one table with everyone's fields; after
-    # screening everyone in small groups; or also with the full text of the people who matter
-    candidates: Literal["table", "groups", "groups_full_text"] = "table"
+    # What decides whom and what to search for: the full names in the question, or a model call that
+    # also sorts the question by kind and writes more search phrases
+    planning: Literal["names", "llm"] = "names"
+    # What questions about several people get besides the search results: nothing; one table with
+    # everyone's fields; the fields of those who pass a screening in small groups; or their text
+    candidates: Literal["none", "table", "groups", "groups_full_text"] = "none"
 
 
 # BASELINE is frozen once measured. FINAL is what run.py uses.

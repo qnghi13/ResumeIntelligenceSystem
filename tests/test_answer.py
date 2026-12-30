@@ -1,20 +1,29 @@
 import json
+from dataclasses import replace
 
 import jsonschema
 import pytest
 
 import run
 from ris import answer
-from ris.answer import QuestionPlan, answer_question, make_plan, read_questions, retrieve
-from ris.config import PipelineConfig
+from ris.answer import (
+    QuestionPlan,
+    answer_question,
+    make_plan,
+    plan_by_names,
+    read_questions,
+    retrieve,
+)
+from ris.config import BASELINE, PipelineConfig
 from ris.index import build_index, load_index
 from ris.llm import LLMUnavailable
 from ris.schema import Education, Experience, PageText, Resume, Source
 from tests.fakes import FakeEmbedder, FakeLLM
 
-CFG = PipelineConfig()
-GROUPS = PipelineConfig(candidates="groups")
-FULL_TEXT = PipelineConfig(candidates="groups_full_text")
+# The variants in which the model plans the search; the baseline has tests of its own
+CFG = PipelineConfig(planning="llm", candidates="table")
+GROUPS = PipelineConfig(planning="llm", candidates="groups")
+FULL_TEXT = PipelineConfig(planning="llm", candidates="groups_full_text")
 AN = "Nguyễn Văn An\nKỹ sư phần mềm tại FPT Software từ 03/2022\nPython, PostgreSQL"
 HA = "Phạm Thu Hà\nĐiều dưỡng viên tại Bệnh viện Đa khoa Phương Nam từ 2019"
 
@@ -89,6 +98,69 @@ def ask(index, llm, question="Nguyễn Văn An làm ở đâu?", jd=None, today=
 
 def found(hits):
     return {hit.chunk.resume_id for hit in hits}
+
+
+# The baseline: search with the question itself, then one model call
+
+
+def test_baseline_answers_with_one_call_from_the_search_results_only(make_index):
+    jobs = [Experience(company=f"Company{n}") for n in range(8)]
+    index = make_index(
+        *(record(f"cv_{n}", f"Person {n}", experience=[job]) for n, job in enumerate(jobs))
+    )
+    llm = FakeLLM([said("x", ("cv_1", "Person 1"))])
+    trace = ask(index, llm, "Person 1", cfg=BASELINE)
+    assert len(llm.calls) == 1
+    assert len(trace.hits) == len(trace.context) == 5
+    seen = llm.calls[0]["user"]
+    assert seen.count("<resume ") == 5
+    assert "Company" not in seen and "<profiles>" not in seen
+
+
+@pytest.mark.parametrize("question", ["Nguyen Van An làm ở đâu?", "Ai biết Python?"])
+def test_baseline_always_shows_the_job_description(index, question):
+    llm = FakeLLM([said("FPT", ("cv_an", "FPT Software"))])
+    ask(index, llm, question, jd="Needs FastAPI", cfg=BASELINE)
+    assert "Needs FastAPI" in llm.calls[0]["user"]
+
+
+@pytest.mark.parametrize(
+    ("question", "kind", "searched"),
+    [
+        ("nguyen van an lam o dau?", "single", {"cv_an"}),
+        ("Nguyễn Văn An hay Phạm Thu Hà?", "compare", {"cv_an", "cv_ha"}),
+        ("Chị Hà làm ở đâu?", "multi", {"cv_an", "cv_ha", "cv_x"}),  # part of a name: no filter
+    ],
+)
+def test_baseline_searches_the_resumes_of_full_names(make_index, question, kind, searched):
+    index = make_index(
+        record("cv_an", AN, name="Nguyễn Văn An"),
+        record("cv_ha", HA, name="Phạm Thu Hà"),
+        record("cv_x", "Lê Khôi", name="Lê Khôi"),
+    )
+    plan = plan_by_names(question, index)
+    assert (plan.kind, plan.queries) == (kind, [])
+    assert found(retrieve(question, plan, index, BASELINE)) == searched
+
+
+def test_baseline_leaves_the_language_to_the_answering_model(index):
+    llm = FakeLLM([said("FPT", ("cv_an", "FPT Software"))])
+    ask(index, llm, "Nguyen Van An lam o dau?", cfg=BASELINE)
+    assert "Answer in the language of the question" in llm.calls[0]["user"]
+
+
+@pytest.mark.parametrize(
+    ("question", "vietnamese"),
+    [
+        ("Where does Nguyễn Văn An work?", False),  # only the name has accents
+        ("Nguyễn Văn An làm ở đâu?", True),
+        ("Email của Nguyễn Văn An là gì?", True),
+    ],
+)
+def test_refusal_written_by_code_ignores_the_accents_of_names(index, question, vietnamese):
+    fake = said("Google", ("cv_an", "Google Vietnam"))
+    trace = ask(index, FakeLLM([fake, fake]), question, cfg=BASELINE)
+    assert ("Không" in trace.answer["answer"]) == vietnamese
 
 
 # Who the question is about
@@ -173,7 +245,7 @@ def test_plan_survives_a_failed_model_call(index):
 def test_search_uses_the_question_and_the_translated_queries(make_index):
     index = make_index(*(record(f"cv{n}", f"filler number{n}") for n in range(8)))
     plan = QuestionPlan("multi", [], ["number6"])
-    hits = retrieve("number3", plan, index, PipelineConfig(top_k=2))
+    hits = retrieve("number3", plan, index, replace(CFG, top_k=2))
     assert found(hits) == {"cv3", "cv6"}
 
 
@@ -199,7 +271,7 @@ def test_quote_printed_on_two_pages_gets_the_page_the_model_read(make_index):
         "Python developer at Acme",
         index,
         FakeLLM([planned(), said("Yes", ("cv", "Python"))]),
-        PipelineConfig(top_k=1),
+        replace(CFG, top_k=1),
         None,
         "",
     )
@@ -283,7 +355,7 @@ def test_refusal_after_an_uncertain_name_searches_everyone(index):
 @pytest.mark.parametrize(
     "plan", [planned("multi"), planned("jd"), planned("compare", ["cv_0", "cv_1"])]
 )
-def test_baseline_reads_every_candidate_in_one_table(make_index, plan):
+def test_table_variant_reads_every_candidate_in_one_table(make_index, plan):
     jobs = [Experience(company=f"Company{n}", description=f"Used tool{n}") for n in range(20)]
     index = make_index(
         *(record(f"cv_{n}", f"Person {n}", experience=[job]) for n, job in enumerate(jobs))
@@ -537,7 +609,7 @@ def cli(index, tmp_path, monkeypatch):
 
 def test_ask_writes_one_line_per_question_in_order(cli, capsys):
     good = said("FPT", ("cv_an", "FPT Software"))
-    llm = FakeLLM([planned(), good, planned(), LLMUnavailable("HTTP 500"), planned(), good])
+    llm = FakeLLM([good, LLMUnavailable("HTTP 500"), good])
     code, lines = cli(llm, "a?", "b?", "c?")
     assert code == 0
     assert [(line["id"], line["answerable"]) for line in lines] == [
