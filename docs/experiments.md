@@ -1,5 +1,8 @@
 # Task 2 experiments on dev
 
+The two main experiments are `full_text` (how the answer is written) and `tesseract` (how scanned pages
+are read). Both change one setting of the same baseline; see "Vision model or OCR" for the second.
+
 There were two rounds. The first one started from plain search and compared four other ways to answer.
 One of them, `metadata_filter`, was then made the baseline of Task 1, because it sends a fixed number
 of people to the model however many resumes there are. The second round improves this baseline.
@@ -64,6 +67,57 @@ better, which is within the variation between runs, and it can drop people who b
 | d37 | Right person without the three companies |
 | d38 | Leaves out cv_11, whose date was lost when the photo was read |
 | d40 | No conditions were written; adds cv_11 |
+
+## Vision model or OCR
+
+| Variant | Change |
+|---|---|
+| `tesseract` | Scanned pages and photos are read by Tesseract (`eng+vie`) instead of the vision model |
+
+A separate run with new model answers for the baseline, `full_text` and `tesseract`, on the same 12
+resumes and 40 questions. It is not in `metrics.json` yet: the next complete `eval` measures all five
+variants together. No page of the baseline fell back to Tesseract. The five resumes that are text PDFs
+are read the same way in all three.
+
+| | baseline | full_text | tesseract |
+|---|---|---|---|
+| Extraction F1, all resumes (n = 12) | 0.991 | 0.991 | 0.952 |
+| Extraction F1, scanned PDFs (n = 3) | 0.992 | 0.992 | 0.963 |
+| Extraction F1, photos and images (n = 4) | 0.984 | 0.984 | 0.865 |
+| Names read correctly (n = 12) | 12 | 12 | 9 |
+| Correct | 29 | **34** | 25 |
+| Partly correct | 7 | 6 | 8 |
+| Incorrect | 4 | 0 | 7 |
+| Better / worse than baseline | – | 5 / 0 | 1 / 5 |
+| Recall@3 | 0.889 | 0.889 | 0.866 |
+| Recall@10 | 0.944 | 0.944 | 0.910 |
+| MRR | 0.965 | 0.965 | 0.933 |
+| Citation accuracy | 0.979 | 0.968 | 0.975 |
+| Share of labeled sources cited | 0.798 | 0.909 | 0.738 |
+| False refusals (n = 36) | 3 | 0 | 5 |
+| USD per resume, scans and images only (n = 7) | 0.0048 | 0.0048 | 0.0012 |
+| USD per question | 0.0014 | 0.0019 | 0.0013 |
+| Seconds per question, mean / max | 2.1 / 5.8 | 2.5 / 5.5 | 2.2 / 12.1 |
+
+The time per resume is not compared, because the connection failed several times while the baseline
+was reading its pages. For the three images read without a failure (`cv_08`, `cv_09`, `cv_11`), the whole
+extraction took 3 to 4 seconds with the vision model and 3 to 6 with Tesseract.
+
+### Why
+
+- **`tesseract` hurts most on photos and colored layouts.** It skipped the header of `cv_08` with the
+  name, email and phone, all dates beside the headings of `cv_09`, and part of the skills of `cv_06`.
+- **It loses Vietnamese accents**: "Trần Thị Bích Ngọc" became "Tran Thị Bích Ngoc".
+- **The errors reach the answers.** Without the name, the person of `cv_08` is not found (d25). Without
+  dates, the nurse of `cv_09` has no current job (d10, d21, d32). d38 was refused; the cause was not
+  checked, and the baseline refused the same question in an earlier run.
+- **It is not worse everywhere.** It read the grade "Khá" of `cv_09`, which the vision model misses, so
+  d40 is correct. On the clean scans `cv_04` and `cv_05` it is close to the vision model.
+- **It saves little.** The vision model adds about USD 0.0036 per scanned resume, or 0.11 for 30.
+
+**Chosen: the vision model.** Tesseract stays as the fallback when the model cannot be reached.
+
+`full_text` gained in both runs, 28 to 31 and 29 to 34, and removed all false refusals both times.
 
 ## First round: from plain search
 
@@ -148,7 +202,9 @@ The times include waiting and retrying when the API is busy or the connection fa
 
 ## Limits
 
-- The second round was measured once. Between two runs, six verdicts of the baseline changed.
+- `rerank_full_text`, `cite_entries` and `tesseract` were measured once, `full_text` twice. Between
+  two runs, five or six verdicts of the baseline changed.
+- Only seven dev resumes are scans or images, so the size of the loss with `tesseract` is uncertain.
 - Dev was used to find the weakness and to compare the variants, so these numbers are optimistic. The
   locked test set gives the final ones.
 - `groups` reads everyone's fields for each question about several people, so its cost and time grow

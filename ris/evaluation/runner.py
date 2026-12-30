@@ -33,6 +33,7 @@ VARIANTS: dict[str, PipelineConfig] = {
     "full_text": FULL_TEXT,
     "rerank_full_text": replace(FULL_TEXT, rerank=True),
     "cite_entries": replace(BASELINE, citing="entries"),
+    "tesseract": replace(BASELINE, vision="tesseract"),
 }
 # Years of experience are counted up to this month, so the answers do not change with the calendar
 TODAY = "December 2026"

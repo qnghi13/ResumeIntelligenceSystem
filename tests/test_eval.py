@@ -130,12 +130,15 @@ def test_every_variant_changes_one_thing():
     assert changed("full_text", "baseline") == {"candidates"}
     assert changed("rerank_full_text", "full_text") == {"rerank"}
     assert changed("cite_entries", "baseline") == {"citing"}
+    assert changed("tesseract", "baseline") == {"vision"}
 
 
 def test_every_variant_is_measured(evaluate, monkeypatch):
     monkeypatch.setattr(runner, "VARIANTS", VARIANTS)
     scores = evaluate()["splits"]["dev"]
-    assert list(scores) == ["baseline", "full_text", "rerank_full_text", "cite_entries"]
+    assert list(scores) == [
+        "baseline", "full_text", "rerank_full_text", "cite_entries", "tesseract"
+    ]  # fmt: skip
     assert all(variant["answers"]["correct"] == 1 for variant in scores.values())
 
 

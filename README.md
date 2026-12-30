@@ -93,8 +93,8 @@ reason is printed to stderr. The questions file may also use `query` or `text` i
 ## Evaluation
 
 `eval` runs the whole system on the labeled resumes and questions, with its own index, and writes
-the metrics to one file. It calls the models with your API key: about USD 0.30 and 4 minutes for the
-12 resumes and 40 questions of the dev split, in four configurations. The test split is measured only when `test_locked` in
+the metrics to one file. It calls the models with your API key: about USD 0.40 and 5 minutes for the
+12 resumes and 40 questions of the dev split, in five configurations. The test split is measured only when `test_locked` in
 `labels/splits.json` is `true`.
 
 - **Extraction:** precision, recall and F1, by field, file type, layout and language
