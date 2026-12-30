@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 5 đã duyệt và nằm trên `main`. Task 6 xong trên nhánh `task-06-extract`, chờ duyệt.
+**Đang ở:** Task 1 đến 6 đã duyệt và nằm trên `main`.
 **Tiếp theo:** Task 7. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
@@ -14,7 +14,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 3 | Dữ liệu đợt 1, nhãn nháp | Xong (24 CV, 40 câu hỏi) |
 | 4 | Chuẩn hóa, metric trích xuất | Xong |
 | 5 | Đọc trang | Xong |
-| 6 | `extract` | Xong, chờ duyệt (F1 tạm trên dev: 0,991, đã chỉnh prompt theo dev) |
+| 6 | `extract` | Xong (F1 tạm trên dev: 0,991, đã chỉnh prompt theo dev) |
 | 7 | Metric truy xuất, hỏi đáp | Chưa làm |
 | 8 | `index` | Chưa làm |
 | 9 | `ask` | Chưa làm |
