@@ -32,9 +32,11 @@ Labels record **what is printed on the resume**, nothing else.
   what is missing (one of two candidates gives no GPA).
 - `jd` questions are answered against `job_description.md`. If it changes, check them again.
 
-Dev has 40 questions: 7 `single`, 15 `multi`, 8 `compare`, 6 `jd` and 4 `unanswerable`. Scores are
-reported by type. Most of the `multi` questions `m02` to `m15` were used while the answering step was
-being fixed, so dev scores on them are optimistic.
+Each split has 40 questions, `d01` to `d40` and `t01` to `t40`: 7 `single`, 15 `multi`, 8 `compare`,
+6 `jd` and 4 `unanswerable`. Scores are reported by type. The two splits ask the same kinds of
+question about different people. The test questions were written from the resumes and labels before
+the system ran on any test resume. Most of the dev questions `d30` to `d40` were used while the
+answering step was being fixed, so dev scores on them are optimistic.
 
 ## Process
 

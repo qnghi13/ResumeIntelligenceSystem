@@ -211,8 +211,11 @@ def load_questions():
     return [json.loads(line) for line in lines]
 
 
-def test_dev_questions_have_the_agreed_mix_of_types():
-    types = Counter(q["type"] for q in load_questions() if q["split"] == "dev")
+@pytest.mark.parametrize("split", ["dev", "test"])
+def test_each_split_has_the_agreed_questions(split):
+    questions = [q for q in load_questions() if q["split"] == split]
+    assert [q["id"] for q in questions] == [f"{split[0]}{n:02d}" for n in range(1, 41)]
+    types = Counter(q["type"] for q in questions)
     assert types == {"single": 7, "unanswerable": 4, "multi": 15, "compare": 8, "jd": 6}
 
 
