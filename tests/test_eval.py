@@ -4,7 +4,7 @@ from dataclasses import asdict, replace
 import pytest
 
 import run
-from ris.config import BASELINE, Settings
+from ris.config import BASELINE, FINAL, Settings
 from ris.evaluation import runner
 from ris.evaluation.runner import VARIANTS, run_eval
 from ris.llm import LLMResult, LLMUnavailable
@@ -126,6 +126,7 @@ def test_every_variant_changes_one_thing():
         return {k for k, v in asdict(VARIANTS[name]).items() if v != getattr(VARIANTS[base], k)}
 
     assert VARIANTS["baseline"] == BASELINE
+    assert VARIANTS["full_text"] == FINAL  # what is handed in has been measured
     assert changed("full_text", "baseline") == {"candidates"}
     assert changed("rerank_full_text", "full_text") == {"rerank"}
     assert changed("cite_entries", "baseline") == {"citing"}

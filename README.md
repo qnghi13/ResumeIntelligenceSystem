@@ -75,15 +75,17 @@ downloaded once (490 MB) to `.ris/models`, or to `RIS_MODEL_DIR`. To download it
 
 Each output line has `id`, `answer`, `citations` (`resume_id`, `page`, `quote`) and `answerable`.
 
-1. A model call finds out what kind of question it is, whom it names and what to search for in both
-   languages. Full names are matched by code, ignoring accents and letter case.
-2. A question about one person uses the search results. Other questions also get a table with the
-   extracted fields of every candidate.
-3. The model answers in the language of the question and quotes the resumes.
+1. A model call turns the question into conditions on the extracted fields, such as "certificate
+   from 2023". Full names are matched by code, ignoring accents and letter case.
+2. Code selects at most ten candidates: those the question names, or those who meet the conditions.
+   If there are no conditions or nobody meets them, it takes the ten most similar to the question.
+3. The model gets the extracted fields and the whole text of these candidates. It answers in the
+   language of the question and quotes the resumes.
 4. Code looks up every quote and finds its page. Quotes that are not in the resume are dropped. If
    none is left, the model gets one more try, and after that the answer is a refusal.
 
-Questions about the open position use `job_description.md`. Replace that file to use another one.
+The model also gets `job_description.md`, for questions about the open position. Replace that file to
+use another one.
 A question that fails for a technical reason still gets a line, with `answerable: false`, and the
 reason is printed to stderr. The questions file may also use `query` or `text` instead of
 `question`.
@@ -91,8 +93,8 @@ reason is printed to stderr. The questions file may also use `query` or `text` i
 ## Evaluation
 
 `eval` runs the whole system on the labeled resumes and questions, with its own index, and writes
-the metrics to one file. It calls the models with your API key: about USD 0.15 and one minute for the
-12 resumes and 40 questions of the dev split. The test split is measured only when `test_locked` in
+the metrics to one file. It calls the models with your API key: about USD 0.30 and 4 minutes for the
+12 resumes and 40 questions of the dev split, in four configurations. The test split is measured only when `test_locked` in
 `labels/splits.json` is `true`.
 
 - **Extraction:** precision, recall and F1, by field, file type, layout and language

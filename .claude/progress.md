@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 11 đã nằm trên `main`. Baseline của Task 1 là lọc metadata (D65). Trên nhánh `task-12-experiments` đã đo vòng thí nghiệm thứ hai (D66): baseline 28/40, `full_text` 31, `rerank_full_text` 32, `cite_entries` 27. Chờ người dùng chọn bước tiếp. Người dùng đang kiểm t21 đến t40 (U4c).
-**Tiếp theo:** điểm yếu lớn nhất là hệ thống không ổn định (LLM lúc viết lúc không viết điều kiện lọc; vision có lần bỏ mọi ngày của cv_11). Chọn `FINAL`, rồi Task 13. Trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
+**Đang ở:** Task 1 đến 11 đã nằm trên `main`. Baseline của Task 1 là lọc metadata (D65). Trên nhánh `task-12-experiments` đã đo vòng thí nghiệm thứ hai (D66): baseline 28/40, `full_text` 31, `rerank_full_text` 32, `cite_entries` 27. `FINAL` là `full_text` (D68), chưa gộp. Người dùng đang kiểm t21 đến t40 (U4c).
+**Tiếp theo:** điểm yếu lớn nhất là hệ thống không ổn định (LLM lúc viết lúc không viết điều kiện lọc; vision có lần bỏ mọi ngày của cv_11). Người dùng để việc sửa lại sau. Còn lại: duyệt gộp, tag `final-candidate`, rồi Task 13. Trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
 

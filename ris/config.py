@@ -1,7 +1,7 @@
 """Settings come from the environment; pipeline variants are named constants."""
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal
 
@@ -32,7 +32,7 @@ class PipelineConfig:
 
 # BASELINE is frozen once measured. FINAL is what run.py uses.
 BASELINE = PipelineConfig(chunking="section", planning="filter", candidates="filtered")
-FINAL = BASELINE
+FINAL = replace(BASELINE, candidates="filtered_full_text")
 
 
 @dataclass(frozen=True)

@@ -1,3 +1,4 @@
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -19,7 +20,10 @@ def test_baseline_filters_on_metadata_and_answers_from_fields():
         )
         == BASELINE
     )
-    assert FINAL == BASELINE
+
+
+def test_final_also_shows_the_whole_resumes():
+    assert replace(BASELINE, candidates="filtered_full_text") == FINAL
 
 
 def test_settings_read_environment(monkeypatch):

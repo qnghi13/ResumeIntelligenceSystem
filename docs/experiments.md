@@ -48,6 +48,9 @@ conditions, so a difference comes from the changed setting or from the answering
 - **`cite_entries` does not help overall.** It repairs d12 and turns d38 partly correct, but it cannot
   show facts outside the schema (d05), and d31 is still refused. d09 and d27 got worse.
 
+**Chosen: `full_text`.** It gains the most from one simple change. `rerank_full_text` is one question
+better, which is within the variation between runs, and it can drop people who belong in the answer.
+
 ### What `full_text` still gets wrong
 
 | Question | Problem |
