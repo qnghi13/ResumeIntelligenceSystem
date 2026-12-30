@@ -11,6 +11,7 @@ from tools.check_labels import missing_values, original_text
 from tools.dataset import SLOTS
 from tools.degrade import photo_page, scan_page
 from tools.import_rpv import convert_labels
+from tools.judge_sheet import sheet
 from tools.personas import label_from_persona
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -244,3 +245,19 @@ def test_building_again_keeps_reviewed_labels():
         "cv_01": {"name": "Corrected by hand"},
         "cv_02": {"name": "New"},
     }
+
+
+def test_the_sheet_for_grading_hides_the_verdicts_of_the_judge(tmp_path):
+    for name in ("full_text", "baseline"):
+        (tmp_path / name).mkdir()
+        items = [
+            {"id": f"t{n}", "question": "q", "expected_answer": "e", "answer": name, "verdict": "x"}
+            for n in range(1, 5)
+        ]
+        lines = "".join(json.dumps(item) + "\n" for item in items)
+        (tmp_path / name / "details.jsonl").write_text(lines)
+
+    rows = sheet(tmp_path)
+
+    assert [(row["id"], row["answer"]) for row in rows] == [("t1", "full_text"), ("t3", "baseline")]
+    assert all(row["verdict"] is None for row in rows)

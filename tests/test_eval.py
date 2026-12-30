@@ -174,6 +174,32 @@ def test_test_split_is_measured_once_locked(evaluate, labels):
     assert metrics["splits"]["test"]["baseline"]["verdicts"] == {"t01": "correct"}
 
 
+def graded(qid, answer, verdict):
+    return {"id": qid, "question": "Who?", "expected_answer": "An", "answer": answer,
+            "verdict": verdict}  # fmt: skip
+
+
+def test_the_judge_is_compared_with_a_person(evaluate, labels):
+    lines = [graded("t01", "An", "correct"), graded("t03", "Binh", "correct"),
+             graded("t05", "Chi", None)]  # fmt: skip
+    (labels / "judge_human.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
+
+    check = evaluate(PipelineLLM({"Binh": "incorrect"}))["judge_check"]
+
+    assert (check["n"], check["agreement"]) == (2, 0.5)  # t05 is not graded yet
+    assert check["disagreements"] == {"t03": {"human": "correct", "judge": "incorrect"}}
+
+
+def test_no_human_grades_means_no_judge_check(evaluate):
+    assert evaluate()["judge_check"] is None
+
+
+def test_an_unknown_human_grade_is_reported(evaluate, labels):
+    (labels / "judge_human.jsonl").write_text(json.dumps(graded("t01", "An", "ok")) + "\n")
+    with pytest.raises(ValueError, match="t01"):
+        evaluate()
+
+
 def test_expected_answers_reach_only_the_judge(evaluate):
     llm = PipelineLLM()
     evaluate(llm)

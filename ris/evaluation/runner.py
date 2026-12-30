@@ -16,7 +16,14 @@ from ris.answer import AnswerTrace, answer_file
 from ris.config import BASELINE, PipelineConfig
 from ris.embed import Embedder
 from ris.evaluation.ie import score_ie
-from ris.evaluation.qa import answer_scores, citation_scores, judge_answer, refusal_rates
+from ris.evaluation.qa import (
+    VERDICTS,
+    answer_scores,
+    citation_scores,
+    judge_agreement,
+    judge_answer,
+    refusal_rates,
+)
 from ris.evaluation.retrieval import retrieval_scores
 from ris.extract import extract_dir
 from ris.index import build_index, load_index
@@ -55,6 +62,7 @@ def run_eval(
     info = _read_json(labels_dir / "splits.json")
     labels = _read_json(labels_dir / "ie_gold.json")
     questions = _read_questions(labels_dir / "qa_gold.jsonl")
+    human = _read_human_grades(labels_dir / "judge_human.jsonl")
     splits = ["dev", "test"] if info["test_locked"] else ["dev"]
     if not info["test_locked"]:
         log.warning("the test split is not locked yet, so only dev is measured")
@@ -64,6 +72,7 @@ def run_eval(
         "today": TODAY,
         "models": dict(models),
         "variants": {name: asdict(cfg) for name, cfg in VARIANTS.items()},
+        "judge_check": _check_judge(human, llm, workers),
         "splits": {},
     }
     for split in splits:
@@ -134,6 +143,23 @@ def _judge(
     with ThreadPoolExecutor(workers) as pool:
         judged = dict(zip(asked, pool.map(judge, asked), strict=True))
     return {q: verdict for q, (verdict, _) in judged.items()}, sum(c for _, c in judged.values())
+
+
+def _check_judge(human: list[dict], llm: LLMClient, workers: int) -> dict | None:
+    """How often the judge agrees with a person on the same recorded answers."""
+    if not human:
+        return None
+    with ThreadPoolExecutor(workers) as pool:
+        verdicts = pool.map(
+            lambda g: judge_answer(g["question"], g["expected_answer"], g["answer"], llm), human
+        )
+        judge = dict(zip([g["id"] for g in human], verdicts, strict=True))
+    person = {g["id"]: g["verdict"] for g in human}
+    return judge_agreement(judge, person) | {
+        "disagreements": {
+            q: {"human": person[q], "judge": judge[q]} for q in person if person[q] != judge[q]
+        }
+    }
 
 
 def _scores(
@@ -237,6 +263,15 @@ def _read_json(path: Path) -> dict:
 
 def _read_questions(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
+
+
+def _read_human_grades(path: Path) -> list[dict]:
+    """Answers graded by a person. Those without a verdict are not graded yet."""
+    grades = [g for g in _read_questions(path) if g["verdict"]] if path.exists() else []
+    for grade in grades:
+        if grade["verdict"] not in VERDICTS:
+            raise ValueError(f"{path.name}: {grade['id']} has verdict {grade['verdict']!r}")
+    return grades
 
 
 def _write_lines(path: Path, items: list[dict]) -> None:
