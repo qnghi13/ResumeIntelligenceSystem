@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 9 đã duyệt và nằm trên `main`. Bộ dev 40 câu (D51) xong trên nhánh `task-10-dev-questions`, chờ người dùng kiểm d21 đến d29.
+**Đang ở:** Task 1 đến 9 và bộ dev 40 câu (D51) đã duyệt, nằm trên `main`.
 **Tiếp theo:** Task 10. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
@@ -32,7 +32,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - [x] U2: chủ CV cv_08 và cv_16 đồng ý cho dùng CV và gửi qua API (người dùng xác nhận 30/12)
 - [x] U3: đủ 24 CV. Người dùng xác nhận thông tin liên hệ trên cv_08, 16, 21 đã được thay
 - [x] U4: kiểm nhãn đợt 1: 40 câu hỏi và `ie_gold.json` (30/12)
-- [ ] U4b: kiểm 9 câu dev mới d21 đến d29; chốt `job_description.md` (d15, d16, d26 đến d29 dựa vào file này)
+- [x] U4b: duyệt 9 câu dev mới d21 đến d29 và `job_description.md` (30/12). Sửa file này thì phải soát lại d15, d16, d26 đến d29
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
 - [ ] U6: đợt 2 (4 mẫu công khai, 2 CV thật)
 - [ ] U7: chấm tay 20 câu
@@ -42,7 +42,6 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
 - `eval` còn là bản giả trong `ris/stubs.py`; Task 10 thay rồi xóa file. `eval` phải truyền `today` cố định (D46), lấy `ranked` từ `hits` và `context` từ `AnswerTrace.context` (D44).
-- `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
 - Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 9: khoảng 1,33 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
 - Hai biến thể của `ask` đã viết sẵn cho Task 12 (D47). 11 câu m02 đến m15 đã được người dùng kiểm (30/12).
