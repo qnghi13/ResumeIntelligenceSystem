@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 11 đã nằm trên `main`, tag `baseline` đã push. Task 12 đã đo xong trên nhánh `task-12-experiments`, chờ người dùng chọn `FINAL`. Người dùng đang kiểm t21 đến t40 (U4c).
-**Tiếp theo:** đặt `FINAL`, gắn tag `final-candidate`, rồi Task 13. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
+**Đang ở:** Task 1 đến 11 đã nằm trên `main`. Người dùng chọn lọc metadata làm baseline của Task 1 (D65), thay cho 5 đoạn 200 từ. Đang ở nhánh `task-12-experiments`: đã phân tích lỗi của baseline mới, chờ người dùng duyệt thí nghiệm mới. Người dùng đang kiểm t21 đến t40 (U4c).
+**Tiếp theo:** đổi `BASELINE` trong code, viết lại `docs/error-analysis.md`, làm các thí nghiệm được duyệt, đo, chọn `FINAL`, rồi Task 13. Trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
 
@@ -20,7 +20,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 9 | `ask` | Xong (baseline tạm trên 20 câu dev cũ, đã chỉnh prompt theo dev: đúng 19/20, đúng một phần 1; 42/42 trích dẫn đúng; từ chối đúng 4/4) |
 | 10 | `eval` | Xong (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
 | 11 | Baseline dev, phân tích lỗi | Xong (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
-| 12 | Thí nghiệm Task 2 | Chờ duyệt (đúng trên 40 câu dev, ba lần chạy: baseline 23, 24, 23; `table` 30, 28, 28; `section_chunks` 20, 19; `groups` 34, 34, 35; `metadata_filter` 32, chạy một lần). Xem `docs/experiments.md` |
+| 12 | Thí nghiệm Task 2 | Đang làm, thêm thí nghiệm trên baseline mới (đúng trên 40 câu dev, ba lần chạy: baseline 23, 24, 23; `table` 30, 28, 28; `section_chunks` 20, 19; `groups` 34, 34, 35; `metadata_filter` 32, chạy một lần). Xem `docs/experiments.md` |
 | 13 | Đợt 2, khóa test | Chưa làm (cần U4c, U6) |
 | 14 | Chạy test, kiểm chứng LLM chấm | Chưa làm (cần U7) |
 | 15 | Báo cáo | Chưa làm |
