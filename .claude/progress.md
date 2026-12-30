@@ -2,8 +2,8 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1 đến 8 đã duyệt và nằm trên `main`.
-**Tiếp theo:** Task 9. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
+**Đang ở:** Task 1 đến 8 đã duyệt và nằm trên `main`. Task 9 xong trên nhánh `task-09-ask`, chờ duyệt.
+**Tiếp theo:** Task 10. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không.
 
 ## Task
 
@@ -17,7 +17,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 6 | `extract` | Xong (F1 tạm trên dev: 0,991, đã chỉnh prompt theo dev) |
 | 7 | Metric truy xuất, hỏi đáp | Xong |
 | 8 | `index` | Xong (tạm trên dev: Recall@3 0,854, MRR 0,919, context_recall 0,838) |
-| 9 | `ask` | Chưa làm |
+| 9 | `ask` | Chờ duyệt (tạm trên dev, đã chỉnh theo dev: đúng 18/20, đúng một phần 2; 46/46 trích dẫn đúng; từ chối đúng 4/4) |
 | 10 | `eval` | Chưa làm |
 | 11 | Baseline dev, phân tích lỗi | Chưa làm (cần U4 phần dev) |
 | 12 | Thí nghiệm Task 2 | Chưa làm |
@@ -40,8 +40,9 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 ## Đang chờ hoặc cần biết
 
 - Chờ công ty trả lời: ngôn ngữ của bộ test, API key của ai, máy chấm có internet không.
-- Các lệnh hiện là bản giả trong `ris/stubs.py`; task 9, 10 thay dần rồi xóa file.
+- `eval` còn là bản giả trong `ris/stubs.py`; Task 10 thay rồi xóa file. `eval` phải truyền `today` cố định (D46), lấy `ranked` từ `hits` và `context` từ `AnswerTrace.context` (D44).
 - `job_description.md` là bản nháp do Claude viết, người dùng cần đọc và sửa.
-- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 7: khoảng 0,11 USD).
+- Chi phí API: tổng ghi trong `.ris/cost.jsonl` (sau Task 9: khoảng 1,21 USD).
 - Khi thêm CV mới: chạy `uv run python -m tools.build_dataset`, rồi soát lại các câu hỏi "những ứng viên nào..." vì đáp án có thể đổi.
+- Hai câu dev "đúng một phần": d15 thiếu vài ý; d16 nêu thêm "code review" là thiếu, nhãn không có ý này, người dùng cần xem lại nhãn.
 - Lỗi trích xuất còn lại trên dev, để dành cho Task 11: đề mục nhóm kỹ năng ở cột bên bị tính là kỹ năng (cv_02, 12), IELTS ở mục ngoại ngữ bị sót (cv_12), vision tự sửa lỗi chính tả và đọc "Cảng" thành "Công" (cv_08). Đổi một chỗ xuống dòng trong prompt cũng làm F1 dao động khoảng 0,003.
