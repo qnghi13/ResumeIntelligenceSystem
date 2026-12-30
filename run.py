@@ -7,7 +7,9 @@ from pathlib import Path
 
 from ris import stubs
 from ris.config import FINAL, Settings
+from ris.embed import Embedder
 from ris.extract import extract_dir
+from ris.index import NothingToIndex, build_index
 from ris.llm import LLMClient
 
 
@@ -52,6 +54,21 @@ def run_extract(input_dir: Path, output_dir: Path) -> int:
     return 0 if summary.ok else 1
 
 
+def run_index(input_dir: Path) -> int:
+    settings = Settings.load()
+    llm = LLMClient(settings)
+    embedder = Embedder(FINAL.embedding)
+    try:
+        count = build_index(
+            input_dir, settings.index_dir, llm, FINAL, embedder, settings.concurrency
+        )
+    except NothingToIndex as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(f"{count} resumes indexed in {settings.index_dir}", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str]) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -60,7 +77,7 @@ def main(argv: list[str]) -> int:
             return run_extract(args.input, args.output)
         if args.command == "index":
             require(args.input.is_dir(), f"input folder not found: {args.input}")
-            return stubs.index(args.input)
+            return run_index(args.input)
         if args.command == "ask":
             require(args.questions.is_file(), f"questions file not found: {args.questions}")
             return stubs.ask(args.questions, args.output)

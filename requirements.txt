@@ -6,14 +6,30 @@ anyio==4.16.0
     # via
     #   httpx2
     #   openai
+click==8.5.1
+    # via huggingface-hub
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via tqdm
+filelock==4.7.0
+    # via huggingface-hub
+flatbuffers==26.12.11
+    # via onnxruntime
+fsspec==2026.9.0
+    # via huggingface-hub
 h11==0.16.0 ; sys_platform != 'emscripten'
     # via httpcore2
+hf-xet==1.8.2 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+    # via huggingface-hub
 httpcore2==2.18.4 ; sys_platform != 'emscripten'
     # via httpx2
 httpx2==2.18.4
-    # via openai
+    # via
+    #   huggingface-hub
+    #   openai
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
     # via httpx2
+huggingface-hub==2.8.0
+    # via tokenizers
 idna==3.22
     # via
     #   anyio
@@ -22,16 +38,24 @@ jiter==0.21.0
     # via openai
 numpy==2.6.0
     # via
+    #   onnxruntime
     #   resume-intelligence
     #   scipy
+onnxruntime==1.32.0
+    # via resume-intelligence
 openai==3.76.1
     # via resume-intelligence
 packaging==26.4
-    # via pytesseract
+    # via
+    #   huggingface-hub
+    #   onnxruntime
+    #   pytesseract
 pillow==13.0.0
     # via
     #   pytesseract
     #   resume-intelligence
+protobuf==7.37.1
+    # via onnxruntime
 pydantic==2.14.4
     # via
     #   openai
@@ -44,12 +68,18 @@ pytesseract==0.3.13
     # via resume-intelligence
 python-dotenv==1.2.5
     # via resume-intelligence
+pyyaml==6.0.5
+    # via huggingface-hub
 rapidfuzz==4.0.1
     # via resume-intelligence
 scipy==1.18.1
     # via resume-intelligence
 sniffio==1.3.1
     # via openai
+tokenizers==1.0.1
+    # via resume-intelligence
+tqdm==4.70.2
+    # via huggingface-hub
 truststore==0.10.5 ; sys_platform != 'emscripten'
     # via
     #   httpcore2
@@ -58,6 +88,7 @@ typing-extensions==4.16.0
     # via
     #   anyio
     #   httpx2
+    #   huggingface-hub
     #   openai
     #   pydantic
     #   pydantic-core

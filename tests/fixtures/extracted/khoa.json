@@ -1,0 +1,33 @@
+{
+  "name": "Tran Minh Khoa",
+  "email": "khoa@example.com",
+  "phone": null,
+  "education": [],
+  "experience": [],
+  "skills": [
+    "Python",
+    "SQL"
+  ],
+  "projects": [],
+  "certifications": [],
+  "source": {
+    "resume_id": "khoa",
+    "file": "khoa.pdf",
+    "sha256": "0",
+    "pages": [
+      {
+        "page": 1,
+        "text": "Tran Minh Khoa\nBackend Engineer\nPython, SQL\nBuilt the billing API at Lotus Ledger since 2021.",
+        "method": "native"
+      }
+    ]
+  },
+  "meta": {
+    "languages": [],
+    "models": [],
+    "errors": [],
+    "warnings": [],
+    "cost_usd": 0.0,
+    "latency_s": 0.0
+  }
+}

@@ -1,8 +1,13 @@
 """Test doubles shared by several test files."""
 
 import json
+import re
+import zlib
+
+import numpy as np
 
 from ris.llm import LLMResult
+from ris.normalize import fold
 
 
 class FakeLLM:
@@ -28,3 +33,23 @@ class FakeLLM:
             latency_s=0.0,
             replayed=False,
         )
+
+
+class FakeEmbedder:
+    """Texts that share words are close to each other. Keeps the passages it received."""
+
+    name = "fake"
+    dim = 256
+
+    def __init__(self):
+        self.passages = []
+
+    def encode(self, texts, kind):
+        if kind == "passage":
+            self.passages += texts
+        vectors = np.zeros((len(texts), self.dim), dtype=np.float32)
+        for row, text in enumerate(texts):
+            for word in re.findall(r"\w+", fold(text)):
+                vectors[row, zlib.crc32(word.encode()) % self.dim] += 1
+        lengths = np.linalg.norm(vectors, axis=1, keepdims=True)
+        return vectors / np.where(lengths == 0, 1, lengths)

@@ -9,6 +9,7 @@ from typing import Literal
 @dataclass(frozen=True)
 class PipelineConfig:
     chunking: Literal["tokens", "section"] = "tokens"
+    embedding: str = "e5-small"  # a key of ris.model_files.MODELS
     retrieval: Literal["dense", "hybrid"] = "dense"
     vision: Literal["llm", "tesseract"] = "llm"
     rerank: bool = False

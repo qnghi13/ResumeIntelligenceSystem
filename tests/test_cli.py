@@ -6,7 +6,7 @@ import pytest
 import run
 from ris.schema import ResumeFields, json_schema
 from run import main
-from tests.fakes import FakeLLM
+from tests.fakes import FakeEmbedder, FakeLLM
 from tests.pdfs import make_pdf
 
 
@@ -61,12 +61,25 @@ def test_extract_without_resumes_says_so(tmp_path, capsys):
     assert "no resumes" in capsys.readouterr().err
 
 
-def test_index_accepts_extracted_or_original_resumes(resumes, tmp_path):
+def test_index_accepts_extracted_or_original_resumes(resumes, tmp_path, monkeypatch, capsys):
+    (resumes / "good.pdf").write_bytes(make_pdf([(40, 700, "Nguyen Van An, engineer, " * 4)]))
+    answers = [ResumeFields(name="Nguyen Van An").model_dump() for _ in range(2)]
+    monkeypatch.setattr(run, "LLMClient", lambda settings: FakeLLM(answers))
+    monkeypatch.setattr(run, "Embedder", lambda name: FakeEmbedder())
     out = tmp_path / "out"
     main(["extract", "--input", str(resumes), "--output", str(out)])
 
     assert main(["index", "--input", str(out)]) == 0
     assert main(["index", "--input", str(resumes)]) == 0
+    assert "1 resumes indexed" in capsys.readouterr().err
+
+
+def test_index_without_resumes_fails_with_a_message(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(run, "Embedder", lambda name: FakeEmbedder())
+    (tmp_path / "in").mkdir()
+
+    assert main(["index", "--input", str(tmp_path / "in")]) == 1
+    assert "nothing to index" in capsys.readouterr().err
 
 
 def test_ask_outputs_exact_contract_keys(resumes, tmp_path):
@@ -76,7 +89,6 @@ def test_ask_outputs_exact_contract_keys(resumes, tmp_path):
         {"id": "q2", "question": "An học trường nào?"},
     )
     answers = tmp_path / "answers.jsonl"
-    main(["index", "--input", str(resumes)])
 
     assert main(["ask", "--questions", str(questions), "--output", str(answers)]) == 0
 

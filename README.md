@@ -4,8 +4,8 @@ Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and ans
 about candidates, citing the resume and page. Resumes and questions can be in English or
 Vietnamese.
 
-> **Status: work in progress.** `extract` works. `index`, `ask` and `eval` run and write valid output,
-> but search, answering and evaluation are placeholders for now.
+> **Status: work in progress.** `extract` and `index` work. `ask` and `eval` run and write valid
+> output, but answering and evaluation are placeholders for now.
 
 ## Setup
 
@@ -58,6 +58,17 @@ A resume that cannot be read still gets a valid, empty JSON file with the reason
 Values that do not appear in the resume text are listed in `meta.warnings`.
 
 Exit codes: `0` success, `1` every resume failed, `2` missing input or wrong arguments.
+
+## Search index
+
+`index` replaces the previous index only after everything has worked. Original resumes are extracted
+first, reusing recorded model answers. If a folder holds both a resume and its up-to-date JSON, the
+JSON is used.
+
+Text is turned into vectors by [`multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small)
+(MIT), which runs on the CPU without an API. The Docker image contains it. Outside Docker it is
+downloaded once (490 MB) to `.ris/models`, or to `RIS_MODEL_DIR`. To download it in advance, run
+`python -m ris.model_files`.
 
 ## Models
 

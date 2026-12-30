@@ -30,3 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t resume-intelligence .
       - run: docker run --rm resume-intelligence --help
+      - name: search index works without network
+        run: >
+          docker run --rm --network none -e RIS_STATE_DIR=/tmp/ris -e RIS_INDEX_DIR=/tmp/ris/index
+          -v "$PWD/tests/fixtures/extracted:/data:ro" resume-intelligence index --input /data
