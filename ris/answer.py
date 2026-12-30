@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 Kind = Literal["single", "multi", "compare", "jd"]
 MAX_CONTEXT_CHARS = 150_000  # about 50,000 tokens, or 80 one-page resumes
 # Candidates screened in one call. Reading all 12 dev resumes at once, the model named exactly the
-# right people for 8 of 15 questions; in groups of 4 it did for 14 of 15, for about the same price
+# right people for 8 of 15 questions; screening them in groups of 4 it did for 13 of 14
 GROUP = 4
 _VIETNAMESE = re.compile(r"[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.IGNORECASE)
 NOT_FOUND = {
@@ -266,7 +266,7 @@ class _Evidence:
     passages: list[Chunk]  # in reading order, so a small change of the scores changes nothing
     about: list[str] = field(default_factory=list)  # the candidates the question names
     findings: dict[str, _Finding] | None = None  # for questions about everyone
-    profiles: str = ""  # for questions about several named people
+    profiles: str = ""  # the extracted fields of the people who matter
 
 
 def _gather(
@@ -278,20 +278,26 @@ def _gather(
     jd: str | None,
     today: str,
 ) -> _Evidence:
-    """One person: the search results. Otherwise the whole text of the people who matter, because
-    the model leaves out a candidate it cannot quote. The findings or the profiles say what the text
-    means, such as that "điểm trung bình" is a GPA."""
+    """One person: the search results. Several people: also their extracted fields, or their whole
+    text, depending on `cfg.candidates`."""
     hits = retrieve(question, plan, index, cfg)
     found = sorted((hit.chunk for hit in hits), key=_position)
-    if plan.kind == "single":
-        return _Evidence(hits, found, plan.resume_ids)
     named = plan.resume_ids
-    if named and plan.kind != "multi":
-        return _Evidence(hits, _full_text(named, index), named, profiles=_profiles(named, index))
-    findings = _screen(question, found, index, llm, jd, today)
-    best_first = dict.fromkeys([*(hit.chunk.resume_id for hit in hits), *findings])
-    matching = [resume_id for resume_id in best_first if findings[resume_id].matches]
-    return _Evidence(hits, _full_text(matching, index) or found, named, findings)
+    if plan.kind == "single":
+        return _Evidence(hits, found, named)
+    if cfg.candidates == "table":
+        return _Evidence(hits, found, named, profiles=_profiles(list(index.resumes), index))
+    findings, people = None, named
+    if plan.kind == "multi" or not named:
+        findings = _screen(question, found, index, llm, jd, today)
+        best_first = dict.fromkeys([*(hit.chunk.resume_id for hit in hits), *findings])
+        people = [resume_id for resume_id in best_first if findings[resume_id].matches]
+    if cfg.candidates == "groups":
+        return _Evidence(hits, found, named, findings, _profiles(people, index))
+    # The model leaves out a candidate it cannot quote. The findings or the profiles say what the
+    # text means, such as that "điểm trung bình" is a GPA
+    text = _full_text(people, index) or found
+    return _Evidence(hits, text, named, findings, "" if findings else _profiles(people, index))
 
 
 def _full_text(resume_ids: list[str], index: Index) -> list[Chunk]:

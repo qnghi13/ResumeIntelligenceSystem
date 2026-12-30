@@ -77,9 +77,8 @@ Each output line has `id`, `answer`, `citations` (`resume_id`, `page`, `quote`) 
 
 1. A model call finds out what kind of question it is, whom it names and what to search for in both
    languages. Full names are matched by code, ignoring accents and letter case.
-2. A question about one person uses the search results. A comparison uses the full text of the
-   people it names. A question about everyone first screens all candidates, four at a time, and then
-   uses the full text of those who match.
+2. A question about one person uses the search results. Other questions also get a table with the
+   extracted fields of every candidate.
 3. The model answers in the language of the question and quotes the resumes.
 4. Code looks up every quote and finds its page. Quotes that are not in the resume are dropped. If
    none is left, the model gets one more try, and after that the answer is a refusal.
