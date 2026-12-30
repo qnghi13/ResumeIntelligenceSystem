@@ -63,6 +63,29 @@
       "citing": "quotes"
     }
   },
+  "judge_check": {
+    "n": 20,
+    "agreement": 0.8,
+    "kappa": 0.2793,
+    "disagreements": {
+      "t13": {
+        "human": "correct",
+        "judge": "partial"
+      },
+      "t15": {
+        "human": "correct",
+        "judge": "partial"
+      },
+      "t25": {
+        "human": "correct",
+        "judge": "partial"
+      },
+      "t27": {
+        "human": "correct",
+        "judge": "incorrect"
+      }
+    }
+  },
   "splits": {
     "dev": {
       "baseline": {
@@ -567,8 +590,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 28.8375,
-            "max": 93.34
+            "mean": 28.8942,
+            "max": 93.28
           },
           "per_question": {
             "mean": 2.787,
@@ -1120,8 +1143,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 28.8708,
-            "max": 93.26
+            "mean": 28.86,
+            "max": 93.22
           },
           "per_question": {
             "mean": 3.0858,
@@ -1673,8 +1696,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 28.8792,
-            "max": 93.2
+            "mean": 28.8608,
+            "max": 93.22
           },
           "per_question": {
             "mean": 3.0315,
@@ -2226,8 +2249,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 28.8675,
-            "max": 93.25
+            "mean": 28.8842,
+            "max": 93.24
           },
           "per_question": {
             "mean": 2.8812,
@@ -2779,8 +2802,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 3.8617,
-            "max": 6.69
+            "mean": 4.955,
+            "max": 9.72
           },
           "per_question": {
             "mean": 3.3376,
@@ -3339,8 +3362,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 40.3075,
-            "max": 229.98
+            "mean": 40.3717,
+            "max": 230.11
           },
           "per_question": {
             "mean": 2.6245,
@@ -3897,8 +3920,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 40.4242,
-            "max": 230.16
+            "mean": 40.385,
+            "max": 230.1
           },
           "per_question": {
             "mean": 3.0174,
@@ -4455,8 +4478,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 40.365,
-            "max": 230.09
+            "mean": 40.3758,
+            "max": 230.12
           },
           "per_question": {
             "mean": 2.9928,
@@ -5013,8 +5036,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 40.365,
-            "max": 230.1
+            "mean": 40.3958,
+            "max": 230.16
           },
           "per_question": {
             "mean": 2.5025,
@@ -5571,8 +5594,8 @@
         },
         "seconds": {
           "per_resume": {
-            "mean": 3.3583,
-            "max": 7.72
+            "mean": 3.96,
+            "max": 9.95
           },
           "per_question": {
             "mean": 2.3985,
