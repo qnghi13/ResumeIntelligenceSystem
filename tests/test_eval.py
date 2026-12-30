@@ -1,12 +1,12 @@
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import pytest
 
 import run
 from ris.config import BASELINE, Settings
 from ris.evaluation import runner
-from ris.evaluation.runner import run_eval
+from ris.evaluation.runner import VARIANTS, run_eval
 from ris.llm import LLMResult, LLMUnavailable
 from ris.schema import ResumeFields
 from run import main
@@ -89,6 +89,11 @@ def write_splits(folder, about, locked):
     (folder / "splits.json").write_text(json.dumps(content), encoding="utf-8")
 
 
+@pytest.fixture(autouse=True)
+def only_the_baseline(monkeypatch):
+    monkeypatch.setattr(runner, "VARIANTS", {"baseline": BASELINE})
+
+
 @pytest.fixture
 def evaluate(labels, tmp_path):
     def evaluate(llm=None):
@@ -104,7 +109,7 @@ def test_every_metric_of_the_baseline_is_written(evaluate, tmp_path):
     metrics = evaluate()
 
     assert json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8")) == metrics
-    assert list(metrics["splits"]["dev"]) == list(runner.VARIANTS) == ["baseline"]
+    assert list(metrics["splits"]["dev"]) == ["baseline"]
     scores = metrics["splits"]["dev"]["baseline"]
     assert scores["extraction"]["micro"]["f1"] == pytest.approx(8 / 9, abs=1e-4)
     assert scores["retrieval"]["mrr"] == 1
@@ -112,6 +117,19 @@ def test_every_metric_of_the_baseline_is_written(evaluate, tmp_path):
     assert scores["citations"]["accuracy"] == 1
     assert scores["refusals"]["false_refusal"] == 0
     assert scores["verdicts"] == {"d01": "correct", "d02": "correct"}
+
+
+def test_every_variant_changes_one_thing():
+    for name, cfg in VARIANTS.items():
+        changed = [key for key, value in asdict(cfg).items() if value != getattr(BASELINE, key)]
+        assert len(changed) == (name != "baseline"), name
+
+
+def test_every_variant_is_measured(evaluate, monkeypatch):
+    monkeypatch.setattr(runner, "VARIANTS", VARIANTS)
+    scores = evaluate()["splits"]["dev"]
+    assert list(scores) == ["baseline", "table", "section_chunks", "groups"]
+    assert all(variant["answers"]["correct"] == 1 for variant in scores.values())
 
 
 def test_ie_breakdown_by_type_layout_language(evaluate):

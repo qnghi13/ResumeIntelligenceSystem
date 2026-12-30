@@ -179,6 +179,30 @@ def test_baseline_tells_the_model_the_language(index, question, expected):
     assert ("Không" in trace.answer["answer"]) == (expected == "Vietnamese")
 
 
+# The variants measured against the baseline
+
+
+def test_table_adds_everyone_to_questions_about_several_people(index):
+    cfg = replace(BASELINE, candidates="table")
+    llm = FakeLLM([said("x", ("cv_an", "Python")), said("x", ("cv_an", "Python"))])
+    ask(index, llm, "Ai biết Python?", cfg=cfg)
+    ask(index, llm, cfg=cfg)  # names one person
+    everyone, one = (call["user"] for call in llm.calls)
+    assert all(f'"resume_id": "{resume_id}"' in everyone for resume_id in ("cv_an", "cv_ha"))
+    assert "<profiles>" not in one
+
+
+def test_groups_screens_everyone_with_the_job_description(index):
+    cfg = replace(BASELINE, candidates="groups")
+    llm = ScreeningLLM([said("An", ("cv_an", "Python"))], matching={"cv_an"})
+    ask(index, llm, "Ai hợp nhất?", jd="Needs FastAPI", cfg=cfg)
+    assert [call["ids"] for call in llm.screenings] == [["cv_an", "cv_ha"]]
+    assert "Needs FastAPI" in llm.screenings[0]["user"]
+    [call] = llm.calls
+    assert '"resume_id": "cv_an"' in call["user"]
+    assert '"resume_id": "cv_ha"' not in call["user"]
+
+
 # Who the question is about
 
 

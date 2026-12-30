@@ -1,13 +1,15 @@
 from ris.chunking import OVERLAP, SIZE, chunk_resume
 from ris.config import PipelineConfig
-from ris.schema import PageText, Resume, Source
+from ris.schema import Certification, Education, Experience, PageText, Resume, Source
 
 CFG = PipelineConfig()
+SECTIONS = PipelineConfig(chunking="section")
 
 
-def resume(*texts, name="Nguyễn Văn An") -> Resume:
+def resume(*texts, name="Nguyễn Văn An", **fields) -> Resume:
     pages = [PageText(page=n, text=text, method="native") for n, text in enumerate(texts, 1)]
-    return Resume(name=name, source=Source(resume_id="cv", file="cv.pdf", sha256="0", pages=pages))
+    source = Source(resume_id="cv", file="cv.pdf", sha256="0", pages=pages)
+    return Resume(name=name, source=source, **fields)
 
 
 def words(start, count):
@@ -57,3 +59,91 @@ def test_every_chunk_is_embedded_with_the_candidate_name():
     assert all(chunk.embedded_text.startswith("Nguyễn Văn An\n") for chunk in chunks)
     [nameless] = chunk_resume(resume("Python", name=None), CFG)
     assert nameless.embedded_text == "Python"
+
+
+# One chunk per entry of the extracted record
+
+PAGE = """Nguyễn Văn An
+Backend developer, once at Acme Corp
+Experience
+Senior Developer
+Acme Corp
+2020 - 2022
+Built the billing API
+Junior Developer
+Beta Ltd
+2018 - 2020
+Fixed bugs
+Education
+Hanoi University
+Bachelor of Science
+Certificates
+AWS Cloud Practitioner (2023)
+IELTS 7.0"""
+RECORD = {
+    "experience": [
+        Experience(company="Acme Corp", title="Senior Developer", start_date="2020"),
+        Experience(company="Beta Ltd", title="Junior Developer", start_date="2018"),
+    ],
+    "education": [Education(institution="Hanoi University", degree="Bachelor of Science")],
+    "certifications": [Certification(name="AWS Cloud Practitioner", date="2023")],
+}
+
+
+def test_each_entry_is_a_chunk_of_original_text():
+    chunks = chunk_resume(resume(PAGE, **RECORD), SECTIONS)
+    assert [chunk.text.split("\n")[0] for chunk in chunks] == [
+        "Nguyễn Văn An",  # the mention of Acme Corp in the summary is not the job
+        "Senior Developer",
+        "Junior Developer",
+        "Hanoi University",
+        "AWS Cloud Practitioner (2023)",
+    ]
+    assert "Built the billing API" in chunks[1].text and "Fixed bugs" not in chunks[1].text
+    assert all(chunk.text in PAGE for chunk in chunks)
+
+
+def test_no_text_is_lost_when_the_record_misses_an_entry():
+    chunks = chunk_resume(resume(PAGE, **RECORD), SECTIONS)
+    assert "\n".join(chunk.text for chunk in chunks) == PAGE  # IELTS is not in the record
+    [whole] = chunk_resume(resume(PAGE), SECTIONS)
+    assert whole.text == PAGE
+
+
+def test_entry_is_embedded_with_the_name_and_what_it_is():
+    chunks = chunk_resume(resume(PAGE, **RECORD), SECTIONS)
+    assert chunks[0].header == "Nguyễn Văn An"
+    assert chunks[1].header == "Nguyễn Văn An - experience: Acme Corp, Senior Developer"
+    assert chunks[4].header == "Nguyễn Văn An - certifications: AWS Cloud Practitioner"
+
+
+def test_skills_are_found_where_most_of_them_are_printed():
+    text = "Used Python at Acme\nand more\nand more\nof this\nTechnical\nPython, Go\nSQL, Docker"
+    chunks = chunk_resume(resume(text, skills=["Python", "Go", "SQL", "Docker"]), SECTIONS)
+    assert [chunk.text for chunk in chunks][-1] == "Python, Go\nSQL, Docker"
+
+
+def test_long_entry_is_cut_like_a_page():
+    text = f"Acme Corp\n{words(0, 400)}"
+    chunks = chunk_resume(resume(text, experience=[Experience(company="Acme Corp")]), SECTIONS)
+    assert len(chunks) == 3
+    assert {chunk.header for chunk in chunks} == {"Nguyễn Văn An - experience: Acme Corp"}
+    assert len({chunk.chunk_id for chunk in chunks}) == 3
+
+
+def test_an_entry_belongs_to_one_page_only():
+    record = [Experience(company="Acme Corp", title="Senior Developer")]
+    chunks = chunk_resume(
+        resume("Acme Corp\nSenior Developer", "Reference: Acme Corp", experience=record), SECTIONS
+    )
+    assert [(chunk.page, "experience" in chunk.header) for chunk in chunks] == [
+        (1, True),
+        (2, False),
+    ]
+
+
+def test_a_name_printed_on_two_lines_is_found():
+    text = "Skills\nCloud\nCertificates\nAWS Certified Cloud\nPractitioner\n03/2024"
+    record = [Certification(name="AWS Certified Cloud Practitioner")]
+    chunks = chunk_resume(resume(text, certifications=record), SECTIONS)
+    assert chunks[-1].text == "AWS Certified Cloud\nPractitioner\n03/2024"

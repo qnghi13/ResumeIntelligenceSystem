@@ -9,7 +9,7 @@ import logging
 import shutil
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from ris.answer import AnswerTrace, answer_file
@@ -25,7 +25,13 @@ from ris.schema import Resume
 
 log = logging.getLogger(__name__)
 
-VARIANTS: dict[str, PipelineConfig] = {"baseline": BASELINE}
+# Each variant changes one setting of the baseline
+VARIANTS: dict[str, PipelineConfig] = {
+    "baseline": BASELINE,
+    "table": replace(BASELINE, candidates="table"),
+    "section_chunks": replace(BASELINE, chunking="section"),
+    "groups": replace(BASELINE, candidates="groups"),
+}
 # Years of experience are counted up to this month, so the answers do not change with the calendar
 TODAY = "December 2026"
 GROUPS = ("type", "layout", "language")
