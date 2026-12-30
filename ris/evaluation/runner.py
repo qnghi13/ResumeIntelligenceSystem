@@ -25,12 +25,15 @@ from ris.schema import Resume
 
 log = logging.getLogger(__name__)
 
-# Each variant changes one setting of the baseline
+# Each variant changes one setting of the baseline, except the last, a different architecture
 VARIANTS: dict[str, PipelineConfig] = {
     "baseline": BASELINE,
     "table": replace(BASELINE, candidates="table"),
     "section_chunks": replace(BASELINE, chunking="section"),
     "groups": replace(BASELINE, candidates="groups"),
+    "metadata_filter": replace(
+        BASELINE, chunking="section", planning="filter", candidates="filtered"
+    ),
 }
 # Years of experience are counted up to this month, so the answers do not change with the calendar
 TODAY = "December 2026"

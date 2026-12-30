@@ -15,11 +15,13 @@ class PipelineConfig:
     rerank: bool = False
     top_k: int = 5
     # What decides whom and what to search for: the full names in the question, or a model call that
-    # also sorts the question by kind and writes more search phrases
-    planning: Literal["names", "llm"] = "names"
+    # also sorts the question by kind and writes more search phrases, or a model call that writes
+    # conditions on the extracted fields
+    planning: Literal["names", "llm", "filter"] = "names"
     # What questions about several people get besides the search results: nothing; one table with
     # everyone's fields; the fields of those who pass a screening in small groups; or their text
-    candidates: Literal["none", "table", "groups", "groups_full_text"] = "none"
+    # "filtered" replaces the search results: only the fields of the people a question is about
+    candidates: Literal["none", "table", "groups", "groups_full_text", "filtered"] = "none"
 
 
 # BASELINE is frozen once measured. FINAL is what run.py uses.

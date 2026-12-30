@@ -39,6 +39,8 @@ class PipelineLLM:
             data = {"reason": "", "verdict": verdict}
         elif "kind" in fields:
             data = {"language": "en", "kind": "single", "resume_ids": [], "queries": []}
+        elif "conditions" in fields:
+            data = {"resume_ids": [], "everyone": False, "conditions": []}
         elif "answerable" in fields:
             asked = next(n for n in NAMES.values() if f"Where does {n} work" in user)
             resume_id = next(i for i, n in NAMES.items() if n == asked)
@@ -121,6 +123,8 @@ def test_every_metric_of_the_baseline_is_written(evaluate, tmp_path):
 
 def test_every_variant_changes_one_thing():
     for name, cfg in VARIANTS.items():
+        if name == "metadata_filter":  # an architecture of its own, reported as such
+            continue
         changed = [key for key, value in asdict(cfg).items() if value != getattr(BASELINE, key)]
         assert len(changed) == (name != "baseline"), name
 
@@ -128,7 +132,7 @@ def test_every_variant_changes_one_thing():
 def test_every_variant_is_measured(evaluate, monkeypatch):
     monkeypatch.setattr(runner, "VARIANTS", VARIANTS)
     scores = evaluate()["splits"]["dev"]
-    assert list(scores) == ["baseline", "table", "section_chunks", "groups"]
+    assert list(scores) == ["baseline", "table", "section_chunks", "groups", "metadata_filter"]
     assert all(variant["answers"]["correct"] == 1 for variant in scores.values())
 
 

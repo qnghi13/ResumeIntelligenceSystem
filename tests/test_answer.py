@@ -203,6 +203,92 @@ def test_groups_screens_everyone_with_the_job_description(index):
     assert '"resume_id": "cv_ha"' not in call["user"]
 
 
+# Metadata filter: the model writes conditions, code selects people, the answer is read from fields
+
+FILTER = replace(BASELINE, chunking="section", planning="filter", candidates="filtered")
+
+
+def filtering(*conditions, ids=(), everyone=False):
+    return {
+        "resume_ids": list(ids),
+        "everyone": everyone,
+        "conditions": [{"field": f, "op": op, "values": v} for f, op, v in conditions],
+    }
+
+
+@pytest.fixture
+def staff(make_index):
+    return make_index(
+        *(
+            record(f"cv_{n}", f"Person {n}\ntool{n}", name=f"Person Number{n}", skills=[f"tool{n}"])
+            for n in range(14)
+        )
+    )
+
+
+def profiles_in(call):
+    return [n for n in range(14) if f'"resume_id": "cv_{n}"' in call["user"]]
+
+
+def test_filter_shows_the_fields_of_the_matches_and_no_resume_text(staff):
+    llm = FakeLLM(
+        [filtering(("skill", "contains", ["tool3", "tool7"])), said("x", ("cv_3", "tool3"))]
+    )
+    trace = ask(staff, llm, "Ai biết tool3 hoặc tool7?", jd="Needs FastAPI", cfg=FILTER)
+    seen = llm.calls[1]["user"]
+    assert profiles_in(llm.calls[1]) == [3, 7]
+    assert "<resume " not in seen and "Needs FastAPI" in seen
+    assert (
+        "Meet the conditions (2): cv_3 (Person Number3), cv_7 (Person Number7)" in seen
+        and "14 candidates" in seen
+    )
+    assert found(trace.hits) == {"cv_3", "cv_7"}
+    assert trace.answer["citations"] == [{"resume_id": "cv_3", "page": 1, "quote": "tool3"}]
+
+
+def test_filter_without_conditions_takes_the_ten_most_similar(staff):
+    llm = FakeLLM([filtering(), said("x", ("cv_5", "tool5"))])
+    ask(staff, llm, "tool5?", cfg=FILTER)
+    shown = profiles_in(llm.calls[1])
+    assert len(shown) == 10 and 5 in shown
+    assert "<filter>" not in llm.calls[1]["user"]
+
+
+def test_filter_that_finds_nobody_falls_back_to_everyone(staff):
+    llm = FakeLLM(
+        [filtering(("skill", "contains", ["COBOL"])), said("Không ai.", answerable=False)]
+    )
+    ask(staff, llm, "Ai biết COBOL?", cfg=FILTER)
+    assert len(profiles_in(llm.calls[1])) == 10
+    assert "Meet the conditions (0)" in llm.calls[1]["user"]
+
+
+def test_useless_conditions_are_like_none(staff):
+    llm = FakeLLM([filtering(("skill", "<", ["3"])), said("x", ("cv_5", "tool5"))])
+    ask(staff, llm, "tool5?", cfg=FILTER)
+    assert "<filter>" not in llm.calls[1]["user"]
+
+
+def test_named_people_are_not_filtered(staff):
+    llm = FakeLLM([filtering(("skill", "contains", ["tool3"])), said("x", ("cv_2", "tool2"))])
+    ask(staff, llm, "Person Number2 có biết tool3 không?", cfg=FILTER)
+    assert profiles_in(llm.calls[1]) == [2]
+
+
+def test_one_person_against_everyone_keeps_the_others(staff):
+    llm = FakeLLM([
+        filtering(("skill", "contains", ["tool3"]), ids=["cv_2"], everyone=True),
+        said("x", ("cv_3", "tool3")),
+    ])  # fmt: skip
+    ask(staff, llm, "Ai hơn Person Number2 về tool3?", cfg=FILTER)
+    assert profiles_in(llm.calls[1]) == [2, 3]
+
+
+def test_filter_survives_a_failed_planning_call(staff):
+    llm = FakeLLM([LLMUnavailable("down"), said("x", ("cv_1", "tool1"))])
+    assert ask(staff, llm, "Ai biết tool1?", cfg=FILTER).answer["answerable"] is True
+
+
 # Who the question is about
 
 

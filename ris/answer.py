@@ -8,11 +8,12 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Literal, get_args
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from ris import prompts
 from ris.chunking import Chunk
 from ris.config import PipelineConfig
+from ris.filters import CONDITION_SCHEMA, Condition, Selection, describe, facts, select, usable
 from ris.grounding import find_quote
 from ris.index import Hit, Index
 from ris.llm import LLMClient, LLMUnavailable, Meter
@@ -22,6 +23,7 @@ from ris.schema import PageText
 log = logging.getLogger(__name__)
 
 Kind = Literal["single", "multi", "compare", "jd"]
+MAX_FILTERED = 10  # candidates whose fields are read after filtering
 MAX_CONTEXT_CHARS = 150_000  # about 50,000 tokens, or 80 one-page resumes
 # Candidates screened in one call. Reading all 12 dev resumes at once, the model named exactly the
 # right people for 8 of 15 questions; screening them in groups of 4 it did for 13 of 14
@@ -57,6 +59,16 @@ PLAN_SCHEMA = {
     "required": ["language", "kind", "resume_ids", "queries"],
     "additionalProperties": False,
 }
+FILTER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "resume_ids": {"type": "array", "items": {"type": "string"}},
+        "everyone": {"type": "boolean"},
+        "conditions": {"type": "array", "items": CONDITION_SCHEMA},
+    },
+    "required": ["resume_ids", "everyone", "conditions"],
+    "additionalProperties": False,
+}
 ANSWER_SCHEMA = {
     "type": "object",
     "properties": {
@@ -87,6 +99,7 @@ class QuestionPlan:
     queries: list[str]  # searched in addition to the question itself
     language: Literal["en", "vi"] = "en"
     certain: bool = False  # the question gives the full name of every one of them
+    conditions: list[Condition] = field(default_factory=list)  # on the extracted fields
 
 
 @dataclass(frozen=True)
@@ -176,8 +189,12 @@ def answer_question(
     try:
         if not question.strip():
             raise ValueError("the line has no question")
-        by_model = cfg.planning == "llm"
-        plan = make_plan(question, index, meter, jd) if by_model else plan_by_names(question, index)
+        if cfg.planning == "llm":
+            plan = make_plan(question, index, meter, jd)
+        elif cfg.planning == "filter":
+            plan = plan_by_conditions(question, index, meter)
+        else:
+            plan = plan_by_names(question, index)
         reply, evidence = _reply(question, plan, index, meter, cfg, jd, today)
         citations = _verified(reply, evidence, index)
         if reply.answerable and not citations:
@@ -208,17 +225,46 @@ def plan_by_names(question: str, index: Index) -> QuestionPlan:
     return QuestionPlan(kind, named, [], question_language(question), certain=bool(named))
 
 
+def plan_by_conditions(question: str, index: Index, llm: LLMClient) -> QuestionPlan:
+    """A model turns the question into conditions that code can check."""
+    plan = plan_by_names(question, index)
+    try:
+        data = llm.complete(
+            "text",
+            prompts.FILTER_SYSTEM,
+            prompts.plan_user(
+                question, _names(index), None, _similar_names(question, index, plan.resume_ids)
+            ),
+            schema=FILTER_SCHEMA,
+        ).data
+        conditions = usable(Condition(**item) for item in data["conditions"])
+    except (LLMUnavailable, ValidationError) as error:
+        log.warning("no conditions (%s); ranking everyone by similarity", error)
+        return plan
+    guessed = [resume_id for resume_id in data["resume_ids"] if resume_id in index.resumes]
+    resume_ids = list(dict.fromkeys(plan.resume_ids + guessed))
+    everyone = data["everyone"] or not resume_ids
+    kind = "multi" if everyone else "single" if len(resume_ids) == 1 else "compare"
+    certain = plan.certain and set(guessed) <= set(plan.resume_ids)
+    return QuestionPlan(kind, resume_ids, [], plan.language, certain, conditions)
+
+
+def _similar_names(question: str, index: Index, named: list[str]) -> list[str]:
+    """Candidates whose name shares a word with the question. A single shared word proves nothing:
+    without accents "tiếng Anh" contains the name Anh, and "Hà Nội" the name Hà. So the model
+    decides, but it is told where to look."""
+    words = set(_words(question))
+    return [
+        resume_id
+        for resume_id, name in _names(index).items()
+        if resume_id not in named and any(len(w) > 1 and w in words for w in _words(name or ""))
+    ]
+
+
 def make_plan(question: str, index: Index, llm: LLMClient, jd: str | None) -> QuestionPlan:
     named = _full_names(question, index)
     names = _names(index)
-    # A single shared word proves nothing: without accents "tiếng Anh" contains the name Anh, and
-    # "Hà Nội" the name Hà. So the model decides, but it is told where to look.
-    words = set(_words(question))
-    similar = [
-        resume_id
-        for resume_id, name in names.items()
-        if resume_id not in named and any(len(w) > 1 and w in words for w in _words(name or ""))
-    ]
+    similar = _similar_names(question, index, named)
     try:
         data = llm.complete(
             "text",
@@ -284,6 +330,7 @@ class _Evidence:
     about: list[str] = field(default_factory=list)  # the candidates the question names
     findings: dict[str, _Finding] | None = None  # for questions about everyone
     profiles: str = ""  # the extracted fields of the people who matter
+    selection: Selection | None = None  # of the metadata filter
 
 
 def _gather(
@@ -297,6 +344,8 @@ def _gather(
 ) -> _Evidence:
     """The search results. For questions about several people, `cfg.candidates` can add their
     extracted fields or their whole text."""
+    if cfg.candidates == "filtered":
+        return _filtered(question, plan, index, cfg, today)
     hits = retrieve(question, plan, index, cfg)
     found = sorted((hit.chunk for hit in hits), key=_position)
     named = plan.resume_ids
@@ -315,6 +364,31 @@ def _gather(
     # text means, such as that "điểm trung bình" is a GPA
     text = _full_text(people, index) or found
     return _Evidence(hits, text, named, findings, "" if findings else _profiles(people, index))
+
+
+def _filtered(
+    question: str, plan: QuestionPlan, index: Index, cfg: PipelineConfig, today: str
+) -> _Evidence:
+    """The fields of at most `MAX_FILTERED` people: those the question names, or those who fit its
+    conditions. The search only decides who comes first."""
+    ranked = index.search([question], len(index.chunks))
+    by_similarity = list(dict.fromkeys(hit.chunk.resume_id for hit in ranked))
+    selection = None
+    people = plan.resume_ids
+    if plan.kind == "multi" or not people:
+        if plan.conditions:
+            selection = select(index.resumes, plan.conditions, today)
+        chosen = by_similarity
+        if selection and selection.meet + selection.mention:
+            chosen = [
+                resume_id
+                for group in (selection.meet, selection.mention, selection.unknown)
+                for resume_id in sorted(group, key=by_similarity.index)
+            ]
+        people = list(dict.fromkeys([*people, *chosen]))[:MAX_FILTERED]
+    hits = [hit for hit in ranked if hit.chunk.resume_id in people][: cfg.top_k]
+    profiles = _profiles(people, index, today)
+    return _Evidence(hits, [], plan.resume_ids, profiles=profiles, selection=selection)
 
 
 def _full_text(resume_ids: list[str], index: Index) -> list[Chunk]:
@@ -356,8 +430,9 @@ def _screen(
     return findings
 
 
-def _profiles(resume_ids: list[str], index: Index) -> str:
-    """The extracted fields, one JSON line per candidate, without the empty ones."""
+def _profiles(resume_ids: list[str], index: Index, today: str | None = None) -> str:
+    """The extracted fields, one JSON line per candidate, without the empty ones. With `today`, also
+    what code has counted."""
 
     def compact(value):
         if isinstance(value, dict):
@@ -367,6 +442,8 @@ def _profiles(resume_ids: list[str], index: Index) -> str:
     lines = []
     for resume_id in resume_ids:
         fields = index.resumes[resume_id].model_dump(exclude={"source", "meta"})
+        if today:
+            fields["counted"] = facts(index.resumes[resume_id], today)
         lines.append(json.dumps({"resume_id": resume_id} | compact(fields), ensure_ascii=False))
     return "\n".join(lines)
 
@@ -409,7 +486,7 @@ def _reply(
 ) -> tuple[_Reply, _Evidence]:
     """Ask once, and once more when no quote is real or when the wrong person was searched."""
     # Without a planning model nobody knows which questions are about the job, so all of them get it
-    about_job = plan.kind == "jd" or cfg.planning == "names"
+    about_job = plan.kind == "jd" or cfg.planning != "llm"
     jd = (jd or prompts.NO_JOB_DESCRIPTION) if about_job else None
     evidence = _gather(question, plan, index, llm, cfg, jd, today)
     reply = _ask_model(question, plan, evidence, index, llm, jd, today)
@@ -446,9 +523,26 @@ def _ask_model(
         findings=findings and {i: (item.matches, item.finding) for i, item in findings.items()},
         jd=jd,
         rejected=rejected,
+        selected=_selection_text(plan, evidence.selection, index) if evidence.selection else "",
     )
     result = llm.complete("text", prompts.ANSWER_SYSTEM, user, schema=ANSWER_SCHEMA)
     return _Reply.model_validate(result.data)
+
+
+def _selection_text(plan: QuestionPlan, selection: Selection, index: Index) -> str:
+    names = _names(index)
+
+    def people(resume_ids: list[str]) -> str:
+        listed = ", ".join(f"{i} ({names[i] or 'unknown'})" for i in resume_ids) or "nobody"
+        return f"({len(resume_ids)}): {listed}"
+
+    return prompts.SELECTION.format(
+        total=len(index.resumes),
+        conditions=describe(plan.conditions),
+        meet=people(selection.meet),
+        mention=people(selection.mention),
+        unknown=people(selection.unknown),
+    )
 
 
 def _verified(reply: _Reply, evidence: _Evidence, index: Index) -> list[dict]:
