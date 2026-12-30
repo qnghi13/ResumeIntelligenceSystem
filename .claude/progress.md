@@ -2,7 +2,7 @@
 
 Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
-**Đang ở:** Task 1, 2, 3 đã duyệt và nằm trên `main`. Task 4 xong trên nhánh `task-04-ie-metrics`, chờ duyệt.
+**Đang ở:** Task 1 đến 4 đã duyệt và nằm trên `main`.
 **Tiếp theo:** Task 5. Làm hệ thống trước, trưa 31/12 mới quyết định có làm dữ liệu đợt 2 không. So tên phải bỏ qua hoa/thường vì vài mẫu in hoa tên.
 
 ## Task
@@ -12,7 +12,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 1 | Khung bốn lệnh, Docker, CI | Xong |
 | 2 | Lớp gọi LLM, đo giới hạn Groq | Xong |
 | 3 | Dữ liệu đợt 1, nhãn nháp | Xong (24 CV, 40 câu hỏi) |
-| 4 | Chuẩn hóa, metric trích xuất | Xong, chờ duyệt |
+| 4 | Chuẩn hóa, metric trích xuất | Xong |
 | 5 | Đọc trang | Chưa làm |
 | 6 | `extract` | Chưa làm |
 | 7 | Metric truy xuất, hỏi đáp | Chưa làm |
