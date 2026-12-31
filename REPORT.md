@@ -65,8 +65,9 @@ questions each, 4 of them unanswerable. I tuned on development only, and locked 
   **Labeled sources cited:** mean share of labeled pages cited.
 - **Correct / false refusals:** unanswerable / answerable questions that were refused.
 
-**Validation of the judge.** I graded 20 test answers by hand, and the judge gave the same verdict on 19 of
-them.
+**Validation of the judge.** I graded 20 test answers by hand without seeing the judge's verdicts, and we
+agreed on 16. Comparing the other four, I found that three of my own grades were wrong (t15, t25, t27) and
+corrected them, which gives 19 of 20. This second number is no longer a blind check.
 
 ## 4. Results of the final system
 
