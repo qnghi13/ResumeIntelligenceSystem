@@ -1,9 +1,9 @@
 # Tiến độ
 
-Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
+Cập nhật: 2026-12-31. File này được nạp vào mọi phiên, nên giữ ngắn. Chi tiết từng task ở `docs/plan.md`.
 
 **Đang ở:** Task 1 đến 15 đã nằm trên `main` (gộp và push 30/12). Bản nộp là `full_text` (D68, D70). Nộp bằng repo này, không tạo repo mới (D54).
-**Tiếp theo:** Task 16. Người dùng đọc `REPORT.md`, `AI_USAGE.md` và xác nhận U4c (báo cáo đang ghi t21 đến t40 chưa có xác nhận). Repo đang riêng tư: mời tài khoản công ty; chỉ công khai khi chủ cv_08 và cv_16 đồng ý. Không chạy lại `eval` hay sửa hệ thống trước khi nộp; nếu chạy lại thì chạy `python -m tools.report_tables`.
+**Tiếp theo:** Task 16. Người dùng đọc `REPORT.md`, `AI_USAGE.md` (đang cùng sửa báo cáo từng phần). Repo đang riêng tư: mời tài khoản công ty; chỉ công khai khi chủ cv_08 và cv_16 đồng ý. Không chạy lại `eval` hay sửa hệ thống trước khi nộp; nếu chạy lại thì chạy `python -m tools.report_tables`.
 
 ## Task
 
@@ -21,10 +21,10 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 | 10 | `eval` | Xong (tạm trên dev, hai lần chạy: đúng 29 và 30 trên 40; F1 0,991 và 0,983; Recall@3 0,713 và 0,722) |
 | 11 | Baseline dev, phân tích lỗi | Xong (baseline mới theo D59, D61: đúng 24/40; `multi` 3/15; Recall@3 0,713; F1 0,991; ba lần chạy trước đó đúng 23, 24, 24). Xem `docs/error-analysis.md` |
 | 12 | Thí nghiệm Task 2 | Xong (thí nghiệm chính: `full_text`, `tesseract`; phụ: `cite_entries`, `rerank_full_text`). Xem `docs/experiments.md` |
-| 13 | Đợt 2, khóa test | Xong: bỏ đợt 2, khóa 12 CV và 40 câu (còn U4c) |
-| 14 | Chạy test, kiểm chứng LLM chấm | Xong (test: đúng 28/40, F1 0,966, Recall@3 0,843; LLM chấm khớp 16/20) |
+| 13 | Đợt 2, khóa test | Xong: bỏ đợt 2, khóa 12 CV và 40 câu |
+| 14 | Chạy test, kiểm chứng LLM chấm | Xong (test: đúng 28/40, F1 0,966, Recall@3 0,843; LLM chấm khớp 16/20 khi chấm mù, 19/20 sau khi người dùng sửa 3 điểm, D72) |
 | 15 | Báo cáo | Đã viết, chờ người dùng đọc |
-| 16 | Kiểm tra bản clone sạch, nộp | Chưa làm |
+| 16 | Kiểm tra bản clone sạch, nộp | Đang làm: bốn lệnh trong README đã chạy được trên bản sao sạch ở máy (31/12, `eval` dùng cache). Còn: push, clone lại từ GitHub, nộp |
 
 ## Việc của người dùng
 
@@ -33,7 +33,7 @@ Cập nhật: 2026-12-30. File này được nạp vào mọi phiên, nên giữ
 - [x] U3: đủ 24 CV. Người dùng xác nhận thông tin liên hệ trên cv_08, 16, 21 đã được thay
 - [x] U4: kiểm nhãn đợt 1: 40 câu hỏi và `ie_gold.json` (30/12)
 - [x] U4b: duyệt 9 câu dev mới d21 đến d29 và `job_description.md` (30/12). Sửa file này thì phải soát lại d15, d16, d26 đến d29
-- [ ] U4c: kiểm 20 câu test mới t21 đến t40, xong trước khi khóa test
+- [x] U4c: kiểm 20 câu test mới t21 đến t40 (người dùng báo đã kiểm, 30/12)
 - [x] U5: tạo repo GitHub, đăng nhập `gh`
 - [x] U6: bỏ đợt 2 (D70)
 - [x] U7: chấm tay 20 câu (30/12)

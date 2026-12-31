@@ -1,145 +1,103 @@
 # Resume Intelligence System
 
-Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and answers questions
-about candidates, citing the resume and page. Resumes and questions can be in English or
-Vietnamese.
-
-Results, experiments and limits are in [REPORT.md](REPORT.md). How AI tools were used is in
-[AI_USAGE.md](AI_USAGE.md).
+Extracts structured data from resumes (text PDFs, scanned PDFs, JPG/PNG) and answers questions about
+candidates, citing the resume and page. Resumes and questions can be in English or Vietnamese.
+Results are in [REPORT.md](REPORT.md), use of AI tools in [AI_USAGE.md](AI_USAGE.md).
 
 ## Setup
 
-Copy the settings file first, then choose Docker or Python.
+Put your API key (`GROQ_API_KEY`) in `.env`, build the image, and open a shell in it:
 
 ```bash
-cp .env.example .env      # then fill in one API key
-```
-
-**Docker**
-
-```bash
+cp .env.example .env
 docker build -t resume-intelligence .
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" --entrypoint bash resume-intelligence
 ```
 
-**Python 3.12**
+On Windows, use WSL, or replace the last command in PowerShell with:
+
+```powershell
+docker run --rm -it -v "${PWD}:/app" --entrypoint bash resume-intelligence
+```
+
+The image contains everything else: Python, Tesseract and the embedding model. The shell sees only this
+repository, so keep input and output folders inside it.
+
+<details>
+<summary>Without Docker</summary>
+
+Needs Python 3.12 and Tesseract with English and Vietnamese data. On Windows, use Docker or WSL (follow
+the Ubuntu line).
 
 ```bash
+cp .env.example .env
+sudo apt-get install tesseract-ocr tesseract-ocr-vie   # Ubuntu
+brew install python@3.12 tesseract tesseract-lang      # macOS
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The first `index` or `eval` then downloads the embedding model (490 MB) to `.ris/models`.
+
+</details>
+
+Tested on Linux and WSL. The macOS and PowerShell commands have not been tested.
+
 ## Run
+
+In that shell:
 
 ```bash
 # 1. Extract: one JSON file per resume, valid against resume.schema.json
 python run.py extract --input <dir> --output <dir>
 
-# 2. Index: accepts the extracted JSON folder or the original resumes
+# 2. Index: the extracted JSON folder or the original resumes
 python run.py index --input <dir>
 
 # 3. Ask: one JSON line per question
 python run.py ask --questions <file.jsonl> --output <answers.jsonl>
 
-# 4. Evaluate: measures every metric in REPORT.md
+# 4. Evaluate: measures the metrics in REPORT.md
 python run.py eval --labels labels/ --output metrics.json
 ```
 
-With Docker, replace `python run.py` with the command below. It mounts the repository, so inputs,
-outputs and the index (`.ris/`) stay on your machine between runs. Keep input folders inside the
-repository, or mount them with another `-v`.
+To run one command from a script, without opening a shell:
 
 ```bash
-docker run --rm --env-file .env -u "$(id -u):$(id -g)" -v "$PWD:/app" resume-intelligence <command>
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/app" resume-intelligence extract --input <dir> --output <dir>
 ```
 
-Each line of the questions file looks like `{"id": "q1", "question": "Who knows Python?"}`.
-
-A resume that cannot be read still gets a valid, empty JSON file with the reason in `meta.errors`.
-Values that do not appear in the resume text are listed in `meta.warnings`.
-
-Exit codes: `0` success, `1` every resume or question failed or the evaluation could not be finished,
-`2` missing input, no index, no API key for `eval`, or wrong arguments.
-
-## Search index
-
-`index` replaces the previous index only after everything has worked. Original resumes are extracted
-first, reusing recorded model answers. If a folder holds both a resume and its up-to-date JSON, the
-JSON is used.
-
-Text is turned into vectors by [`multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small)
-(MIT), which runs on the CPU without an API. The Docker image contains it. Outside Docker it is
-downloaded once (490 MB) to `.ris/models`, or to `RIS_MODEL_DIR`. To download it in advance, run
-`python -m ris.model_files`.
-
-## Answering questions
-
-Each output line has `id`, `answer`, `citations` (`resume_id`, `page`, `quote`) and `answerable`.
-
-1. A model call turns the question into conditions on the extracted fields, such as "certificate
-   from 2023". Full names are matched by code, ignoring accents and letter case.
-2. Code selects at most ten candidates: those the question names, or those who meet the conditions.
-   If there are no conditions or nobody meets them, it takes the ten most similar to the question.
-3. The model gets the extracted fields and the whole text of these candidates. It answers in the
-   language of the question and quotes the resumes.
-4. Code looks up every quote and finds its page. Quotes that are not in the resume are dropped. If
-   none is left, the model gets one more try, and after that the answer is a refusal.
-
-The model also gets `job_description.md`, for questions about the open position. Replace that file to
-use another one.
-A question that fails for a technical reason still gets a line, with `answerable: false`, and the
-reason is printed to stderr. The questions file may also use `query` or `text` instead of
-`question`.
-
-## Evaluation
-
-`eval` runs the whole system on the labeled resumes and questions, with its own index, and writes
-the metrics to one file. It calls the models with your API key: about USD 0.70 and 11 minutes for
-24 resumes and 80 questions in five configurations. The test split is measured only when `test_locked`
-in `labels/splits.json` is `true`, as it is now.
-
-- **Extraction:** precision, recall and F1, by field, file type, layout and language
-- **Search:** recall@1/3/5/10 and MRR over (resume, page) pairs, by question type
-- **Answers:** correct, partial or incorrect according to a judge model, by question type; citation
-  accuracy; correct and false refusals
-- **Judge:** agreement with the author's own grades in `labels/judge_human.jsonl`
-- **Cost and time** per resume and per question
-
-Models do not answer in exactly the same way every time, so expect numbers close to the report, not
-identical. A repeated run reuses the answers in `.ris/cache`; add `--fresh` to ask the models again.
-Extracted records, answers and search results of the last run are in `.ris/eval`.
-
-## Expected cost
-
-Measured with the default Groq models: about USD 0.0033 per resume and USD 0.0021 per question. That is
-**about USD 0.10 for 30 resumes**, plus USD 0.10 for 50 questions. Set `RIS_MAX_COST_USD` in `.env` to stop
-before a limit.
+- A question line looks like `{"id": "q1", "question": "Who knows Python?"}`. An answer line has `id`,
+  `answer`, `citations` (`resume_id`, `page`, `quote`) and `answerable`.
+- Questions about an open position use `job_description.md`.
+- `eval` reuses recorded model answers in `.ris/cache`; add `--fresh` to ask the models again. A new run
+  gives numbers close to the report, not identical ones.
 
 ## Models
 
-| Job | Groq (default) | Gemini |
-|---|---|---|
-| Read scanned pages and photos | `qwen/qwen3.8-27b` | `gemini-3.5-flash-lite` |
-| Extract fields, answer questions | `openai/gpt-oss-120b` | `gemini-3.5-flash-lite` |
-| Judge answers in `eval` | `qwen/qwen3.8-27b` | `gemini-3.5-flash-lite` |
+All language and vision models run on Groq.
 
-Set `LLM_PROVIDER` in `.env` to switch. Only the Groq models have been tested so far.
+| Job | Model |
+|---|---|
+| Read scanned pages and photos | `qwen/qwen3.8-27b` |
+| Extract fields, answer questions | `openai/gpt-oss-120b` |
+| Judge answers in `eval` | `qwen/qwen3.8-27b` |
 
-To check a key, its rate limits and the reading quality for about USD 0.01, run
-`uv run python -m tools.probe_limits`. On 2026-12-29 our Groq Developer key reported 500,000
-requests per day and 250,000 tokens per minute for each model. Smaller limits also work: the client
-waits and retries when the provider asks it to.
+Two more run locally without an API:
+[`multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) for search, and
+Tesseract when the vision model cannot read a page.
 
-Answers are cached in `.ris/cache`, so repeating a command does not pay twice.
+## Expected cost
 
-## Development
+Measured as token counts times list prices of 2026-12-29:
 
-```bash
-uv sync
-uv run pytest
-uv run ruff check . && uv run ruff format --check .
-```
+| Work | Cost |
+|---|---|
+| One resume (extraction) | USD 0.0033 |
+| One question | USD 0.0021 |
+| **30 resumes** | **about USD 0.10** |
+| 50 questions | about USD 0.10 |
+| One complete `eval` | about USD 0.70 |
 
-After a new `eval`, run `uv run python -m tools.report_tables` to rewrite the tables of `REPORT.md`.
-
-After changing `ris/schema.py`, run `uv run python -m ris.schema` to regenerate
-`resume.schema.json`.
+Repeating a command reuses the recorded answers and does not pay twice. Set `RIS_MAX_COST_USD` in `.env`
+to stop before a limit.
