@@ -13,10 +13,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Claude Code: personal settings stay local, project notes are shared
-.claude/settings.local.json
-CLAUDE.local.md
-
 # OS / editor
 .DS_Store
 .idea/

@@ -5,8 +5,9 @@ The author approved the design and the plan, and reviews each task before the ne
 
 ## How it was used
 
-- **Tools:** Claude Code in VS Code, with project instructions in `CLAUDE.md` and rules in `.claude/rules/`.
-  Decisions and their reasons are logged in `.claude/decisions.md` (in Vietnamese).
+- **Tools:** Claude Code in VS Code, with written project instructions, rules for data and evaluation, and a
+  log of decisions. These notes, the tests and the scripts that made the dataset are not part of this
+  submission; they are in the git history.
 - **Way of working:** one task at a time, a failing test first, then the code. The author chose the
   baseline, the experiments and the final version, and graded 20 answers by hand.
 - **Key prompts**, translated from Vietnamese and shortened:

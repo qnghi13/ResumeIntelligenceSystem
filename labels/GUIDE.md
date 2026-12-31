@@ -44,5 +44,5 @@ answering step was being fixed, so dev scores on them are optimistic.
    labels of the public dataset.
 2. The author opens every file in `data/resumes/` and corrects the draft. Corrections are committed
    separately.
-3. `uv run python -m tools.check_labels` lists label values that do not appear in the resume text.
+3. A script lists label values that do not appear in the resume text, for another check by hand.
 4. Labels are frozen when `test_locked` in `splits.json` becomes `true`.

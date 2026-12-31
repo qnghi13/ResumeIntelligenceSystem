@@ -33,7 +33,6 @@ from ris.schema import Resume
 log = logging.getLogger(__name__)
 
 # Each variant changes one setting of the baseline; `rerank_full_text` changes one of `full_text`.
-# The variants of the first round (docs/experiments.md) were measured at commit d82fb9b
 FULL_TEXT = replace(BASELINE, candidates="filtered_full_text")
 VARIANTS: dict[str, PipelineConfig] = {
     "baseline": BASELINE,
