@@ -26,7 +26,8 @@ from Vietnamese and shortened.
    cost grows with every resume added.
 3. *"With a few hundred resumes, we would have to narrow them down. If similarity is weak, we can use
    metadata filtering, right? I think it makes sense."* The model now turns a question into conditions on
-   the extracted fields, and code selects at most ten people.
+   the extracted fields, and code selects at most ten people. This became the baseline
+   for Task 1.
 
 ## Where the AI was wrong
 
