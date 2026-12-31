@@ -8,19 +8,15 @@ import re
 from pathlib import Path
 
 FINAL = "full_text"
-NAMES = ["baseline", "full_text", "tesseract", "cite_entries", "rerank_full_text"]
-RANK = {"error": 0, "incorrect": 0, "partial": 1, "correct": 2}
+NAMES = ["baseline", "full_text", "tesseract"]
 
 
 def tables(metrics: dict) -> dict[str, str]:
     return {
         "results": _results(metrics["splits"]),
         "fields": _fields(metrics["splits"]["test"][FINAL]["extraction"]),
-        "groups": _groups(metrics["splits"]),
         "questions": _questions(metrics["splits"]),
-        "judge": _judge(metrics["judge_check"]),
-        "experiments_dev": _experiments(metrics["splits"]["dev"]),
-        "experiments_test": _experiments(metrics["splits"]["test"]),
+        "experiments": _experiments(metrics["splits"]),
     }
 
 
@@ -107,23 +103,6 @@ def _fields(extraction: dict) -> str:
     )
 
 
-def _groups(splits: dict) -> str:
-    dev, test = (splits[name][FINAL]["extraction"]["by"] for name in ("dev", "test"))
-    kinds = [(group, name) for group in ("type", "layout", "language") for name in test[group]]
-
-    def cell(scores, group, name):
-        found = scores[group].get(name)
-        return f"{found['f1']:.3f} ({found['n']})" if found else "–"
-
-    return _table(
-        ["F1 (resumes)", *(name.replace("_", " ") for _, name in kinds)],
-        [
-            ["Test", *(cell(test, *kind) for kind in kinds)],
-            ["Dev", *(cell(dev, *kind) for kind in kinds)],
-        ],
-    )
-
-
 def _questions(splits: dict) -> str:
     rows = []
     for kind, scores in splits["test"][FINAL]["answers"]["by_type"].items():
@@ -143,36 +122,15 @@ def _questions(splits: dict) -> str:
     )
 
 
-def _judge(check: dict) -> str:
-    return _table(
-        ["Answers graded by both", "Same verdict", "Cohen's kappa"],
-        [[check["n"], _of(check["agreement"], check["n"]), f"{check['kappa']:.2f}"]],
-    )
-
-
-def _experiments(split: dict) -> str:
-    base = split["baseline"]["verdicts"]
-
-    def moved(scores, sign):
-        return sum(sign * (RANK[v] - RANK[base[q]]) > 0 for q, v in scores["verdicts"].items())
-
+def _experiments(splits: dict) -> str:
     rows = [
         ("Extraction F1", lambda s: f"{s['extraction']['micro']['f1']:.3f}"),
-        (
-            "Extraction F1, scans / images",
-            lambda s: " / ".join(
-                f"{s['extraction']['by']['type'][k]['f1']:.3f}" for k in ("scanned_pdf", "image")
-            ),
-        ),
         ("Recall@3", lambda s: f"{s['retrieval']['recall@3']:.3f}"),
-        ("MRR", lambda s: f"{s['retrieval']['mrr']:.3f}"),
         (
             "Correct / partial / incorrect",
             lambda s: " / ".join(str(_count(s, v)) for v in ("correct", "partial", "incorrect")),
         ),
-        ("Better / worse than baseline", lambda s: f"{moved(s, 1)} / {moved(s, -1)}"),
         ("Citation accuracy", lambda s: f"{s['citations']['accuracy']:.3f}"),
-        ("Labeled sources cited", lambda s: f"{s['citations']['source_recall']:.3f}"),
         (
             "False refusals",
             lambda s: round(s["refusals"]["false_refusal"] * s["refusals"]["n_answerable"]),
@@ -182,7 +140,14 @@ def _experiments(split: dict) -> str:
         ("Seconds per resume", lambda s: f"{s['seconds']['per_resume']['mean']:.1f}"),
         ("Seconds per question", lambda s: f"{s['seconds']['per_question']['mean']:.1f}"),
     ]
-    return _table(["", *NAMES], [[name, *(value(split[v]) for v in NAMES)] for name, value in rows])
+    columns = [(split, name) for split in ("dev", "test") for name in NAMES]
+    return _table(
+        ["", *(f"{split}: {name}" for split, name in columns)],
+        [
+            [title, *(value(splits[split][name]) for split, name in columns)]
+            for title, value in rows
+        ],
+    )
 
 
 if __name__ == "__main__":

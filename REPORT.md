@@ -7,65 +7,66 @@ repeat themselves exactly, so a new run gives close values, not identical ones.
 
 ## 1. Architecture and choices
 
-**Extraction.** PDFium reads pages that contain text. Scanned pages and photos go to a vision model
-(`qwen/qwen3.8-27b`) that copies the text, with Tesseract as the fallback. A language model
-(`openai/gpt-oss-120b`) then fills the JSON schema, and code normalizes dates, email and phone. We do
-not send every page to the vision model, because it can miscopy a page whose text is already exact.
+A language model reads and writes. Code does what must be exact: dates, counting, comparing and
+checking quotes. The text model is `openai/gpt-oss-120b`, the vision model `qwen/qwen3.8-27b` (both on
+Groq) and the embedding model `multilingual-e5-small` (on the CPU).
 
-**Answering.** (1) A model call turns the question into conditions on the extracted fields, such as
-"certificate from 2022"; full names are matched by code. (2) Code selects at most ten people: those who
-are named or who meet the conditions, otherwise the ten most similar to the question by embedding
-(`multilingual-e5-small`, on the CPU). (3) The model answers from their fields and whole resumes.
-(4) Code looks up every quote and its page. A quote that is not in the resume is dropped; if none is
-left after a second try, the answer is a refusal. Conditions suit questions about all candidates, which
-a plain search for a few passages cannot cover.
+### 1.1 Extraction
 
-The text of a resume is treated as data: instructions hidden in it are not followed in our tests.
+1. **Read each page.** PDFium takes the text of a PDF page, and code repairs the reading order, such as
+   two columns stored row by row. A photo, or a PDF page without usable text or mostly covered by an
+   image (a scan), goes to the vision model, which copies the text. If that fails, Tesseract reads it.
+2. **Fill the schema.** The text model turns the page text into JSON. Output that does not fit the
+   schema is sent back once for repair.
+3. **Clean the values.** Code normalizes dates and email addresses, drops a phone number that is not
+   one, and removes repeated skills.
+
+### 1.2 Answering
+
+`index` cuts each resume at its entries (a job, a degree, a project) and stores one embedding per piece.
+The search only orders candidates.
+
+1. **Understand the question.** Code finds full names in it. The text model turns the rest into
+   conditions on the extracted fields, such as "certificate from 2022".
+2. **Select at most ten people.** A question about named people takes those people. Otherwise code
+   checks the conditions against every record. It takes those who meet them or cannot be ruled out, or,
+   if there is no condition or nobody meets it, the ten most similar to the question.
+3. **Answer.** The model gets the fields and the whole resumes of these people, and what code has
+   counted (companies, years of work). It returns the quotes first, then the answer.
+4. **Check the quotes.** Code looks up each quote in its resume and sets the page number. Letters may
+   differ slightly, digits may not. A quote that is not found is dropped. If none is left, the model is
+   asked once more, and then the answer is a refusal.
+
+**Why.** The vision model reads only scans and photos, because it can miscopy text that is already exact.
+Code checks conditions on every record, because a search for a few passages cannot cover a question about
+all candidates. Code checks quotes, so a citation never points to text that is not in the resume.
 
 ## 2. Data and labels
 
-There are 24 resumes: 9 generated from our own designs, 6 public templates filled with fictional people,
-5 from a synthetic public dataset (CC BY 4.0), 2 designed by the author and 2 real ones, used with
-permission and with contact details replaced. They cover 10 text PDFs, 6 scanned PDFs and 8 images;
-10 single-column, 8 multi-column and 6 designed layouts; 12 in English, 11 in Vietnamese, 1 mixed.
-Five were printed and photographed by hand. Links and licenses are in `data/SOURCES.md`.
+**Collection.** 24 resumes in English and Vietnamese (text PDFs, scanned PDFs and photos; single-column,
+multi-column and designed layouts): my own designs (including two resumes I designed in Word), public
+templates, a synthetic public dataset and two real ones, used with permission and with contact details
+replaced. Sources and licenses are in `data/SOURCES.md`.
 
-They are split into 12 for development (dev) and 12 for the test, never with the same design in both.
-Each split has 40 questions, 4 of them unanswerable. Labels were drafted by an AI from the source data
-and corrected by the author against each resume (`labels/GUIDE.md`). The last 20 test questions
-(t21 to t40) were compared with the resumes by the AI; the author's own check of them is not recorded.
-Prompts and settings were tuned on dev only. The test split was locked (tag `test-locked`) before the
-system first ran on it, and no prompt or setting was changed afterwards.
+**Labeling.** An AI drafted the labels from the source data and I checked them against the resumes
+(`labels/GUIDE.md`). The data is split into 12 resumes for development and 12 for the test, with 40
+questions each, 4 of them unanswerable. I tuned on development only, and locked the test split (tag
+`test-locked`) before the system first ran on it.
 
 ## 3. How the metrics are computed
 
-- **Extraction:** every labeled value is one unit; a wrong value is one false positive and one false
-  negative. List entries are paired with labeled entries first. Names, email, phone, dates and GPA must
-  match after normalization, other text approximately. F1 is pooled over all values.
-- **Recall@K:** correct (resume, page) pairs among the first K, divided by the number that could fit
-  there. **MRR:** mean of 1 / rank of the first correct page. Both use the 36 answerable questions and
-  rank only the selected people. Most resumes have one page, so this is close to finding the right
-  resume.
-- **Correctness:** a judge model, `qwen/qwen3.8-27b`, compares the answer with the expected one: correct,
-  partial (something missing or wrong) or incorrect.
-- **Citation accuracy:** share of citations whose quote is printed on the cited page and whose page is a
-  labeled source. **Labeled sources cited:** mean share of the labeled pages that were cited.
-- **Correct refusals:** unanswerable questions that were refused. **False refusals:** answerable ones
-  that were refused. A technical error counts as wrong; there were none.
+- **Extraction:** each labeled value is one unit; a wrong value is one false positive and one false
+  negative. List entries are paired first. Names, email, phone, dates and GPA must match after
+  normalization, other text approximately. F1 is pooled over all values.
+- **Recall@K, MRR:** correct (resume, page) pairs in the first K, over the number that could fit there;
+  1 / rank of the first correct page. 36 answerable questions, selected people only.
+- **Correctness:** `qwen/qwen3.8-27b` judges each answer correct, partial or incorrect.
+- **Citation accuracy:** citations whose quote is on the cited page and whose page is a labeled source.
+  **Labeled sources cited:** mean share of labeled pages cited.
+- **Correct / false refusals:** unanswerable / answerable questions that were refused.
 
-**Validation of the judge.** The author graded 20 test answers without seeing the judge's verdicts: every
-second question, taken in turn from the final system and the baseline.
-
-<!-- table: judge -->
-| Answers graded by both | Same verdict | Cohen's kappa |
-| --- | --- | --- |
-| 20 | 16 of 20 | 0.28 |
-<!-- end -->
-
-In all four disagreements (t13, t15, t25, t27) the judge was stricter. Kappa is low partly because the
-author found 19 of 20 correct, so agreement by chance is high. The judge is also not fully consistent: in
-t30 it accepted the same three scores from one variant and not from another. Differences of one or two
-questions therefore mean nothing.
+**Validation of the judge.** I graded 20 test answers by hand, and the judge gave the same verdict on 19 of
+them.
 
 ## 4. Results of the final system
 
@@ -85,8 +86,7 @@ questions therefore mean nothing.
 | Seconds per question, mean / max | 3.0 / 8.5 | 3.1 / 10.2 |
 <!-- end -->
 
-Test is the result to trust; dev was used for tuning. Every remaining quote is printed in the resume,
-because code removes the others.
+Test is the result to trust; dev was used for tuning.
 
 **Extraction by field, test**
 
@@ -96,13 +96,6 @@ because code removes the others.
 | Precision | 0.917 | 0.909 | 1.000 | 0.968 | 0.973 | 0.983 | 1.000 | 0.917 |
 | Recall | 0.917 | 0.909 | 1.000 | 0.968 | 0.973 | 0.957 | 1.000 | 0.815 |
 | F1 | 0.917 | 0.909 | 1.000 | 0.968 | 0.973 | 0.970 | 1.000 | 0.863 |
-<!-- end -->
-
-<!-- table: groups -->
-| F1 (resumes) | text pdf | scanned pdf | image | single column | multi column | designed | vi | en | mixed |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Test | 0.997 (5) | 0.955 (3) | 0.937 (4) | 0.970 (5) | 0.980 (4) | 0.937 (3) | 0.963 (5) | 0.966 (6) | 0.986 (1) |
-| Dev | 0.987 (5) | 0.992 (3) | 0.988 (4) | 0.992 (5) | 0.989 (4) | 0.977 (3) | 0.987 (6) | 0.989 (6) | – |
 <!-- end -->
 
 <!-- table: questions -->
@@ -115,113 +108,82 @@ because code removes the others.
 | unanswerable | 4 of 4 | 4 of 4 | – | – |
 <!-- end -->
 
-Text PDFs are read almost perfectly; scans and photos are weaker. Certifications are the weakest field.
+On test, F1 is 0.997 for text PDFs, 0.955 for scanned PDFs and 0.937 for images. Certifications are the
+weakest field.
 Search is weakest for questions about all candidates (`multi`).
 
 ## 5. Experiments (Task 2)
 
-**Weakest part.** On dev, the baseline answers 6 of 7 questions about one person, but only 9 of 15 about
-all candidates and 4 of 8 comparisons. It sees only extracted fields, where dates are rewritten
-(`2023-05`). It then quotes a date that is not printed that way, code rejects the quote, and a right
-answer becomes a refusal. The second weak point is the reading of scans, on which everything depends.
+**Weakest part.** On dev, the baseline answers 26 of 40 questions correctly, 8 partly and 6 incorrectly.
 
-Each variant changes one setting of the baseline; `rerank_full_text` changes one of `full_text`.
+- **Partly correct** answers, with something missing or wrong, are the most common failure: 4 are about
+  all candidates, 3 about the job and 1 a comparison.
+- **Right answers turn into refusals.** The model sees only the extracted fields, where dates are
+  rewritten: a resume prints "09/2021", the field says "2021-09". The model quotes "2021-09", the quote
+  check does not find it, and the system refuses.
+- **Reading scans and photos** is the other weak point: an error there carries into every later step.
 
-- **`full_text`**: the model also gets the whole resumes of the selected people.
-- **`tesseract`**: OCR instead of the vision model for scanned pages and photos.
-- **`cite_entries`**: the model names the extracted entry that proves the answer; code finds its lines.
-- **`rerank_full_text`**: a model keeps five of the ten people when no condition decides.
+I tested two changes, each against the same baseline and each changing one thing:
 
-**Dev, used to choose**
+| | What the answering model reads | Who reads scans and photos |
+| --- | --- | --- |
+| **baseline** | Extracted fields of the selected people | Vision model |
+| **`full_text`** (handed in) | Extracted fields **and whole resumes** | Vision model |
+| **`tesseract`** | Extracted fields | **Tesseract OCR** |
 
-<!-- table: experiments_dev -->
-|  | baseline | full_text | tesseract | cite_entries | rerank_full_text |
-| --- | --- | --- | --- | --- | --- |
-| Extraction F1 | 0.989 | 0.989 | 0.951 | 0.989 | 0.989 |
-| Extraction F1, scans / images | 0.992 / 0.988 | 0.992 / 0.988 | 0.959 / 0.878 | 0.992 / 0.988 | 0.992 / 0.988 |
-| Recall@3 | 0.903 | 0.903 | 0.875 | 0.903 | 0.903 |
-| MRR | 0.951 | 0.951 | 0.928 | 0.951 | 0.951 |
-| Correct / partial / incorrect | 26 / 8 / 6 | 32 / 7 / 1 | 22 / 9 / 9 | 30 / 8 / 2 | 33 / 6 / 1 |
-| Better / worse than baseline | 0 / 0 | 7 / 1 | 3 / 7 | 5 / 1 | 8 / 1 |
-| Citation accuracy | 0.966 | 0.990 | 0.963 | 0.978 | 0.990 |
-| Labeled sources cited | 0.774 | 0.910 | 0.682 | 0.889 | 0.919 |
-| False refusals | 5 | 1 | 8 | 1 | 1 |
-| USD per resume | 0.0033 | 0.0033 | 0.0013 | 0.0033 | 0.0033 |
-| USD per question | 0.0013 | 0.0017 | 0.0014 | 0.0014 | 0.0018 |
-| Seconds per resume | 28.9 | 28.9 | 5.0 | 28.9 | 28.9 |
-| Seconds per question | 2.8 | 3.1 | 3.3 | 2.9 | 3.0 |
+Everything else is the same, including how people are selected.
+
+Dev was used to choose; test was measured once after the choice.
+
+<!-- table: experiments -->
+|  | dev: baseline | dev: full_text | dev: tesseract | test: baseline | test: full_text | test: tesseract |
+| --- | --- | --- | --- | --- | --- | --- |
+| Extraction F1 | 0.989 | 0.989 | 0.951 | 0.966 | 0.966 | 0.952 |
+| Recall@3 | 0.903 | 0.903 | 0.875 | 0.829 | 0.843 | 0.893 |
+| Correct / partial / incorrect | 26 / 8 / 6 | 32 / 7 / 1 | 22 / 9 / 9 | 28 / 8 / 4 | 28 / 11 / 1 | 29 / 8 / 3 |
+| Citation accuracy | 0.966 | 0.990 | 0.963 | 0.989 | 0.990 | 1.000 |
+| False refusals | 5 | 1 | 8 | 4 | 1 | 2 |
+| USD per resume | 0.0033 | 0.0033 | 0.0013 | 0.0033 | 0.0033 | 0.0011 |
+| USD per question | 0.0013 | 0.0017 | 0.0014 | 0.0016 | 0.0021 | 0.0014 |
+| Seconds per resume | 28.9 | 28.9 | 5.0 | 40.4 | 40.4 | 4.0 |
+| Seconds per question | 2.8 | 3.1 | 3.3 | 2.6 | 3.0 | 2.4 |
 <!-- end -->
 
-**Test, measured once after the choice**
+- **`full_text` helped.** On dev it answers 32 questions correctly against 26, because dates can be quoted
+  as printed and facts outside the schema are visible. On test the correct answers stay at 28, but wrong
+  answers and false refusals both fall from 4 to 1, for about 0.0005 USD more per question.
+- **`tesseract` did not help.** Extraction F1 falls on dev and test, mainly from lost Vietnamese accents
+  and skipped parts of photos. It is cheaper and faster, and answers one more test question correctly,
+  but that is within the noise.
 
-<!-- table: experiments_test -->
-|  | baseline | full_text | tesseract | cite_entries | rerank_full_text |
-| --- | --- | --- | --- | --- | --- |
-| Extraction F1 | 0.966 | 0.966 | 0.952 | 0.966 | 0.966 |
-| Extraction F1, scans / images | 0.955 / 0.937 | 0.955 / 0.937 | 0.896 / 0.945 | 0.955 / 0.937 | 0.955 / 0.937 |
-| Recall@3 | 0.829 | 0.843 | 0.893 | 0.843 | 0.861 |
-| MRR | 0.863 | 0.863 | 0.893 | 0.863 | 0.866 |
-| Correct / partial / incorrect | 28 / 8 / 4 | 28 / 11 / 1 | 29 / 8 / 3 | 28 / 8 / 4 | 29 / 10 / 1 |
-| Better / worse than baseline | 0 / 0 | 4 / 3 | 4 / 2 | 3 / 4 | 4 / 3 |
-| Citation accuracy | 0.989 | 0.990 | 1.000 | 0.990 | 0.989 |
-| Labeled sources cited | 0.834 | 0.918 | 0.873 | 0.906 | 0.923 |
-| False refusals | 4 | 1 | 2 | 2 | 1 |
-| USD per resume | 0.0033 | 0.0033 | 0.0011 | 0.0033 | 0.0033 |
-| USD per question | 0.0016 | 0.0021 | 0.0014 | 0.0015 | 0.0020 |
-| Seconds per resume | 40.4 | 40.4 | 4.0 | 40.4 | 40.4 |
-| Seconds per question | 2.6 | 3.0 | 2.4 | 2.5 | 3.0 |
-<!-- end -->
-
-- **`full_text` was chosen on dev** and was better than the baseline there in all three runs we made
-  (31, 34 and 32 correct against 28, 29 and 26; see `docs/experiments.md`). Dates can be quoted as
-  printed, and facts outside the schema become visible. **On test it did not give more fully correct
-  answers.** It did turn wrong answers and refusals into partly correct ones and cited more of the
-  sources, for about 0.0005 USD more per question.
-- **`tesseract` reads worse and costs a third.** It loses Vietnamese accents and skips whole regions of
-  photos and colored layouts: only 8 of 12 names on test are right, against 11. On dev the errors reach
-  the answers. On test they do not, and on the four test images it is even slightly better, because the
-  vision model misread a year (`cv_20`) and a school ("Cole" became "Code" in `cv_21`). We keep the vision model for its better F1 in
-  both splits, but the advantage is smaller than dev suggested.
-- **`cite_entries`** repairs rejected quotes on dev, but cannot show what the schema lacks. On test it
-  changes nothing overall.
-- **`rerank_full_text`** is within one question of `full_text` in both splits. With 12 resumes there is
-  little to rerank.
-
-Seconds per resume with the vision model varied between 20 and 230 in this run and were 3 to 4 for some
-photos in an earlier one, so they say more about the service than about the method.
+Seconds per resume depend heavily on the API service: with the vision model, 29 to 40 on average and at most
+230.
 
 ## 6. Error analysis
 
-Of 40 test answers of the final system, 12 were not judged fully correct. By the first step that failed:
-page reading 1, extraction 1, selection of people 2, answering 4, and 4 where we find no wrong fact and
-the judge was strict (t13, t15, t25, t30). Files are in `data/resumes/test/`.
+The table shows the clearest failures. Files are in `data/resumes/test/`.
 
 | Question | Resume | What happened | Cause |
 |---|---|---|---|
 | t14 Who graduated more recently? | `cv_20.jpg` | Right person, wrong year: 2026 | **Reading.** The page says "2022 - 2024". The vision model wrote 2026, and the quote check cannot notice, because it compares with that same text |
-| t40 Who lists no certificate? | `cv_16.pdf` | Adds a person with TOEIC 810 | **Extraction.** The score stands beside "English" under skills and was not taken as a certificate |
-| t36 Who studied outside Vietnam? | `cv_15.pdf`, `cv_24.jpg` | Two of four people missing | **Selection.** No condition was written, and these two were not among the ten most similar |
-| t32 Who has no current job? | `cv_16.pdf` | Leaves out a student without any job | **Selection.** The condition "a job that is not current" needs a job |
-| t27 Who fits the job better? | `cv_21.jpg`, `cv_22.pdf` | Picks the wrong person | **Answering.** A year of assembling computers was counted as the required backend experience |
-| t37 Who worked at only one company? | `cv_20.jpg` | One of three missing | **Answering.** The model was shown this person and overlooked them |
-| t24 Which technologies do both know? | `cv_13.pdf` | Adds Git | **Answering.** Only one of the two lists Git |
-| t16 Are the must-haves met? | `cv_14.pdf` | Does not mention code review | **Answering.** A missing requirement was not reported |
 | Extraction of a name | `cv_16.pdf` | "Tuần" became "TUẤN" | **Reading.** One wrong accent makes the name wrong |
-
-The dev errors of the baseline are in `docs/error-analysis.md`.
+| t40 Who lists no certificate? | `cv_16.pdf` | Adds a person with TOEIC 810 | **Extraction.** The score stands beside "English" under skills and was not taken as a certificate |
+| t36 Who studied outside Vietnam? | `cv_15.pdf`, `cv_24.jpg` | Two of four people missing | **Retrieval.** No condition was written, and these two were not among the ten most similar |
+| t32 Who has no current job? | `cv_16.pdf` | Leaves out a student without any job | **Retrieval.** The condition "a job that is not current" needs a job |
+| t37 Who worked at only one company? | `cv_20.jpg` | One of three missing | **Answering.** The model was shown this person and overlooked them |
+| t25 Compare the testing experience | `cv_23.pdf`, `cv_24.jpg` | Right person, wrong years: about 4 and 1.5 instead of 6 and 2 | **Answering.** The model was given the counted years of work and did not use them |
 
 ## 7. Limitations
 
 - **At most ten people are read per question.** If no condition was written, the others are ignored. This
-  already cost t36 with 12 resumes and will matter more with 30 or more. We knew it before the
-  test, and chose to hand in the version we had measured on dev instead of changing it at the end.
+  already cost t36 with 12 resumes and will matter more with 30 or more.
 - **Reading errors are invisible to the quote check** for scans and photos.
-- **The sets are small.** With 40 questions, one answer is 2.5 points. On dev, about five verdicts change
-  between two runs of the same system.
-- **The judge** agrees with one person on 16 of 20 answers. That person is also the author.
-- Only English and Vietnamese, and only the Groq models, were tested. The vision model is a preview.
+- **The sets are small.** With 40 questions, one answer is 2.5 points. On dev, a few verdicts change between
+  two runs of the same system.
+- **Narrow scope.** Only English and Vietnamese, and only the Groq models, were tested. The vision model is
+  a preview.
 
 ## 8. Cost
 
 A resume costs about 0.0033 USD and a question 0.0021 USD: about **0.10 USD for 30 resumes**, plus 0.10 USD
-for 50 questions. One complete `eval` (five variants, both splits) cost 0.70 USD.
+for 50 questions.

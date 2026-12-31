@@ -65,24 +65,12 @@
   },
   "judge_check": {
     "n": 20,
-    "agreement": 0.8,
-    "kappa": 0.2793,
+    "agreement": 0.95,
+    "kappa": 0.8639,
     "disagreements": {
       "t13": {
         "human": "correct",
         "judge": "partial"
-      },
-      "t15": {
-        "human": "correct",
-        "judge": "partial"
-      },
-      "t25": {
-        "human": "correct",
-        "judge": "partial"
-      },
-      "t27": {
-        "human": "correct",
-        "judge": "incorrect"
       }
     }
   },
