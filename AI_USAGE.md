@@ -16,8 +16,6 @@ I approved the design and the plan, and reviewed each task before the next one s
 These are the prompts where I asked the AI to analyze options and then made the choice. They are translated
 from Vietnamese and shortened.
 
-**From the first baseline to metadata filtering**
-
 1. *"Leave the retrieval experiments aside. From the schema, the data and the assignment alone, propose a
    baseline: indexing, retrieval, generation. Give several approaches, with the pros and cons of each."*
    I chose the simplest one first: search for five passages of about 200 words, then one model call.
@@ -29,18 +27,6 @@ from Vietnamese and shortened.
 3. *"With a few hundred resumes, we would have to narrow them down. If similarity is weak, we can use
    metadata filtering, right? I think it makes sense."* The model now turns a question into conditions on
    the extracted fields, and code selects at most ten people.
-4. *"No, metadata filtering will be the baseline for Task 1. Next, analyze its errors and propose new
-   experiments."* It scored clearly higher than the first baseline and a little lower than reading
-   everybody. I chose it because the amount of text the model reads stays limited.
-
-**From the baseline to the final version**
-
-5. *"Letting the model read whole resumes can come later, as an experiment."* This kept the baseline
-   simple. The experiment became `full_text`, the version handed in.
-6. *"Should we add a rerank step that keeps five? Ten seems wide."* It was measured and not used: it gained
-   almost nothing on dev and sometimes removed a person the answer needed.
-7. *"`cite_entries` does not look like an experiment to me, more like a repair. What do you think?"* It was
-   replaced in the report by the comparison of the vision model with OCR.
 
 ## Where the AI was wrong
 
